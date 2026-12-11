@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernmodule LF 2 Fertigen mit Maschinen</title>
+<meta name="claude:search" content="Interaktive Lernmodule für Lernfeld 2: Prüfen mit Messen und Lehren, Messfehler und Goldene Regel, Toleranzen mit ISO 2768 und ISO 286 an einer Antriebswelle und Winkel am Lochkreis. Mit Toleranz-Prüfer, Messmittel-Theke, Winkel-Blitz, Prüfungssimulation und Abzeichen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f4,#0e1a1e);--card:light-dark(#ffffff,#16262c);--ink:light-dark(#14232a,#e7eef0);--mute:light-dark(#53656c,#9db2b9);--line:light-dark(#d9dfdf,#2a3d44);--pet:#12505f;--pet2:light-dark(#e3eef0,#1b3a43);--acc:#f26b1d;--ok:light-dark(#1d7a46,#5fd18f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--pet);background:var(--pet);color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--pet);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+header.top .logo{font:700 22px "Barlow Condensed",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+header.top .logo i{display:inline-block;width:26px;height:26px;border-radius:6px;background:var(--acc)}
+header.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+header.top nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+header.top nav a:hover,header.top nav a.on{background:rgba(255,255,255,.14)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../"><i></i>Lernmodule</a>
+  <nav id="topnav">
+    <a href="../">Alle Fächer</a>
+    <a href="#start" data-r="start">LF 2</a>
+    <a href="#pruefung" data-r="pruefung">Prüfung</a>
+    <a href="#spiele" data-r="spiele">Spiele</a>
+    <a href="#abzeichen" data-r="abzeichen">Abzeichen</a>
+  </nav>
+</div></header>
+
+<main id="app"></main>
+
+<style>
+.hero{background:var(--pet);color:#fff;padding:26px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:center}
+.hero p{font-size:18px;max-width:34em;color:#d8e8ec}
+.hero .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.hero .meta b{display:block;font:700 34px "Barlow Condensed",sans-serif;color:var(--acc)}
+.hero .meta span{font-size:14px;color:#cfe1e6}
+.lathe{width:100%;height:auto;display:block}
+.lathe .hot{cursor:pointer}
+.lathe .hot:hover rect,.lathe .hot:focus rect{fill:var(--acc)}
+.lathe text{font-family:Barlow,sans-serif}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.sec{padding:34px 0}
+.sec h2{margin-bottom:6px}.sec .lead{color:var(--mute);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .k{font-size:13px;color:var(--mute);font-weight:600}
+.card h3{margin:0}
+.card p{margin:0;color:var(--mute);flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--pet2);color:var(--ink)}
+.tag.got{background:var(--acc);color:#fff}
+.card .btn{align-self:flex-start;margin-top:6px}
+.num{font:700 15px "Barlow Condensed",sans-serif;color:#fff;background:var(--acc);border-radius:6px;padding:1px 8px;align-self:flex-start}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
+</style>
+
+<style>
+.tbar{background:var(--card);border-bottom:1px solid var(--line)}
+.tbar .wrap{padding-top:18px}
+.crumb{font-size:14px;color:var(--mute)}
+.crumb a{font-weight:600}
+.tabs{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 16px;min-height:44px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.doc{max-width:820px;padding:26px 0 50px}
+.doc h3{margin-top:28px;font-size:26px}
+.doc p,.doc li{max-width:68ch}
+.doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--pet2)}
+.box{border-left:5px solid var(--acc);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0}
+.box.p{border-color:var(--pet)}
+.formula{font:700 clamp(30px,5vw,44px) "Barlow Condensed",sans-serif;text-align:center;padding:18px;border:2px solid var(--ink);border-radius:12px;margin:14px 0;background:var(--card)}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.four div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,var(--pet));border-radius:10px;padding:12px}
+.four b{font:700 22px "Barlow Condensed",sans-serif;display:block}
+.four small{color:var(--mute);display:block}
+.scheme{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.scheme div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.scheme dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 8px;margin:6px 0 0;font-size:15px}
+.scheme dt{color:var(--mute)}.scheme dd{margin:0}
+.kz{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.kz span{font:700 30px "Barlow Condensed",sans-serif;min-width:52px;text-align:center;padding:6px 10px;border-radius:8px;color:#fff;background:var(--pet)}
+.kz span:nth-child(2),.kz span:nth-child(3){background:var(--acc)}
+.kz span:last-child{background:var(--ink);color:var(--bg)}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.doc table{font-size:14px}}
+</style>
+
+<style>
+.quiz{max-width:760px;padding:26px 0 50px}
+.qhead{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-weight:600;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:8px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qq{font-size:20px;font-weight:600;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px 14px;min-height:48px}
+.opts button:hover:not(:disabled){border-color:var(--pet)}
+.opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.expl{margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--pet2)}
+.expl b.r{color:var(--ok)}.expl b.w{color:var(--bad)}
+.result{text-align:center;padding:30px 0}
+.result .big{font:700 64px "Barlow Condensed",sans-serif;color:var(--acc)}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.medal{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.medal.off{opacity:.45}
+.bslot{margin:14px auto;max-width:320px;text-align:center}
+.bslot .medal{max-width:260px}
+.bslot form,.namebox{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:10px}
+.bslot input,.namebox input{font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:220px}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:16px}
+.medals button{border:0;background:none;padding:6px;border-radius:12px;color:var(--ink)}
+.medals button:hover{background:var(--card)}
+dialog.big{border:0;border-radius:16px;padding:22px;background:var(--card);color:var(--ink);max-width:min(92vw,380px)}
+dialog.big::backdrop{background:rgba(0,0,0,.55)}
+dialog.big .medal{max-width:300px}
+</style>
+
+<style>
+.exam{max-width:860px;padding:26px 0 60px}
+.exhead{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font:700 30px "Barlow Condensed",sans-serif}
+.timer.low{color:var(--bad)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.task .tn{font:700 18px "Barlow Condensed",sans-serif;color:var(--acc)}
+.task ol{margin:8px 0 0;padding-left:0;list-style:none;display:grid;gap:6px}
+.task label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.task label input{width:20px;height:20px;margin-top:2px;flex:none}
+.task textarea{width:100%;min-height:110px;font:16px/1.5 Barlow,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.ml{margin-top:10px;padding:12px;border-radius:8px;background:var(--pet2)}
+.pts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.pts button{min-width:44px;min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.pts button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.task.r label.c{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.task.r label.x{border-color:var(--bad)}
+.gradetbl td,.gradetbl th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+.gradetbl{border-collapse:collapse;margin:10px auto}
+</style>
+
+<style>
+.game{max-width:900px;padding:22px 0 60px}
+.ghud{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--pet);color:#fff;border-radius:12px;padding:10px 16px}
+.ghud b{font:700 24px "Barlow Condensed",sans-serif}
+.lives span{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--acc);margin-right:4px}
+.lives span.off{background:rgba(255,255,255,.25)}
+.belt{position:relative;margin:18px 0;height:120px;border-radius:12px;background:repeating-linear-gradient(90deg,var(--line) 0 22px,transparent 22px 44px),var(--card);border:2px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.belt.run{animation:belt 1s linear infinite}
+@keyframes belt{to{background-position:44px 0,0 0}}
+.part{background:var(--card);border:3px solid var(--ink);border-radius:10px;padding:12px 18px;font-weight:700;font-size:18px;max-width:90%;text-align:center;box-shadow:0 6px 0 var(--line);animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bins button{min-height:84px;border-radius:12px;border:3px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--ink);font:700 22px "Barlow Condensed",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bins button small{font:500 13px Barlow,sans-serif;color:var(--mute)}
+.flash{min-height:28px;margin-top:10px;font-weight:600;text-align:center}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.can{border:2px solid var(--line);border-radius:12px 12px 8px 8px;background:var(--card);color:var(--ink);padding:12px 8px;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.can i{display:block;width:46px;height:54px;border-radius:6px 6px 4px 4px;background:var(--cc);position:relative}
+.can i::before{content:"";position:absolute;top:-8px;left:12px;width:14px;height:8px;background:var(--cc);border-radius:2px}
+.can b{font-size:15px}.can small{color:var(--mute);font-size:13px}
+.station{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.station h3{margin:0 0 6px}
+.drive{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.ctrl{display:grid;gap:10px;margin-top:10px}
+.ctrl input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.ctrl input[type=number]{font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:160px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.readout div{background:var(--pet2);border-radius:10px;padding:10px}
+.readout b{display:block;font:700 26px "Barlow Condensed",sans-serif}
+.readout small{color:var(--mute)}
+.wheel{transform-origin:center;transform-box:fill-box}
+.spin .wheel{animation:spin 1.2s linear infinite}
+.slip .wheel.m{animation:spin .4s linear infinite}
+.slip .wheel.g,.spin .wheel.g{animation:spin .8s linear infinite}
+.slip .slide{animation:slide .7s ease-in infinite}
+@keyframes slide{to{transform:translateX(-60px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+
+<footer><div class="wrap">Lernmodule für die Berufsschule · LF 2 Fertigen mit Maschinen · erstellt aus Unterrichtsmaterial der Klasse MGF 10a. Hersteller, Maschinen und Firmen in den Aufgaben sind fiktiv. Tabellenbuch-Seiten beziehen sich auf das Tabellenbuch Metall.<br><small>Erstellt von Bastian Peuntinger mit Claude</small></div></footer>
+
+<script>
+{
+/* ---------- Speicher (Abzeichen) ---------- */
+const store={get(){try{return JSON.parse(localStorage.getItem('lf2-badges')||'{}')}catch(e){return {}}},
+  set(k,v){try{const b=store.get();b[k]=v;localStorage.setItem('lf2-badges',JSON.stringify(b))}catch(e){}},
+  name(){try{return localStorage.getItem('lf4-name')||''}catch(e){return ''}},
+  setName(n){try{localStorage.setItem('lf4-name',n);const b=store.get();for(const k in b)if(b[k]&&!b[k].n)b[k].n=n;localStorage.setItem('lf2-badges',JSON.stringify(b))}catch(e){}},
+  info(k){const v=store.get()[k];if(!v)return null;if(v===true)return {d:''};if(typeof v==='string')return {d:'',g:v};return v},
+  earn(k,extra){const old=store.info(k);if(old&&!(extra&&extra.better))return;const n=store.name();store.set(k,Object.assign({d:today()},n?{n}:{},extra&&extra.g?{g:extra.g}:{}))}};
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const de=(n,d=0)=>n.toLocaleString('de-DE',{maximumFractionDigits:d,minimumFractionDigits:0});
+
+/* ---------- Themen ---------- */
+const T={};
+
+T.pruefen={nr:1,title:'Prüfen: Messen und Lehren',area:'Prüfarten · Messschieber',
+desc:'Subjektiv oder objektiv, Messen oder Lehren, Maß-, Form- und Grenzlehren und warum es Messschieber heißt.',
+komplett:`
+<p><b>Prüfen</b> heißt feststellen, ob ein Gegenstand die geforderten Merkmale aufweist, z. B. Maß, Form oder Oberfläche.</p>
+<h3>Subjektiv oder objektiv?</h3>
+<table><tr><th>Subjektives Prüfen</th><th>Objektives Prüfen</th></tr>
+<tr><td>mit den Sinnen des Prüfers, ohne Hilfsgeräte</td><td>mit Prüfmitteln: Messgeräte und Lehren</td></tr>
+<tr><td>Beispiele: Sichtprüfung (Kratzer, Grat), Tastprüfung (Oberfläche, Kanten)</td><td>Beispiele: Messschieber, Messuhr, Grenzlehrdorn</td></tr>
+<tr><td>Ergebnis hängt vom Prüfer ab und kann schwanken</td><td>Ergebnis ist nachvollziehbar und wiederholbar</td></tr></table>
+<h3>Messen oder Lehren?</h3>
+<div class="four">
+ <div style="--c:#12505f"><b>Messen</b><small>Ergebnis: ein Zahlenwert</small>eine Länge oder einen Winkel mit einem Messgerät vergleichen. Messwert z. B. 24,9 mm.</div>
+ <div style="--c:#f26b1d"><b>Lehren</b><small>Ergebnis: Gut oder Ausschuss</small>den Prüfgegenstand mit einer Lehre vergleichen. Kein Zahlenwert.</div>
+</div>
+<p><b>Messgeräte</b> gibt es als Maßverkörperung (Maßstab, Parallelendmaß, Winkelendmaß) oder als anzeigende Messgeräte (Messschieber, Messuhr, Winkelmesser).</p>
+<table><tr><th>Lehrenart</th><th>Wie sie arbeitet</th><th>Beispiel</th></tr>
+<tr><td>Maßlehren</td><td>verkörpern ein Maß, oft als Lehrensatz</td><td>Parallelendmaße</td></tr>
+<tr><td>Formlehren</td><td>prüfen Form nach dem Lichtspaltverfahren, wie der Haarwinkel</td><td>Radiuslehre, Gewindelehre, Haarwinkel</td></tr>
+<tr><td>Grenzlehren</td><td>verkörpern Höchst- und Mindestmaß: Gutseite und Ausschussseite</td><td>Grenzlehrdorn für Bohrungen, Grenzrachenlehre für Wellen</td></tr></table>
+<h3>Messschieber oder Schieblehre?</h3>
+<p>Richtig ist <b>Messschieber</b>. Mit ihm <b>misst</b> man und erhält einen Zahlenwert. Eine Lehre liefert nur „Gut“ oder „Ausschuss“. „Schieblehre“ ist ein umgangssprachlicher Name, der fachlich nicht stimmt.</p>
+<h3>Den Messschieber richtig bedienen</h3>
+<ol><li>Schieber öffnen, das Werkstück zwischen die unteren Messschenkel nehmen. Für Innenmaße die oberen Schenkel in die Öffnung führen.</li>
+<li>Den beweglichen Schenkel gleichmäßig gegen das Werkstück drücken.</li>
+<li>Den Schieber mit der Feststellschraube fixieren.</li>
+<li>Am Nullstrich die vollen Millimeter auf der Hauptskala ablesen, dann am Nonius den deckungsgleichen Strich suchen. Beispiel: 24 mm und Noniusstrich 9 → 24,9 mm.</li></ol>
+<div class="box">Die beiden Skalen heißen <b>Hauptskala</b> (Millimeter, volle mm ablesen) und <b>Nonius</b> (Bruchteile eines Millimeters). Mehr dazu und einen Nonius-Trainer findest du im Fach Fachpraxis.</div>`,
+kompakt:`
+<ul>
+<li>Prüfen = feststellen, ob ein Gegenstand die geforderten Merkmale hat.</li>
+<li><b>Subjektiv</b>: mit den Sinnen (Sicht-, Tastprüfung). <b>Objektiv</b>: mit Messgeräten und Lehren.</li>
+<li><b>Messen</b> → Zahlenwert. <b>Lehren</b> → Gut oder Ausschuss.</li>
+<li>Maßlehren (Parallelendmaße), Formlehren (Lichtspalt: Radius, Gewinde, Haarwinkel), Grenzlehren (Gut- und Ausschussseite).</li>
+<li>Es heißt <b>Messschieber</b>, weil man damit misst.</li>
+</ul>`,
+quiz:[
+{q:'Was ist subjektives Prüfen?',o:['Prüfen mit Messgeräten','Prüfen mit den Sinnen, ohne Hilfsgeräte','Prüfen mit Lehren','Prüfen am Computer'],a:1,e:'Sicht- und Tastprüfung hängen von den Sinnen des Prüfers ab.'},
+{q:'Was ist das Ergebnis beim Lehren?',o:['ein Messwert in mm','Gut oder Ausschuss','eine Toleranz','ein Winkel'],a:1,e:'Lehren liefert keinen Zahlenwert, nur Gut oder Ausschuss.'},
+{q:'Welches Gerät ist eine Maßverkörperung?',o:['Messschieber','Messuhr','Parallelendmaß','Winkelmesser'],a:2,e:'Parallelendmaße verkörpern ein festes Maß. Die anderen sind anzeigende Messgeräte.'},
+{q:'Welche Lehre arbeitet mit dem Lichtspaltverfahren?',o:['Grenzlehre','Formlehre','Maßlehre','Feinzeiger'],a:1,e:'Formlehren wie Radius- oder Gewindelehre prüfen nach dem Lichtspalt.'},
+{q:'Was verkörpert eine Grenzlehre?',o:['nur das Nennmaß','Höchst- und Mindestmaß','den Winkel','die Oberfläche'],a:1,e:'Gutseite und Ausschussseite stehen für die beiden Grenzmaße.'},
+{q:'Messschieber oder Schieblehre: Was ist richtig?',o:['Schieblehre, weil man schiebt','Messschieber, weil man damit misst und einen Zahlenwert bekommt','beides gleich richtig','Messlehre'],a:1,e:'Eine Lehre liefert keinen Zahlenwert. Der Messschieber misst.'},
+{q:'Was tust du nach dem Andrücken des Schenkels?',o:['sofort ablesen','mit der Feststellschraube fixieren','den Nonius verschieben','das Werkstück drehen'],a:1,e:'Fixieren, damit sich der Wert beim Ablesen nicht verstellt.'}
+]};
+
+T.messfehler={nr:2,title:'Messfehler und Messmittelfähigkeit',area:'Goldene Regel der Messtechnik',
+desc:'Systematische und zufällige Messabweichungen, 20 °C Bezugstemperatur, Parallaxe und das richtige Messmittel auswählen.',
+komplett:`
+<h3>Ursachen von Messabweichungen</h3>
+<ul><li><b>Temperatur</b>: Die Bezugstemperatur ist <b>20 °C</b>. Bei anderer Temperatur dehnen sich Werkstück und Messgerät unterschiedlich aus (Δl = l · α · Δt). Schon die Handwärme kann ein 100-mm-Endmaß um einige µm verlängern.</li>
+<li><b>Messkraft</b>: Werkstück, Messgerät und Stativ verformen sich elastisch, wenn zu fest oder ungleichmäßig gedrückt wird.</li>
+<li><b>Parallaxe</b>: Wer schräg auf die Skala schaut, liest falsch ab. Immer senkrecht von vorn ablesen.</li></ul>
+<div class="box">Bei <b>20 °C</b> sollen Werkstücke, Messgeräte und Lehren innerhalb ihrer Toleranzen liegen.</div>
+<h3>Zwei Arten von Abweichungen</h3>
+<table><tr><th>Systematische Messabweichungen</th><th>Zufällige Messabweichungen</th></tr>
+<tr><td>entstehen durch konstante Ursachen, Größe und Vorzeichen sind bekannt</td><td>Größe und Richtung sind unbekannt</td></tr>
+<tr><td>machen den Messwert unrichtig, sind aber <b>ausgleichbar</b></td><td>machen den Messwert unsicher, sind <b>nicht ausgleichbar</b></td></tr>
+<tr><td>Beispiele: zu hohe Werkstücktemperatur, gleichbleibend hohe Messkraft, abgenutzte Messflächen, Steigungsfehler der Messspindel</td><td>Beispiele: Grat, Späne, Schmutz, Formfehler, schwankende Messkraft, Kippfehler, unsicheres Ansetzen bei Innenmessungen, schräger Blickwinkel</td></tr></table>
+<h3>Messmittelfähigkeit: die Goldene Regel</h3>
+<p>Kein Teil trifft das Nennmaß genau, deshalb gibt es Toleranzen. Um zu prüfen, ob das Istmaß in der Toleranz liegt, muss das Messmittel fein genug sein:</p>
+<div class="box p"><b>Goldene Regel:</b> Die Messunsicherheit des Messgeräts soll höchstens ein <b>Zehntel</b>, im äußersten Fall ein <b>Fünftel</b> der Toleranz betragen. In der Praxis reicht ein Fünftel.</div>
+<p><b>Vorgehen:</b> Toleranz T berechnen → durch 5 teilen → ein Messmittel wählen, dessen Genauigkeit gleich oder etwas kleiner ist.</p>
+<table><tr><th>Maß</th><th>Toleranz</th><th>T : 5</th><th>Messmittel</th></tr>
+<tr><td>250 ± 0,25</td><td>0,5 mm</td><td>0,1 mm</td><td>großer Messschieber mit 0,1-mm-Teilung</td></tr>
+<tr><td>35 ± 0,1</td><td>0,2 mm</td><td>0,04 mm</td><td>1/20-Nonius (0,05) reicht <b>nicht</b>. Besser 1/50-Nonius (0,02) oder Bügelmessschraube (0,01)</td></tr>
+<tr><td>Ø30 h6</td><td>0,013 mm</td><td>0,0026 mm</td><td>Feinzeiger oder Feinmessgerät mit 0,001 mm</td></tr></table>
+<p>Findet sich kein passendes Messmittel, muss ein Eignungsnachweis geführt werden, z. B. eine Messsystemanalyse.</p>`,
+kompakt:`
+<ul>
+<li>Bezugstemperatur <b>20 °C</b>. Wärme dehnt Werkstück und Messgerät.</li>
+<li>Messkraft gleichmäßig, nicht zu fest. Senkrecht ablesen (keine Parallaxe).</li>
+<li><b>Systematisch</b>: konstante Ursache, bekannt, ausgleichbar (Temperatur, abgenutzte Messflächen).</li>
+<li><b>Zufällig</b>: unbekannt, nicht ausgleichbar (Schmutz, Grat, Kippen, schwankende Messkraft).</li>
+<li><b>Goldene Regel</b>: Messunsicherheit ≤ T : 10, höchstens T : 5.</li>
+<li>35 ± 0,1 → T 0,2 → 0,04 mm → 1/20-Nonius reicht nicht.</li>
+</ul>`,
+quiz:[
+{q:'Welche Bezugstemperatur gilt in der Messtechnik?',o:['0 °C','15 °C','20 °C','25 °C'],a:2,e:'Bei 20 °C sollen Werkstücke und Messgeräte in ihren Toleranzen liegen.'},
+{q:'Was ist ein Parallaxenfehler?',o:['ein abgenutzter Messschenkel','ein Ablesefehler durch schrägen Blickwinkel','zu hohe Temperatur','Schmutz auf dem Werkstück'],a:1,e:'Wer schräg auf die Skala schaut, liest einen falschen Wert ab.'},
+{q:'Systematische Messabweichungen sind …',o:['unbekannt und nicht ausgleichbar','bekannt und ausgleichbar','immer sehr groß','nur bei Lehren möglich'],a:1,e:'Größe und Vorzeichen sind bekannt, deshalb kann man sie ausgleichen.'},
+{q:'Welche Abweichung ist zufällig?',o:['abgenutzte Messflächen','gleichbleibend zu hohe Werkstücktemperatur','ein Span zwischen Messfläche und Werkstück','Steigungsfehler der Messspindel'],a:2,e:'Späne, Grat und Schmutz treten unvorhersehbar auf: zufällig.'},
+{q:'Was sagt die Goldene Regel der Messtechnik?',o:['Messunsicherheit höchstens 1/5 der Toleranz, besser 1/10','immer den Messschieber nehmen','Toleranz durch 2 teilen','Messen bei 0 °C'],a:0,e:'Messunsicherheit ≤ 1/10, im äußersten Fall 1/5 der Toleranz.'},
+{q:'Maß 35 ± 0,1. Darf ein Messschieber mit 1/20-Nonius verwendet werden?',o:['ja, 0,05 reicht','nein, T : 5 = 0,04 mm, der Nonius hat nur 0,05 mm','ja, Messschieber gehen immer','nein, man braucht eine Lehre'],a:1,e:'T = 0,2 mm, ein Fünftel davon 0,04 mm. 0,05 mm ist zu grob.'},
+{q:'250 ± 0,25: Welche Genauigkeit braucht das Messmittel mindestens?',o:['0,5 mm','0,25 mm','0,1 mm','0,01 mm'],a:2,e:'T = 0,5 mm, davon ein Fünftel = 0,1 mm.'}
+]};
+
+T.toleranzen={nr:3,title:'Toleranzen',area:'Freimaße, ISO 2768, ISO-Toleranzen · Antriebswelle',
+desc:'Abmaße, Grenzmaße und Toleranz, Allgemein- und ISO-Toleranzen mit dem Tabellenbuch und Tims Antriebswelle prüfen.',
+komplett:`
+<h3>Grundbegriffe</h3>
+<table><tr><th>Begriff</th><th>Bohrung</th><th>Welle</th><th>Bedeutung</th></tr>
+<tr><td>Nennmaß</td><td>N</td><td>N</td><td>das Maß auf der Zeichnung</td></tr>
+<tr><td>oberes Abmaß</td><td>ES</td><td>es</td><td>wie weit man nach oben abweichen darf</td></tr>
+<tr><td>unteres Abmaß</td><td>EI</td><td>ei</td><td>wie weit man nach unten abweichen darf</td></tr>
+<tr><td>Höchstmaß</td><td>G<sub>oB</sub> = N + ES</td><td>G<sub>oW</sub> = N + es</td><td>größtes erlaubtes Maß</td></tr>
+<tr><td>Mindestmaß</td><td>G<sub>uB</sub> = N + EI</td><td>G<sub>uW</sub> = N + ei</td><td>kleinstes erlaubtes Maß</td></tr>
+<tr><td>Toleranz</td><td>T = ES − EI</td><td>T = es − ei</td><td>Unterschied zwischen Höchst- und Mindestmaß, immer positiv</td></tr></table>
+<p>Großbuchstaben gelten für Bohrungen (Innenmaße), Kleinbuchstaben für Wellen (Außenmaße). <b>Abmaß</b> = Abweichung vom Nennmaß (mit Vorzeichen). <b>Grenzmaß</b> = das tatsächliche Höchst- oder Mindestmaß.</p>
+<div class="box"><b>„Das untere Abmaß ist immer negativ“ – falsch!</b> Bei 4 +0,1 ist das untere Abmaß 0. Bei 20 +0,3/+0,1 ist es sogar +0,1 mm. Bei einer Bohrung H7 ist EI immer 0.</div>
+<h3>Drei Arten von Toleranzen</h3>
+<table class="stack"><thead><tr><th>Art</th><th>Erkennst du an</th><th>Abmaße findest du</th></tr></thead><tbody>
+<tr><td>frei gewählte Toleranz</td><td>Abmaße stehen direkt am Maß, z. B. 15 ± 0,1</td><td>auf der Zeichnung</td></tr>
+<tr><td>Allgemeintoleranz (ISO 2768)</td><td>Maß ohne Angabe, im Schriftfeld steht z. B. „ISO 2768-m“</td><td>Tabellenbuch, Tabelle Allgemeintoleranzen</td></tr>
+<tr><td>ISO-Toleranz (ISO 286)</td><td>Buchstabe und Zahl am Maß, z. B. Ø30 h6</td><td>Tabellenbuch: Grundtoleranz IT und Grundabmaß</td></tr></tbody></table>
+<h3>Allgemeintoleranzen ISO 2768</h3>
+<table><tr><th>Längenmaße</th><th>über 0,5 bis 3</th><th>über 3 bis 6</th><th>über 6 bis 30</th><th>über 30 bis 120</th><th>über 120 bis 400</th></tr>
+<tr><td>f (fein)</td><td>± 0,05</td><td>± 0,05</td><td>± 0,1</td><td>± 0,15</td><td>± 0,2</td></tr>
+<tr><td>m (mittel)</td><td>± 0,1</td><td>± 0,1</td><td>± 0,2</td><td>± 0,3</td><td>± 0,5</td></tr>
+<tr><td>c (grob)</td><td>± 0,2</td><td>± 0,3</td><td>± 0,5</td><td>± 0,8</td><td>± 1,2</td></tr></table>
+<p>Für gebrochene Kanten (Fasen, Rundungen) gibt es eine eigene Tabelle: bei „m“ von über 0,5 bis 3 mm ± 0,2 mm. „bis“ heißt „bis einschließlich“: 120 liegt noch im Bereich „über 30 bis 120“.</p>
+<h3>ISO-Toleranzen</h3>
+<p>Ø30 h6: <b>30</b> = Nennmaß, <b>h</b> = Lage des Toleranzfelds (Grundabmaß, Kleinbuchstabe = Welle), <b>6</b> = Toleranzgrad. Je größer die Zahl, desto größer die Toleranz. Bei größerem Nennmaß wird die Toleranz bei gleichem Grad ebenfalls größer.</p>
+<ol><li>Grundtoleranz IT im Tabellenbuch ablesen (Toleranzgrad und Nennmaßbereich).</li>
+<li>Grundabmaß ablesen: Bei Wellen a bis h steht dort es, bei Bohrungen A bis H steht EI.</li>
+<li>Zweites Abmaß berechnen: ei = es − IT bzw. ES = EI + IT.</li></ol>
+<div class="box p"><b>Merke:</b> Bohrung H: EI = 0 → Mindestmaß = Nennmaß. Welle h: es = 0 → Höchstmaß = Nennmaß.</div>
+<p><b>Beispiel Welle Ø40 f7:</b> IT7 (30 bis 50) = 25 µm, f: es = −25 µm, ei = −25 − 25 = −50 µm. Grenzmaße 39,975 und 39,950 mm, Toleranz 0,025 mm.</p>
+<h3>Tims Antriebswelle (E295, ISO 2768-m)</h3>
+<table class="stack"><thead><tr><th>Maß</th><th>Art</th><th>Mindestmaß</th><th>Höchstmaß</th><th>Ist</th><th>Ergebnis</th></tr></thead><tbody>
+<tr><td>Ø30 h6</td><td>ISO (IT6 = 13 µm, es = 0)</td><td>29,987</td><td>30,000</td><td>29,992</td><td>i. O.</td></tr>
+<tr><td>Ø25 g6</td><td>ISO (IT6 = 13 µm, es = −7 µm)</td><td>24,980</td><td>24,993</td><td>24,996</td><td><b>zu groß</b></td></tr>
+<tr><td>Ø6 H7</td><td>ISO (IT7 = 12 µm, EI = 0)</td><td>6,000</td><td>6,012</td><td>6,008</td><td>i. O.</td></tr>
+<tr><td>Ø40</td><td>Allgemein m (± 0,3)</td><td>39,7</td><td>40,3</td><td>40,12</td><td>i. O.</td></tr>
+<tr><td>40</td><td>Allgemein m (± 0,3)</td><td>39,7</td><td>40,3</td><td>39,82</td><td>i. O.</td></tr>
+<tr><td>15 ± 0,1</td><td>frei gewählt</td><td>14,9</td><td>15,1</td><td>15,05</td><td>i. O.</td></tr>
+<tr><td>120</td><td>Allgemein m (± 0,3)</td><td>119,7</td><td>120,3</td><td>120,20</td><td>i. O.</td></tr>
+<tr><td>10</td><td>Allgemein m (± 0,2)</td><td>9,8</td><td>10,2</td><td>10,05</td><td>i. O.</td></tr>
+<tr><td>Fase 1 × 45°</td><td>Allgemein m, Kanten (± 0,2)</td><td>0,8</td><td>1,2</td><td>1,1</td><td>i. O.</td></tr></tbody></table>
+<p><b>Ergebnis:</b> 8 von 9 Maßen sind in Ordnung. Ø25 g6 ist 3 µm zu groß. Weil noch Material da ist, kann die Welle nachgearbeitet werden. Die Welle darf so nicht in die Montage.</p>
+<p class="note">Die ISO-Abmaße (IT6 = 13 µm, g = −7 µm, IT7 = 12 µm) sind Standardwerte aus ISO 286. Vergleiche sie mit deinem Tabellenbuch.</p>
+<h3>Lernzirkel Station 1</h3>
+<table class="stack"><thead><tr><th>Angabe</th><th>Ist</th><th>Go</th><th>Gu</th><th>T</th><th>Ergebnis</th></tr></thead><tbody>
+<tr><td>56 ± 0,2</td><td>55,75</td><td>56,2</td><td>55,8</td><td>0,4</td><td>n. i. O. (zu klein)</td></tr>
+<tr><td>30 ± 0,2</td><td>31,1</td><td>30,2</td><td>29,8</td><td>0,4</td><td>n. i. O. (zu groß)</td></tr>
+<tr><td>4 + 0,1</td><td>4,0</td><td>4,1</td><td>4,0</td><td>0,1</td><td>i. O. (genau Mindestmaß)</td></tr>
+<tr><td>16 ± 0,1</td><td>15,9</td><td>16,1</td><td>15,9</td><td>0,2</td><td>i. O. (genau Mindestmaß)</td></tr>
+<tr><td>36 ± 0,1</td><td>36,0</td><td>36,1</td><td>35,9</td><td>0,2</td><td>i. O.</td></tr></tbody></table>`,
+kompakt:`
+<ul>
+<li>Höchstmaß = N + oberes Abmaß, Mindestmaß = N + unteres Abmaß, T = Höchstmaß − Mindestmaß.</li>
+<li>Großbuchstaben = Bohrung (ES, EI), Kleinbuchstaben = Welle (es, ei).</li>
+<li>Das untere Abmaß ist <b>nicht</b> immer negativ (z. B. 4 + 0,1 → 0).</li>
+<li>Freimaß: Abmaße am Maß. Allgemeintoleranz: ISO 2768 im Schriftfeld. ISO-Toleranz: Buchstabe + Zahl.</li>
+<li>ISO 2768-m: über 6–30 ± 0,2, über 30–120 ± 0,3.</li>
+<li>H: EI = 0. h: es = 0. Zweites Abmaß über IT berechnen.</li>
+<li>In Ordnung, wenn Mindestmaß ≤ Ist ≤ Höchstmaß.</li>
+</ul>`,
+quiz:[
+{q:'Wie berechnest du das Höchstmaß einer Welle?',o:['N + es','N − es','es − ei','N + ei'],a:0,e:'Höchstmaß = Nennmaß + oberes Abmaß.'},
+{q:'Was ist die Toleranz von 56 ± 0,2?',o:['0,2 mm','0,4 mm','56,2 mm','0,1 mm'],a:1,e:'T = 56,2 − 55,8 = 0,4 mm.'},
+{q:'„Das untere Abmaß ist immer negativ.“ Stimmt das?',o:['ja','nein, z. B. 4 + 0,1 hat das untere Abmaß 0'],a:1,e:'Es kann 0 oder sogar positiv sein.'},
+{q:'Was bedeutet ein Großbuchstabe wie in Ø6 H7?',o:['eine Welle','eine Bohrung','einen Winkel','eine Fase'],a:1,e:'Großbuchstaben = Bohrungen, Kleinbuchstaben = Wellen.'},
+{q:'Welches obere Abmaß hat eine Welle mit h?',o:['es = 0','es = IT','ei = 0','es = −IT'],a:0,e:'Bei h ist es = 0, das Höchstmaß ist das Nennmaß.'},
+{q:'Ein Maß ohne Toleranz, im Schriftfeld steht ISO 2768-m. Wo findest du die Abmaße?',o:['auf der Zeichnung am Maß','im Tabellenbuch bei den Allgemeintoleranzen','nirgends, es gibt keine','beim Meister'],a:1,e:'Für Maße ohne Angabe gilt die Allgemeintoleranz aus dem Tabellenbuch.'},
+{q:'ISO 2768-m bei 120 mm: welche Abmaße?',o:['± 0,2','± 0,3','± 0,5','± 0,8'],a:1,e:'„bis“ heißt einschließlich: 120 liegt in „über 30 bis 120“ → ± 0,3.'},
+{q:'Gu = 29,8 mm, Go = 30,2 mm, Ist = 30,25 mm. Ergebnis?',o:['in Ordnung','zu groß','zu klein'],a:1,e:'30,25 liegt über dem Höchstmaß 30,2.'},
+{q:'Wer hat die größere Toleranz: Ø30 H7 oder Ø30 H9?',o:['H7','H9','beide gleich'],a:1,e:'Je größer der Toleranzgrad, desto größer die Toleranz.'}
+]};
+
+T.winkel={nr:4,title:'Winkel',area:'Winkelarten, Lochkreis, Grad und Minuten',
+desc:'Winkelarten, Winkel im Dreieck und am Lochkreis berechnen und zwischen Grad-Minuten und Dezimalgrad umrechnen.',
+komplett:`
+<h3>Winkel und Winkelarten</h3>
+<p>Ein Winkel entsteht, wenn zwei Strahlen (<b>Schenkel</b>) von einem gemeinsamen Punkt (<b>Scheitelpunkt</b>) ausgehen. Winkel heißen α, β, γ, δ und werden in Grad (°) gemessen.</p>
+<table><tr><th>Winkelart</th><th>Größe</th></tr>
+<tr><td>spitzer Winkel</td><td>kleiner als 90°</td></tr><tr><td>rechter Winkel</td><td>genau 90°</td></tr><tr><td>stumpfer Winkel</td><td>größer als 90°, kleiner als 180°</td></tr>
+<tr><td>gestreckter Winkel</td><td>genau 180°</td></tr><tr><td>überstumpfer Winkel</td><td>größer als 180°, kleiner als 360°</td></tr><tr><td>Vollwinkel</td><td>genau 360°</td></tr></table>
+<p><b>Winkel auf der Uhr:</b> 3:00 → 90° (rechter Winkel) · 4:00 → 120° (stumpf) · 6:00 → 180° (gestreckt) · 2:30 → 105° (stumpf; der Stundenzeiger steht schon zwischen 2 und 3).</p>
+<h3>Winkel berechnen</h3>
+<ul><li><b>Dreieck</b>: α + β + γ = 180°. Im rechtwinkligen Dreieck: α + β = 90°.</li>
+<li><b>Nebenwinkel</b> an einer Geraden: α + β = 180°.</li>
+<li><b>Mittelpunktswinkel</b> am Lochkreis mit n Bohrungen: α = 360° : n. Die nächste Bohrung: Mittelpunktswinkel addieren.</li></ul>
+<table><tr><th>Aufgabe</th><th>Lösung</th></tr>
+<tr><td>Dreieck: α = 17°, β = 47°</td><td>γ = 180° − 64° = 116°</td></tr>
+<tr><td>rechtwinklig: α = 38°</td><td>β = 90° − 38° = 52°</td></tr>
+<tr><td>Nebenwinkel 115°</td><td>Winkel = 180° − 115° = 65°</td></tr>
+<tr><td>6 Bohrungen, Bohrung 1 bei 0°</td><td>0°, 60°, 120°, 180°, 240°, 300°</td></tr></table>
+<h3>Grad, Minuten, Sekunden</h3>
+<p><b>1° = 60′</b> (Minuten), <b>1′ = 60″</b> (Sekunden), 1° = 3 600″. Achtung: 22° 30′ ist <b>nicht</b> 22,30°, sondern 22,5°.</p>
+<table><tr><th>Umrechnung</th><th>So rechnest du</th><th>Beispiel</th></tr>
+<tr><td>Minuten → Grad</td><td>Minuten : 60</td><td>30′ = 0,5°</td></tr>
+<tr><td>Sekunden → Grad</td><td>Sekunden : 3 600</td><td>1 800″ = 0,5°</td></tr>
+<tr><td>Grad → Minuten</td><td>Grad · 60</td><td>0,25° = 15′</td></tr></table>
+<p><b>2° 51′ 40″ → Dezimal:</b> 51 : 60 = 0,85° · 40 : 3 600 = 0,0111° · zusammen ≈ 2,86°.<br><b>15,71° → Grad, Minuten, Sekunden:</b> 15° · 0,71 · 60 = 42,6′ → 42′ · 0,6 · 60 = 36″ → 15° 42′ 36″.</p>
+<p><b>Rechnen mit Minuten:</b> 48° 32′ + 8° 45′ = 56° 77′ = 57° 17′. 90° − 33° 41′ = 89° 60′ − 33° 41′ = 56° 19′. Ab 60′ wird 1° daraus, beim Abziehen „borgst“ du 1° = 60′.</p>
+<h3>Fall: Anschlussflansch für Bens CNC-Programm</h3>
+<p>8 Bohrungen auf dem Lochkreis, Bohrung 1 bei 22° 30′. Mittelpunktswinkel: 360° : 8 = 45°.</p>
+<table><tr><th>Bohrung</th><th>Grad und Minuten</th><th>Dezimal (CNC)</th></tr>
+<tr><td>1</td><td>22° 30′</td><td>22,5°</td></tr><tr><td>2</td><td>67° 30′</td><td>67,5°</td></tr><tr><td>3</td><td>112° 30′</td><td>112,5°</td></tr><tr><td>4</td><td>157° 30′</td><td>157,5°</td></tr>
+<tr><td>5</td><td>202° 30′</td><td>202,5°</td></tr><tr><td>6</td><td>247° 30′</td><td>247,5°</td></tr><tr><td>7</td><td>292° 30′</td><td>292,5°</td></tr><tr><td>8</td><td>337° 30′</td><td>337,5°</td></tr></table>
+<p><b>Schräge mit α = 33° 41′:</b> β = 90° − 33° 41′ = <b>56° 19′</b> · γ = 180° − 33° 41′ = <b>146° 19′</b> · δ = 180° − 56° 19′ = <b>123° 41′</b>.</p>
+<p class="note">Übung 3: 12° 45′ = 12,75° · 67° 30′ = 67,5° · 27,5° = 27° 30′ · 62,67° = 62° 40′ 12″ · 25° 15′ + 12° 35′ = 37° 50′ · 180° − 56° 19′ = 123° 41′.</p>`,
+kompakt:`
+<ul>
+<li>Spitz &lt; 90° · recht = 90° · stumpf 90°–180° · gestreckt = 180° · überstumpf 180°–360° · voll = 360°</li>
+<li>Dreieck: α + β + γ = 180° · rechtwinklig: α + β = 90° · Nebenwinkel: 180°</li>
+<li>Lochkreis: α = 360° : n, dann jeweils addieren.</li>
+<li>1° = 60′ = 3 600″. Minuten : 60 = Grad. 22° 30′ = 22,5° (nicht 22,30°!).</li>
+<li>Ab 60′ ein Grad dazu, beim Abziehen 1° = 60′ borgen.</li>
+</ul>`,
+quiz:[
+{q:'Wie heißt ein Winkel von 135°?',o:['spitz','recht','stumpf','überstumpf'],a:2,e:'Größer als 90° und kleiner als 180°: stumpf.'},
+{q:'Im Dreieck sind α = 17° und β = 47°. Wie groß ist γ?',o:['64°','116°','126°','90°'],a:1,e:'180° − 17° − 47° = 116°.'},
+{q:'8 Bohrungen auf dem Lochkreis. Mittelpunktswinkel?',o:['8°','40°','45°','60°'],a:2,e:'360° : 8 = 45°.'},
+{q:'Was ist 22° 30′ als Dezimalzahl?',o:['22,30°','22,5°','22,03°','22,05°'],a:1,e:'30′ = 30 : 60 = 0,5°.'},
+{q:'Wie viele Sekunden hat ein Grad?',o:['60','360','3 600','100'],a:2,e:'1° = 60′ = 60 · 60″ = 3 600″.'},
+{q:'90° − 33° 41′ = ?',o:['56° 19′','57° 59′','56° 59′','57° 19′'],a:0,e:'89° 60′ − 33° 41′ = 56° 19′.'},
+{q:'48° 32′ + 8° 45′ = ?',o:['56° 77′','57° 17′','56° 17′','57° 7′'],a:1,e:'56° 77′, und 60′ werden zu 1°: 57° 17′.'},
+{q:'Wie groß ist der Nebenwinkel von 115°?',o:['65°','75°','245°','25°'],a:0,e:'180° − 115° = 65°.'},
+{q:'Welcher Winkel liegt um 3:00 Uhr zwischen den Zeigern?',o:['30°','60°','90°','180°'],a:2,e:'Ein Viertel von 360° = 90°, ein rechter Winkel.'}
+]};
+
+/* ---------- Prüfung ---------- */
+const EXAM={min:60,A:[
+T.pruefen.quiz[0],T.pruefen.quiz[1],T.messfehler.quiz[2],T.messfehler.quiz[5],T.toleranzen.quiz[1],T.toleranzen.quiz[2],
+T.toleranzen.quiz[6],T.winkel.quiz[2],T.winkel.quiz[3],T.winkel.quiz[5]],
+B:[
+{q:'Erklären Sie den Unterschied zwischen Messen und Lehren. Nennen Sie je ein Beispiel.',p:4,
+ m:'<b>Messen</b>: Eine Länge oder ein Winkel wird mit einem Messgerät verglichen, das Ergebnis ist ein Zahlenwert (z. B. Messschieber: 24,9 mm). <b>Lehren</b>: Der Prüfgegenstand wird mit einer Lehre verglichen, das Ergebnis ist nur Gut oder Ausschuss (z. B. Grenzlehrdorn für eine Bohrung). (je 2 Punkte)'},
+{q:'Das Maß 35 ± 0,1 soll gemessen werden. Erklären Sie die Goldene Regel der Messtechnik und entscheiden Sie, ob ein Messschieber mit 1/20-Nonius verwendet werden darf.',p:4,
+ m:'Die Messunsicherheit soll höchstens 1/10, im äußersten Fall 1/5 der Toleranz betragen (2 Punkte). T = 0,2 mm, 1/5 davon = 0,04 mm. Der 1/20-Nonius liest nur auf 0,05 mm genau, das ist zu grob. Er darf <b>nicht</b> verwendet werden, besser eine Bügelmessschraube (2 Punkte).'},
+{q:'Ø25 g6 (IT6 = 13 µm, es = −7 µm). Berechnen Sie das untere Abmaß, die Grenzmaße und entscheiden Sie für das Istmaß 24,996 mm.',p:4,
+ m:'ei = es − IT = −7 − 13 = <b>−20 µm</b> (1 Punkt). Höchstmaß 25 − 0,007 = <b>24,993 mm</b>, Mindestmaß 25 − 0,020 = <b>24,980 mm</b> (2 Punkte). 24,996 > 24,993 → <b>zu groß</b>, nicht in Ordnung (1 Punkt).'},
+{q:'Nennen Sie je zwei Beispiele für systematische und zufällige Messabweichungen und erklären Sie, welche man ausgleichen kann.',p:4,
+ m:'Systematisch: zu hohe Werkstücktemperatur, abgenutzte Messflächen, gleichbleibend hohe Messkraft. Zufällig: Grat, Späne, Schmutz, Kippfehler, schwankende Messkraft (2 Punkte). Systematische sind in Größe und Vorzeichen bekannt und daher ausgleichbar, zufällige nicht (2 Punkte).'},
+{q:'Ein Flansch hat 8 Bohrungen auf dem Lochkreis, Bohrung 1 liegt bei 22° 30′. Berechnen Sie die Winkel der Bohrungen 2 bis 4 als Dezimalzahl für das CNC-Programm.',p:4,
+ m:'Mittelpunktswinkel 360° : 8 = 45° (1 Punkt). 22° 30′ = 22,5°. Bohrung 2: <b>67,5°</b>, Bohrung 3: <b>112,5°</b>, Bohrung 4: <b>157,5°</b> (3 Punkte).'}
+]};
+const GRADES=[[92,'1 · sehr gut'],[81,'2 · gut'],[67,'3 · befriedigend'],[50,'4 · ausreichend'],[30,'5 · mangelhaft'],[0,'6 · ungenügend']];
+
+/* ---------- Spiele ---------- */
+const BINS=[['OK','in Ordnung','Gu ≤ Ist ≤ Go','#1d7a46'],['GR','zu groß','über Go','#b3261e'],['KL','zu klein','unter Gu','#12505f']];
+const SORT=[
+[['Gu 29,8 · Go 30,2 · Ist 30,15','OK'],['Gu 29,8 · Go 30,2 · Ist 30,25','GR'],['Gu 29,8 · Go 30,2 · Ist 29,80','OK'],['56 ± 0,2 · Ist 55,75','KL'],['30 ± 0,2 · Ist 31,1','GR'],['16 ± 0,1 · Ist 15,9','OK']],
+[['4 + 0,1 · Ist 4,0','OK'],['4 + 0,1 · Ist 4,12','GR'],['15 ± 0,1 · Ist 15,05','OK'],['Ø25 g6 (24,980 bis 24,993) · Ist 24,996','GR'],['Ø30 h6 (29,987 bis 30,000) · Ist 29,992','OK'],['Ø6 H7 (6,000 bis 6,012) · Ist 5,998','KL']],
+[['Ø40, ISO 2768-m · Ist 40,12','OK'],['10, ISO 2768-m · Ist 10,25','GR'],['120, ISO 2768-m · Ist 120,20','OK'],['Ø40 f7 (39,950 bis 39,975) · Ist 39,94','KL'],['36 ± 0,1 · Ist 36,0','OK'],['20 −0,2 · Ist 20,05','GR'],['50 ± 0,3 · Ist 49,65','KL'],['Fase 1 × 45°, ISO 2768-m · Ist 1,1','OK']]];
+const SORTCFG={title:'Toleranz-Prüfer',levels:['Level 1: Freimaße','Level 2: Tims Antriebswelle','Level 3: Gemischt, mit Zeitdruck (8 Sekunden pro Maß)'],
+ how:'Ein Messwert kommt auf dem Band. Ist das Maß in Ordnung, zu groß oder zu klein? Rechne Höchst- und Mindestmaß im Kopf.',lost:'Keine Leben mehr. Schau dir in Thema 3 an, wie du Grenzmaße berechnest.',topic:'toleranzen',topicName:'Thema 3'};
+
+const OILS=[{id:'sm',n:'Stahlmaßstab · 0,5 mm',k:'Stahlmaßstab',c:'#8aa9b2'},{id:'n10',n:'Messschieber 1/10 · 0,1 mm',k:'Messschieber 1/10',c:'#5d97a6'},
+{id:'n20',n:'Messschieber 1/20 · 0,05 mm',k:'Messschieber 1/20',c:'#3b7383'},{id:'n50',n:'Messschieber 1/50 · 0,02 mm',k:'Messschieber 1/50',c:'#12505f'},
+{id:'bm',n:'Bügelmessschraube · 0,01 mm',k:'Bügelmessschraube',c:'#c77d16'},{id:'fz',n:'Feinzeiger · 0,001 mm',k:'Feinzeiger',c:'#b3261e'}];
+const OILTASKS=[
+{t:'Längenmaß 250 ± 0,25',d:'Welches ist das einfachste Messmittel, das die Goldene Regel (T : 5) erfüllt?',ok:k=>k==='Messschieber 1/10',w:'T = 0,5 mm, T : 5 = 0,1 mm → Messschieber 1/10.'},
+{t:'Längenmaß 300 ± 1,5',d:'Einfachstes geeignetes Messmittel?',ok:k=>k==='Stahlmaßstab',w:'T = 3 mm, T : 5 = 0,6 mm → der Stahlmaßstab (0,5 mm) reicht.'},
+{t:'Längenmaß 35 ± 0,1',d:'Einfachstes geeignetes Messmittel?',ok:k=>k==='Messschieber 1/50',w:'T = 0,2 mm, T : 5 = 0,04 mm. 1/20 (0,05) ist zu grob, 1/50 (0,02) passt.'},
+{t:'Längenmaß 40 ± 0,15',d:'Einfachstes geeignetes Messmittel?',ok:k=>k==='Messschieber 1/20',w:'T = 0,3 mm, T : 5 = 0,06 mm → Messschieber 1/20 (0,05).'},
+{t:'Durchmesser 20 ± 0,03',d:'Einfachstes geeignetes Messmittel?',ok:k=>k==='Bügelmessschraube',w:'T = 0,06 mm, T : 5 = 0,012 mm → Bügelmessschraube (0,01).'},
+{t:'Lagersitz Ø30 h6 (T = 0,013 mm)',d:'Einfachstes geeignetes Messmittel?',ok:k=>k==='Feinzeiger',w:'T : 5 = 0,0026 mm → nur der Feinzeiger mit 0,001 mm reicht.'},
+{t:'Längenmaß 15 ± 0,1',d:'Einfachstes geeignetes Messmittel?',ok:k=>k==='Messschieber 1/50',w:'T = 0,2 mm, T : 5 = 0,04 mm → Messschieber 1/50.'}];
+const OILCFG={title:'Messmittel-Theke',lost:'Keine Leben mehr. Schau dir in Thema 2 die Goldene Regel an.',topic:'messfehler',topicName:'Thema 2'};
+
+/* ---------- Abzeichen ---------- */
+const BADGES=[['quiz-pruefen','Prüf-Profi','LF 2 · Thema 1','#12505f'],['quiz-messfehler','Messfehler','LF 2 · Thema 2','#7a5ea8'],
+['quiz-toleranzen','Toleranzen','LF 2 · Thema 3','#b3261e'],['quiz-winkel','Winkel','LF 2 · Thema 4','#1d7a46'],
+['spiel-sortieren','Toleranz-Prüfer','LF 2 · Spiel','#c77d16'],['spiel-oel','Messmittel-Profi','LF 2 · Spiel','#3d8a4f'],['spiel-mathe','Winkel-Blitz','LF 2 · Spiel','#2f6f8f'],['pruefung','Prüfung bestanden','LF 2 · Prüfung','#f26b1d']];
+function medal(k){
+ const m=BADGES.find(x=>x[0]===k),b=store.info(k),on=!!b,c=on?m[3]:'#9aa9ae',nm=on?(b.n||store.name()):'';
+ const long=m[1].length>15;
+ return `<svg class="medal${on?'':' off'}" viewBox="0 0 220 290" role="img" aria-label="Abzeichen ${esc(m[1])}${on?(nm?' für '+esc(nm):'')+(b.d?' am '+esc(b.d):''):', noch offen'}">
+ <path d="M72 160 L48 278 L82 262 L100 290 L112 172Z" fill="${c}" opacity=".8"/><path d="M148 160 L172 278 L138 262 L120 290 L108 172Z" fill="${c}" opacity=".8"/>
+ <circle cx="110" cy="110" r="100" fill="${c}"/><circle cx="110" cy="110" r="86" fill="#fff"/><circle cx="110" cy="110" r="79" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 5"/>
+ <text x="110" y="62" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#53656c">${esc(m[2])}</text>
+ <text x="110" y="98" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${long?21:26}" fill="#14232a"${long?' textLength="150" lengthAdjust="spacingAndGlyphs"':''}>${esc(m[1])}</text>
+ ${on?`<line x1="60" y1="110" x2="160" y2="110" stroke="${c}" stroke-width="2"/>
+ <text x="110" y="134" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="${nm.length>16?13:16}" fill="#14232a">${esc(nm||'Name fehlt')}</text>
+ <text x="110" y="155" text-anchor="middle" font-family="Barlow,sans-serif" font-size="13" fill="#53656c">${b.d?'am '+esc(b.d):''}${b.g?' · Note '+esc(String(b.g).split(' ')[0]):''}</text>`
+ :`<text x="110" y="140" text-anchor="middle" font-family="Barlow,sans-serif" font-size="14" fill="#53656c">noch offen</text>`}
+ </svg>`;
+}
+const bslot=k=>`<div class="bslot" data-k="${k}"></div>`;
+function fillSlots(root){
+ root.querySelectorAll('.bslot').forEach(el=>{
+  if(!store.name()){el.innerHTML=`<p><b>Geschafft!</b> Wie heißt du? Dein Name kommt auf das Abzeichen.</p><form><input aria-label="Dein Name" placeholder="Vor- und Nachname" maxlength="30" required><button class="btn">Abzeichen ausstellen</button></form>`;
+   el.querySelector('form').onsubmit=e=>{e.preventDefault();const v=el.querySelector('input').value.trim();if(v){store.setName(v);fillSlots(root)}};}
+  else el.innerHTML=medal(el.dataset.k)+'<p class="note">Mach einen Screenshot, wenn du es deiner Lehrkraft zeigen willst.</p>';
+ });
+}
+function medalSection(){
+ const nm=store.name(),n=BADGES.filter(([k])=>store.info(k)).length;
+ return `<section class="sec" id="abz"><div class="wrap"><h2>Meine Abzeichen · ${n} von ${BADGES.length}</h2>
+ <p class="lead">Für jedes abgeschlossene Modul bekommst du ein Abzeichen mit deinem Namen und dem Datum. Ein Thema ist abgeschlossen, wenn du das Quiz mit mindestens 80 % schaffst.</p>
+ <form class="namebox" id="nf" style="justify-content:flex-start"><label for="nm">Name auf den Abzeichen:</label><input id="nm" value="${esc(nm)}" placeholder="Vor- und Nachname" maxlength="30"><button class="btn ghost">Speichern</button></form>
+ <div class="medals">${BADGES.map(([k])=>`<button data-m="${k}" aria-label="Abzeichen groß anzeigen">${medal(k)}</button>`).join('')}</div>
+ <p class="note">Die Abzeichen werden nur in diesem Browser auf diesem Gerät gespeichert.</p></div></section>
+ <dialog class="big" id="dlg"><div id="dlgc"></div><div class="row"><button class="btn" id="dlgx">Schließen</button></div></dialog>`;
+}
+function bindMedals(){
+ const f=document.getElementById('nf');if(!f)return;
+ f.onsubmit=e=>{e.preventDefault();const v=document.getElementById('nm').value.trim();if(v){store.setName(v);viewStart();document.getElementById('abz').scrollIntoView()}};
+ const d=document.getElementById('dlg');document.getElementById('dlgx').onclick=()=>d.close();
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.getElementById('dlgc').innerHTML=medal(b.dataset.m);try{d.showModal()}catch(e){d.setAttribute('open','')}});
+}
+
+/* ---------- Ansichten ---------- */
+const app=document.getElementById('app');
+const topics=Object.keys(T);
+
+function lathe(){
+ const hs=[['pruefen',20,30,'Messen und Lehren'],['messfehler',20,80,'Messfehler'],['toleranzen',40,316,'Toleranzen'],['winkel',430,316,'Winkel']];
+ const holes=Array.from({length:8},(_,i)=>{const a=(22.5+45*i)*Math.PI/180;return `<circle cx="${(520+62*Math.cos(a)).toFixed(1)}" cy="${(170-62*Math.sin(a)).toFixed(1)}" r="9" fill="#0d3f4b" stroke="#0a2e37" stroke-width="2"/>`}).join('');
+ return `<svg class="lathe" viewBox="0 0 640 380" role="img" aria-label="Antriebswelle mit Toleranzangaben und ein Anschlussflansch mit acht Bohrungen auf dem Lochkreis">
+ <rect x="0" y="0" width="640" height="380" fill="#0d3f4b" rx="14"/>
+ <g stroke="#0a2e37" stroke-width="2"><rect x="60" y="165" width="100" height="70" fill="#c9d8dc"/><rect x="160" y="145" width="40" height="110" fill="#a9c3ca"/><rect x="200" y="175" width="170" height="50" fill="#c9d8dc"/></g>
+ <circle cx="345" cy="200" r="7" fill="#0d3f4b"/>
+ <line x1="40" y1="200" x2="390" y2="200" stroke="#f3c44b" stroke-width="1.5" stroke-dasharray="12 4 2 4"/>
+ <g font-family="Barlow,sans-serif" font-size="14" font-weight="700" fill="#ffffff"><text x="78" y="158">Ø30 h6</text><text x="160" y="138">Ø40</text><text x="232" y="168">Ø25 g6</text><text x="318" y="250">Ø6 H7</text><text x="160" y="282">15 ± 0,1</text></g>
+ <circle cx="520" cy="170" r="92" fill="#a9c3ca" stroke="#0a2e37" stroke-width="2"/><circle cx="520" cy="170" r="62" fill="none" stroke="#12505f" stroke-width="1.5" stroke-dasharray="6 4"/><circle cx="520" cy="170" r="26" fill="#0d3f4b"/>${holes}
+ <line x1="520" y1="170" x2="612" y2="170" stroke="#f26b1d" stroke-width="2"/><path d="M560 170 A40 40 0 0 0 557 155" fill="none" stroke="#f26b1d" stroke-width="2"/><text x="566" y="160" font-family="Barlow,sans-serif" font-size="12" font-weight="700" fill="#14232a">22° 30′</text>
+ ${hs.map(([id,x,y,l])=>{const w=l.length*8.4+44;return `<a class="hot" href="#${id}" aria-label="Thema ${l} öffnen"><rect x="${x}" y="${y}" width="${w}" height="32" rx="16" fill="#ffffff"/><text x="${x+14}" y="${y+21}" font-size="15" font-weight="700" fill="#12505f">${T[id].nr} · ${l}</text></a>`}).join('')}
+ </svg>`;
+}
+function topicCard(id){
+ const t=T[id],b=store.get();
+ return `<div class="card"><span class="num">Thema ${t.nr}</span><span class="k">${t.area}</span><h3>${t.title}</h3><p>${t.desc}</p>
+ <div class="tags"><span class="tag">Komplett</span><span class="tag">Kompakt</span><span class="tag ${b['quiz-'+id]?'got':''}">Quiz${b['quiz-'+id]?' · Abzeichen':''}</span></div>
+ <a class="btn" href="#${id}">Thema öffnen</a></div>`;
+}
+const GAMES=[['spiel-sortieren','Toleranz-Prüfer','Thema 3','Messwerte rollen über das Band. In Ordnung, zu groß oder zu klein? 3 Level, 3 Leben.'],
+['spiel-oel','Messmittel-Theke','Thema 2','Wähl nach der Goldenen Regel das einfachste Messmittel, das für die Toleranz fein genug ist.'],
+['spiel-mathe','Winkel-Blitz','Thema 3 und 4','60 Sekunden: Winkel umrechnen, Dreieck, Nebenwinkel, Lochkreis und Grenzmaße.']];
+function gameCard([id,t,a,d]){const b=store.get();return `<div class="card"><span class="k">${a}</span><h3>${t}</h3><p>${d}</p><div class="tags"><span class="tag ${b[id]?'got':''}">${b[id]?'Abzeichen erhalten':'Abzeichen'}</span></div><a class="btn" href="#${id}">Spiel starten</a></div>`}
+
+function viewStart(){
+ const b=store.get(),n=BADGES.filter(([k])=>store.info(k)).length;
+ app.innerHTML=`<section class="hero"><div class="wrap">
+ <div><h1>Prüfen, Toleranzen und Winkel</h1>
+ <p>Lernfeld 2, Fertigen von Bauelementen mit Maschinen: messen und lehren, Messfehler, Toleranzen an der Antriebswelle und Winkel am Lochkreis. Wähle ein Thema im Bild oder unten in der Liste. Jedes Thema hat eine Komplett-Version, eine Kompakt-Version und ein Quiz.</p>
+ <div class="meta"><div><b>4</b><span>Themen</span></div><div><b>3</b><span>Spiele</span></div><div><b>${n}/8</b><span>Abzeichen</span></div></div></div>
+ <div>${lathe()}</div></div></section>
+ <section class="sec"><div class="wrap"><h2>Themen</h2><p class="lead">In der Reihenfolge des Unterrichts.</p><div class="grid">${topics.map(topicCard).join('')}</div></div></section>
+ <section class="sec" style="background:var(--pet2)"><div class="wrap"><h2>Prüfungssimulation</h2><p class="lead">Block B im IHK/PAL-Format: 60 Minuten, gebundene und ungebundene Aufgaben, Note nach IHK-Schlüssel.</p>
+ <div class="grid"><div class="card"><span class="k">Alle vier Themen</span><h3>Übung im Prüfungsformat</h3><p>Teil A: 10 Aufgaben mit einer richtigen Antwort (je 2 Punkte). Teil B: 5 Aufgaben mit eigener Antwort, die du danach mit der Musterlösung bewertest (je 4 Punkte).</p><div class="tags"><span class="tag">60 min</span><span class="tag">40 Punkte</span><span class="tag ${b.pruefung?'got':''}">${store.info('pruefung')?'Bestnote: '+esc(store.info('pruefung').g||''):'Note'}</span></div><a class="btn" href="#pruefung">Prüfung starten</a></div></div></div></section>
+ <section class="sec"><div class="wrap"><h2>Spiele</h2><p class="lead">Üben mit Tempo. Jedes Spiel gehört zu einem Thema.</p><div class="grid">${GAMES.map(gameCard).join('')}</div></div></section>`+medalSection();
+ bindMedals();
+}
+function viewSpiele(){app.innerHTML=`<section class="sec"><div class="wrap"><h2>Spiele</h2><p class="lead">Jedes Spiel gehört zu einem Thema.</p><div class="grid">${GAMES.map(gameCard).join('')}</div></div></section>`}
+
+function viewTopic(id){
+ const t=T[id];
+ app.innerHTML=`<div class="tbar"><div class="wrap"><div class="crumb"><a href="#start">Übersicht</a> · Thema ${t.nr}</div><h1>${t.title}</h1><div class="crumb">${t.area}</div>
+ <div class="tabs" role="tablist"><button data-tab="komplett" class="on">Komplett</button><button data-tab="kompakt">Kompakt</button><button data-tab="quiz">Quiz</button></div></div></div>
+ <div class="wrap"><div id="pane"></div></div>`;
+ const pane=document.getElementById('pane');
+ const show=tab=>{app.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  if(tab==='quiz')runQuiz(pane,t.quiz,'quiz-'+id,t.title);else pane.innerHTML=`<div class="doc">${t[tab]}${tab==='kompakt'?'<p><button class="btn" data-go="quiz">Jetzt das Quiz</button></p>':'<p><button class="btn" data-go="kompakt">Zur Kompakt-Version</button> <button class="btn ghost" data-go="quiz">Zum Quiz</button></p>'}</div>`;
+  pane.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);window.scrollTo(0,0)});};
+ app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+ show('komplett');
+}
+
+function runQuiz(el,qs,key,title){
+ qs=shuffle(qs);let i=0,score=0;
+ const step=()=>{
+  if(i>=qs.length){const p=Math.round(score/qs.length*100),pass=p>=80;if(pass)store.earn(key);
+   el.innerHTML=`<div class="quiz"><div class="result"><div class="big">${score} / ${qs.length}</div><p>${p} % richtig</p>${pass?`${bslot(key)}`:'<p>Für das Abzeichen brauchst du 80 %. Lies die Kompakt-Version und versuch es nochmal.</p>'}<div class="row"><button class="btn" id="again">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div></div>`;
+   fillSlots(el);el.querySelector('#again').onclick=()=>runQuiz(el,qs,key,title);return}
+  const q=qs[i];
+  el.innerHTML=`<div class="quiz"><div class="qhead"><span>Frage ${i+1} von ${qs.length}</span><span>${score} richtig</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+  <p class="qq">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${j+1} · ${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+   const j=+b.dataset.j,ok=j===q.a;if(ok)score++;
+   el.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('r')});if(!ok)b.classList.add('w');
+   el.querySelector('#fb').innerHTML=`<div class="expl"><b class="${ok?'r':'w'}">${ok?'Richtig.':'Nicht ganz.'}</b> ${esc(q.e)}</div><p><button class="btn" id="next">${i+1<qs.length?'Weiter':'Ergebnis'}</button></p>`;
+   const n=el.querySelector('#next');n.focus();n.onclick=()=>{i++;step()};});
+ };step();
+}
+
+/* ---------- Prüfung ---------- */
+let examTimer=null,blitzTimer=null;
+function viewExam(){
+ clearInterval(examTimer);
+ app.innerHTML=`<div class="wrap"><div class="exam"><div class="crumb"><a href="#start">Übersicht</a> · Prüfungssimulation</div><h1>Übung im Prüfungsformat · LF 2</h1>
+ <p>Block B wie in der IHK/PAL-Prüfung. <b>Teil A</b>: Nur eine Antwort ist richtig (je 2 Punkte). <b>Teil B</b>: Antworte in den Feldern. Nach der Abgabe siehst du die Musterlösung und vergibst deine Punkte selbst. Hilfsmittel: Tabellenbuch. Zeit: ${EXAM.min} Minuten, gesamt 40 Punkte.</p>
+ <div class="box">Tipp: Rechne bei Teil B auf Papier im Rechenschema (Gegeben, Gesucht, Formel, Einsetzen, Ergebnis) und schreib das Ergebnis hier hinein.</div>
+ <button class="btn" id="go">Prüfung starten</button></div></div>`;
+ document.getElementById('go').onclick=startExam;
+}
+function startExam(){
+ const A=EXAM.A,B=EXAM.B;let left=EXAM.min*60,done=false;
+ app.innerHTML=`<div class="wrap"><div class="exam"><div class="exhead"><b>Prüfung LF 2</b><span class="timer" id="tm"></span><button class="btn" id="sub">Abgeben</button></div>
+ <h2>Teil A · gebundene Aufgaben</h2>${A.map((q,i)=>`<div class="task" id="a${i}"><div class="tn">A${i+1} · 2 Punkte</div><div>${esc(q.q)}</div><ol>${q.o.map((o,j)=>`<li><label data-j="${j}"><input type="radio" name="a${i}" value="${j}">${j+1} · ${esc(o)}</label></li>`).join('')}</ol></div>`).join('')}
+ <h2>Teil B · ungebundene Aufgaben</h2>${B.map((q,i)=>`<div class="task" id="b${i}"><div class="tn">U${i+1} · ${q.p} Punkte</div><div>${esc(q.q)}</div><textarea aria-label="Antwort U${i+1}"></textarea><div class="mlw"></div></div>`).join('')}
+ <div id="res"></div></div></div>`;
+ const tm=document.getElementById('tm');
+ const tick=()=>{tm.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');tm.classList.toggle('low',left<300);if(left--<=0)finish()};
+ tick();examTimer=setInterval(tick,1000);
+ const bpts=B.map(()=>null);
+ const finish=()=>{if(done)return;done=true;clearInterval(examTimer);tm.textContent='abgegeben';document.getElementById('sub').remove();
+  let pa=0;A.forEach((q,i)=>{const t=document.getElementById('a'+i),s=t.querySelector('input:checked');t.classList.add('r');t.querySelectorAll('input').forEach(x=>x.disabled=true);
+   t.querySelectorAll('label').forEach(l=>{if(+l.dataset.j===q.a)l.classList.add('c');else if(s&&+s.value===+l.dataset.j)l.classList.add('x')});
+   if(s&&+s.value===q.a)pa+=2;t.insertAdjacentHTML('beforeend',`<div class="ml">${esc(q.e)}</div>`)});
+  B.forEach((q,i)=>{const t=document.getElementById('b'+i);t.querySelector('textarea').readOnly=true;
+   t.querySelector('.mlw').innerHTML=`<div class="ml"><b>Musterlösung:</b> ${q.m}</div><div class="pts">Deine Punkte: ${Array.from({length:q.p+1},(_,k)=>`<button data-k="${k}">${k}</button>`).join('')}</div>`;
+   t.querySelectorAll('.pts button').forEach(b=>b.onclick=()=>{bpts[i]=+b.dataset.k;t.querySelectorAll('.pts button').forEach(x=>x.classList.toggle('on',x===b));calc()})});
+  const res=document.getElementById('res');
+  const calc=()=>{const open=bpts.filter(x=>x===null).length,pb=bpts.reduce((s,x)=>s+(x||0),0),tot=pa+pb,pct=tot/40*100,g=GRADES.find(([m])=>pct>=m)[1];
+   const passed=!open&&pct>=50;if(passed){const prev=store.info('pruefung');if(!prev||!prev.g||+String(prev.g)[0]>+g[0])store.earn('pruefung',{g,better:true})}
+   res.innerHTML=`<div class="task" style="text-align:center"><h2>Ergebnis</h2><p>Teil A: <b>${pa} / 20</b> · Teil B: <b>${pb} / 20</b>${open?` (noch ${open} Aufgabe${open>1?'n':''} bewerten)`:''}</p><div class="result" style="padding:0"><div class="big">${tot} / 40</div><p>${de(pct,0)} % · Note <b>${g}</b></p></div>
+   ${passed?bslot('pruefung'):(!open?'<p>Ab Note 4 (50 %) gibt es das Abzeichen.</p>':'')}<table class="gradetbl"><tr><th>Punkte in %</th><th>Note</th></tr>${GRADES.map(([m,n],k)=>`<tr><td>${k?`${m} bis unter ${GRADES[k-1][0]}`:'100 bis 92'}</td><td>${n}</td></tr>`).join('')}</table>
+   <div class="row"><button class="btn" id="re">Neuer Versuch</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;
+   fillSlots(res);document.getElementById('re').onclick=viewExam};
+  calc();document.getElementById('a0').scrollIntoView({behavior:'smooth'});};
+ document.getElementById('sub').onclick=()=>{const miss=A.filter((_,i)=>!document.querySelector(`input[name=a${i}]:checked`)).length;
+  if(miss&&!document.getElementById('warn')){document.querySelector('.exhead').insertAdjacentHTML('afterend',`<div class="box" id="warn">Noch ${miss} Aufgabe${miss>1?'n':''} in Teil A offen. Nochmal auf „Abgeben“ tippen, um trotzdem abzugeben.</div>`);return}
+  finish()};
+}
+
+/* ---------- Spiel: Sortieren ---------- */
+function viewSort(){
+ let lvl=0,lives=3,pts=0,queue=[],cur=null,timer=null,left=0;
+ const hud=()=>`<div class="ghud"><span>Level <b>${lvl+1}</b>/3</span><span>Punkte <b>${pts}</b></span>${lvl===2?`<span>Zeit <b id="tl">${left}</b> s</span>`:''}<span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>`;
+ const intro=()=>{clearInterval(timer);const txt=SORTCFG.levels[lvl];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${SORTCFG.title}</h1>${hud()}<div class="station"><h3>${txt}</h3><p>${SORTCFG.how}</p><button class="btn" id="st">Los geht's</button></div></div></div>`;
+  document.getElementById('st').onclick=()=>{queue=shuffle(SORT[lvl]);next()}};
+ const next=()=>{clearInterval(timer);
+  if(lives<=0){app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div><p>${SORTCFG.lost}</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${SORTCFG.topic}">Zu ${SORTCFG.topicName}</a></div></div>`;document.getElementById('rs').onclick=viewSort;return}
+  if(!queue.length){lvl++;if(lvl>2){store.earn('spiel-sortieren');app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div>${bslot('spiel-sortieren')}<p>Alle drei Level geschafft.</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;fillSlots(app);document.getElementById('rs').onclick=viewSort;return}intro();return}
+  cur=queue.shift();left=8;
+  app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1>${hud()}<div class="belt run"><div class="part">${esc(cur[0])}</div></div><div class="bins">${BINS.map(([k,n,s,c])=>`<button data-k="${k}" style="--c:${c}">${n}<small>${s}</small></button>`).join('')}</div><div class="flash" id="fl" aria-live="polite"></div>`;
+  app.querySelectorAll('.bins button').forEach(b=>b.onclick=()=>answer(b.dataset.k));
+  if(lvl===2)timer=setInterval(()=>{left--;const e=document.getElementById('tl');if(e)e.textContent=left;if(left<=0)answer(null)},1000);
+ };
+ const answer=k=>{clearInterval(timer);const ok=k===cur[1],right=BINS.find(b=>b[0]===cur[1])[1];
+  if(ok)pts+=lvl===2?10+left:10;else lives--;
+  app.querySelectorAll('.bins button').forEach(b=>b.disabled=true);
+  const fl=document.getElementById('fl');fl.style.color=ok?'var(--ok)':'var(--bad)';fl.textContent=ok?'Richtig: '+right:(k?'Falsch. ':'Zu langsam. ')+'Richtig wäre: '+right;
+  setTimeout(next,ok?700:1800)};
+ intro();
+}
+
+/* ---------- Spiel: Ölregal ---------- */
+function viewOil(){
+ let i=0,lives=3,pts=0;const tasks=OILTASKS.slice(0,2).concat(shuffle(OILTASKS.slice(2)));
+ const draw=(msg='')=>{
+  if(lives<=0||i>=tasks.length){const win=lives>0;if(win)store.earn('spiel-oel');
+   app.innerHTML=`<div class="wrap"><div class="game"><h1>${OILCFG.title}</h1><div class="result"><div class="big">${pts} / ${tasks.length}</div>${win?bslot('spiel-oel'):`<p>${OILCFG.lost}</p>`}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${OILCFG.topic}">Zu ${OILCFG.topicName}</a></div></div></div></div>`;
+   fillSlots(app);document.getElementById('rs').onclick=viewOil;return}
+  const t=tasks[i];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${OILCFG.title}</h1>
+  <div class="ghud"><span>Auftrag <b>${i+1}</b>/${tasks.length}</span><span>Richtig <b>${pts}</b></span><span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>
+  <div class="station"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></div>
+  <div class="shelf">${OILS.map(o=>`<button class="can" data-id="${o.id}" style="--cc:${o.c}"><i></i><b>${esc(o.n)}</b><small>${esc(o.k)}</small></button>`).join('')}</div>
+  <div class="flash" id="fl" aria-live="polite">${msg}</div></div></div>`;
+  app.querySelectorAll('.can').forEach(b=>b.onclick=()=>{const o=OILS.find(x=>x.id===b.dataset.id);app.querySelectorAll('.can').forEach(x=>x.disabled=true);
+   const fl=document.getElementById('fl');
+   if(t.ok(o.k)){pts++;fl.style.color='var(--ok)';fl.textContent='Richtig: '+o.k+' ist das passende Teil.'}else{lives--;fl.style.color='var(--bad)';fl.textContent=o.k+' passt nicht. '+t.w}
+   i++;setTimeout(()=>draw(),t.ok(o.k)?900:2400)});
+ };draw();
+}
+
+/* ---------- Spiel: Mathe-Blitz ---------- */
+function viewBlitz(){
+ const R=n=>Math.floor(Math.random()*n);
+ const G=[
+ ()=>{const d=[12,22,45,67,105,33][R(6)],m=[15,30,45][R(3)];return [`${d}° ${m}′ = ? ° (Dezimalzahl)`,d+m/60]},
+ ()=>{const n=[3,4,5,6,8,9,10,12][R(8)];return [`Lochkreis mit ${n} Bohrungen. Mittelpunktswinkel = ? °`,360/n]},
+ ()=>{const a=10+R(60),b=10+R(60);return [`Dreieck: α = ${a}°, β = ${b}°. γ = ? °`,180-a-b]},
+ ()=>{const a=10+R(70);return [`Rechtwinkliges Dreieck: α = ${a}°. β = ? °`,90-a]},
+ ()=>{const a=20+R(140);return [`Nebenwinkel von ${a}° = ? °`,180-a]},
+ ()=>{const m=[15,30,45,12,6][R(5)];return [`${m}′ = ? ° (Dezimalzahl)`,m/60]},
+ ()=>{const n=[30,40,50,60,80][R(5)],t=[0.1,0.2,0.3][R(3)];return [`${n} ± ${de(t,1)}: Höchstmaß = ? mm`,n+t]},
+ ()=>{const n=[30,40,50,60,80][R(5)],t=[0.1,0.2,0.3][R(3)];return [`${n} ± ${de(t,1)}: Toleranz = ? mm`,2*t]},
+ ()=>{const t=[0.5,0.2,0.3,1][R(4)];return [`Toleranz ${de(t,1)} mm. Messmittel nach der Goldenen Regel (T : 5) mindestens = ? mm`,t/5]}
+];
+ const GOAL=8;let score=0,left=60,cur=null,busy=false;
+ const start=()=>{
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Winkel-Blitz</h1>
+  <div class="ghud"><span>Zeit <b id="tl">60</b> s</span><span>Richtig <b id="sc">0</b> / Ziel ${GOAL}</span></div>
+  <div class="station"><p class="qq" id="q" style="font-size:24px"></p>
+  <form id="fm" class="ctrl" style="grid-template-columns:auto auto;justify-content:start"><input id="ans" type="text" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort" style="font-size:20px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:180px"><button class="btn">OK</button></form>
+  <div class="flash" id="fl" style="text-align:left" aria-live="polite"></div></div></div></div>`;
+  next();document.getElementById('fm').onsubmit=e=>{e.preventDefault();check()};
+  blitzTimer=setInterval(()=>{left--;const e=document.getElementById('tl');if(!e){clearInterval(blitzTimer);return}e.textContent=left;if(left<=0)end()},1000);
+ };
+ const next=()=>{cur=G[R(G.length)]();document.getElementById('q').textContent=cur[0];const a=document.getElementById('ans');a.value='';a.focus();busy=false};
+ const check=()=>{if(busy)return;const v=parseFloat(document.getElementById('ans').value.replace(/\s/g,'').replace(',','.'));const ok=Math.abs(v-cur[1])<0.01;const fl=document.getElementById('fl');
+  if(ok){score++;document.getElementById('sc').textContent=score;fl.style.color='var(--ok)';fl.textContent='Richtig!';next()}
+  else{busy=true;fl.style.color='var(--bad)';fl.textContent='Richtig wäre: '+de(cur[1],3);setTimeout(()=>{if(left>0)next()},1300)}};
+ const end=()=>{clearInterval(blitzTimer);const win=score>=GOAL;if(win)store.earn('spiel-mathe');
+  app.querySelector('.game').innerHTML=`<h1>Winkel-Blitz</h1><div class="result"><div class="big">${score}</div><p>richtige Aufgaben in 60 Sekunden</p>${win?bslot('spiel-mathe'):`<p>Für das Abzeichen brauchst du ${GOAL} richtige. Probier's nochmal!</p>`}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#winkel">Zu Thema 4</a></div></div>`;
+  fillSlots(app);document.getElementById('rs').onclick=viewBlitz};
+ app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Winkel-Blitz</h1><div class="station"><h3>60 Sekunden Winkel und Toleranzen</h3><p>Grad und Minuten umrechnen, Winkel im Dreieck, Nebenwinkel, Lochkreis, Grenzmaße und die Goldene Regel. Tippe das Ergebnis ein und drücke OK. Mit ${GOAL} richtigen bekommst du das Abzeichen. Dezimalzahlen mit Komma.</p><button class="btn" id="go">Start</button></div></div></div>`;
+ document.getElementById('go').onclick=start;
+}
+
+/* ---------- Router ---------- */
+const routes={abzeichen:()=>{viewStart();requestAnimationFrame(()=>document.getElementById('abz').scrollIntoView())},start:viewStart,spiele:viewSpiele,pruefung:viewExam,'spiel-sortieren':viewSort,'spiel-oel':viewOil,'spiel-mathe':viewBlitz};
+function route(){
+ clearInterval(examTimer);clearInterval(blitzTimer);
+ const h=location.hash.slice(1)||'start';
+ if(T[h])viewTopic(h);else(routes[h]||viewStart)();
+ document.querySelectorAll('#topnav a').forEach(a=>a.classList.toggle('on',a.dataset.r===h||(a.dataset.r==='spiele'&&h.startsWith('spiel'))));
+ if(h!=='abzeichen')window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
