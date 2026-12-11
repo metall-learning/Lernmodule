@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernmodule Technisches Zeichnen</title>
+<meta name="claude:search" content="Interaktive Lernmodule für Technisches Zeichnen an der Berufsschule: Zeichnungsarten, Papierformate, Schriftfeld, Maßstab, Linienarten, 3-Tafel-Ansicht, räumliche Darstellung und Bemaßungsregeln. Mit Linien-Sortierer, Zeichnungs-Theke, Zeichen-Blitz, Prüfungssimulation und Abzeichen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f4,#0e1a1e);--card:light-dark(#ffffff,#16262c);--ink:light-dark(#14232a,#e7eef0);--mute:light-dark(#53656c,#9db2b9);--line:light-dark(#d9dfdf,#2a3d44);--pet:#12505f;--pet2:light-dark(#e3eef0,#1b3a43);--acc:#f26b1d;--ok:light-dark(#1d7a46,#5fd18f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Narrow",Archivo,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--pet);background:var(--pet);color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--pet);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+header.top .logo{font:700 22px "Archivo Narrow",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+header.top .logo i{display:inline-block;width:26px;height:26px;border-radius:6px;background:var(--acc)}
+header.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+header.top nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+header.top nav a:hover,header.top nav a.on{background:rgba(255,255,255,.14)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../"><i></i>Lernmodule</a>
+  <nav id="topnav">
+    <a href="../">Alle Fächer</a>
+    <a href="#start" data-r="start">TZ</a>
+    <a href="#pruefung" data-r="pruefung">Prüfung</a>
+    <a href="#spiele" data-r="spiele">Spiele</a>
+    <a href="#abzeichen" data-r="abzeichen">Abzeichen</a>
+  </nav>
+</div></header>
+
+<main id="app"></main>
+
+<style>
+.hero{background:var(--pet);color:#fff;padding:26px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:center}
+.hero p{font-size:18px;max-width:34em;color:#d8e8ec}
+.hero .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.hero .meta b{display:block;font:700 34px "Archivo Narrow",sans-serif;color:var(--acc)}
+.hero .meta span{font-size:14px;color:#cfe1e6}
+.lathe{width:100%;height:auto;display:block}
+.lathe .hot{cursor:pointer}
+.lathe .hot:hover rect,.lathe .hot:focus rect{fill:var(--acc)}
+.lathe text{font-family:Archivo,sans-serif}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.sec{padding:34px 0}
+.sec h2{margin-bottom:6px}.sec .lead{color:var(--mute);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .k{font-size:13px;color:var(--mute);font-weight:600}
+.card h3{margin:0}
+.card p{margin:0;color:var(--mute);flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--pet2);color:var(--ink)}
+.tag.got{background:var(--acc);color:#fff}
+.card .btn{align-self:flex-start;margin-top:6px}
+.num{font:700 15px "Archivo Narrow",sans-serif;color:#fff;background:var(--acc);border-radius:6px;padding:1px 8px;align-self:flex-start}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
+</style>
+
+<style>
+.tbar{background:var(--card);border-bottom:1px solid var(--line)}
+.tbar .wrap{padding-top:18px}
+.crumb{font-size:14px;color:var(--mute)}
+.crumb a{font-weight:600}
+.tabs{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 16px;min-height:44px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.doc{max-width:820px;padding:26px 0 50px}
+.doc h3{margin-top:28px;font-size:26px}
+.doc p,.doc li{max-width:68ch}
+.doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--pet2)}
+.box{border-left:5px solid var(--acc);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0}
+.box.p{border-color:var(--pet)}
+.formula{font:700 clamp(30px,5vw,44px) "Archivo Narrow",sans-serif;text-align:center;padding:18px;border:2px solid var(--ink);border-radius:12px;margin:14px 0;background:var(--card)}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.four div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,var(--pet));border-radius:10px;padding:12px}
+.four b{font:700 22px "Archivo Narrow",sans-serif;display:block}
+.four small{color:var(--mute);display:block}
+.scheme{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.scheme div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.scheme dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 8px;margin:6px 0 0;font-size:15px}
+.scheme dt{color:var(--mute)}.scheme dd{margin:0}
+.kz{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.kz span{font:700 30px "Archivo Narrow",sans-serif;min-width:52px;text-align:center;padding:6px 10px;border-radius:8px;color:#fff;background:var(--pet)}
+.kz span:nth-child(2),.kz span:nth-child(3){background:var(--acc)}
+.kz span:last-child{background:var(--ink);color:var(--bg)}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.doc table{font-size:14px}}
+</style>
+
+<style>
+.quiz{max-width:760px;padding:26px 0 50px}
+.qhead{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-weight:600;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:8px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qq{font-size:20px;font-weight:600;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px 14px;min-height:48px}
+.opts button:hover:not(:disabled){border-color:var(--pet)}
+.opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.expl{margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--pet2)}
+.expl b.r{color:var(--ok)}.expl b.w{color:var(--bad)}
+.result{text-align:center;padding:30px 0}
+.result .big{font:700 64px "Archivo Narrow",sans-serif;color:var(--acc)}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.medal{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.medal.off{opacity:.45}
+.bslot{margin:14px auto;max-width:320px;text-align:center}
+.bslot .medal{max-width:260px}
+.bslot form,.namebox{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:10px}
+.bslot input,.namebox input{font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:220px}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:16px}
+.medals button{border:0;background:none;padding:6px;border-radius:12px;color:var(--ink)}
+.medals button:hover{background:var(--card)}
+dialog.big{border:0;border-radius:16px;padding:22px;background:var(--card);color:var(--ink);max-width:min(92vw,380px)}
+dialog.big::backdrop{background:rgba(0,0,0,.55)}
+dialog.big .medal{max-width:300px}
+</style>
+
+<style>
+.exam{max-width:860px;padding:26px 0 60px}
+.exhead{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font:700 30px "Archivo Narrow",sans-serif}
+.timer.low{color:var(--bad)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.task .tn{font:700 18px "Archivo Narrow",sans-serif;color:var(--acc)}
+.task ol{margin:8px 0 0;padding-left:0;list-style:none;display:grid;gap:6px}
+.task label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.task label input{width:20px;height:20px;margin-top:2px;flex:none}
+.task textarea{width:100%;min-height:110px;font:16px/1.5 Archivo,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.ml{margin-top:10px;padding:12px;border-radius:8px;background:var(--pet2)}
+.pts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.pts button{min-width:44px;min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.pts button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.task.r label.c{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.task.r label.x{border-color:var(--bad)}
+.gradetbl td,.gradetbl th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+.gradetbl{border-collapse:collapse;margin:10px auto}
+</style>
+
+<style>
+.game{max-width:900px;padding:22px 0 60px}
+.ghud{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--pet);color:#fff;border-radius:12px;padding:10px 16px}
+.ghud b{font:700 24px "Archivo Narrow",sans-serif}
+.lives span{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--acc);margin-right:4px}
+.lives span.off{background:rgba(255,255,255,.25)}
+.belt{position:relative;margin:18px 0;height:120px;border-radius:12px;background:repeating-linear-gradient(90deg,var(--line) 0 22px,transparent 22px 44px),var(--card);border:2px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.belt.run{animation:belt 1s linear infinite}
+@keyframes belt{to{background-position:44px 0,0 0}}
+.part{background:var(--card);border:3px solid var(--ink);border-radius:10px;padding:12px 18px;font-weight:700;font-size:18px;max-width:90%;text-align:center;box-shadow:0 6px 0 var(--line);animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bins button{min-height:84px;border-radius:12px;border:3px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--ink);font:700 22px "Archivo Narrow",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bins button small{font:500 13px Archivo,sans-serif;color:var(--mute)}
+.flash{min-height:28px;margin-top:10px;font-weight:600;text-align:center}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.can{border:2px solid var(--line);border-radius:12px 12px 8px 8px;background:var(--card);color:var(--ink);padding:12px 8px;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.can i{display:block;width:46px;height:54px;border-radius:6px 6px 4px 4px;background:var(--cc);position:relative}
+.can i::before{content:"";position:absolute;top:-8px;left:12px;width:14px;height:8px;background:var(--cc);border-radius:2px}
+.can b{font-size:15px}.can small{color:var(--mute);font-size:13px}
+.station{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.station h3{margin:0 0 6px}
+.drive{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.ctrl{display:grid;gap:10px;margin-top:10px}
+.ctrl input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.ctrl input[type=number]{font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:160px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.readout div{background:var(--pet2);border-radius:10px;padding:10px}
+.readout b{display:block;font:700 26px "Archivo Narrow",sans-serif}
+.readout small{color:var(--mute)}
+.wheel{transform-origin:center;transform-box:fill-box}
+.spin .wheel{animation:spin 1.2s linear infinite}
+.slip .wheel.m{animation:spin .4s linear infinite}
+.slip .wheel.g,.spin .wheel.g{animation:spin .8s linear infinite}
+.slip .slide{animation:slide .7s ease-in infinite}
+@keyframes slide{to{transform:translateX(-60px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<link rel="stylesheet" href="../theme.css">
+
+<footer><div class="wrap">Lernmodule für die Berufsschule · Technisches Zeichnen · erstellt aus Unterrichtsmaterial der Klasse MGF 10a. Tabellenbuch-Seiten beziehen sich auf das Tabellenbuch Metall, wie im Unterricht angegeben.<br><small>Erstellt von Bastian Peuntinger mit Claude</small></div></footer>
+
+<script>
+{
+/* ---------- Speicher (Abzeichen) ---------- */
+const store={get(){try{return JSON.parse(localStorage.getItem('tz-badges')||'{}')}catch(e){return {}}},
+  set(k,v){try{const b=store.get();b[k]=v;localStorage.setItem('tz-badges',JSON.stringify(b))}catch(e){}},
+  name(){try{return localStorage.getItem('lf4-name')||''}catch(e){return ''}},
+  setName(n){try{localStorage.setItem('lf4-name',n);const b=store.get();for(const k in b)if(b[k]&&!b[k].n)b[k].n=n;localStorage.setItem('tz-badges',JSON.stringify(b))}catch(e){}},
+  info(k){const v=store.get()[k];if(!v)return null;if(v===true)return {d:''};if(typeof v==='string')return {d:'',g:v};return v},
+  earn(k,extra){const old=store.info(k);if(old&&!(extra&&extra.better))return;const n=store.name();store.set(k,Object.assign({d:today()},n?{n}:{},extra&&extra.g?{g:extra.g}:{}))}};
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const de=(n,d=0)=>n.toLocaleString('de-DE',{maximumFractionDigits:d,minimumFractionDigits:0});
+
+/* ---------- Themen ---------- */
+const T={};
+const LN={1:['',1.2],2:['free',1.2],3:['',3],4:['8 2.5',1.2],5:['8 2.5',3],6:['18 3 2 3',1.2],7:['18 3 2 3',3]};
+const ln=n=>{const [d,w]=LN[n];return `<svg viewBox="0 0 130 14" width="130" height="14" aria-hidden="true" style="vertical-align:middle">${d==='free'?`<path d="M2 7 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="currentColor" stroke-width="${w}"/>`:`<line x1="2" y1="7" x2="128" y2="7" stroke="currentColor" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`}</svg>`};
+function cube(b,t,hid,lab){const a=56,O=[70,118],h=[0,-a];const P=(i,j,k)=>[O[0]+i*b[0]*a+j*h[0]+k*t[0]*a,O[1]+i*b[1]*a+j*h[1]+k*t[1]*a];
+ const V=[];for(let i=0;i<2;i++)for(let j=0;j<2;j++)for(let k=0;k<2;k++)V.push([i,j,k]);const E=[];
+ V.forEach(p=>V.forEach(q=>{const d=p.map((x,n)=>Math.abs(x-q[n]));if(d[0]+d[1]+d[2]===1&&String(p)<String(q))E.push([p,q])}));
+ const xs=V.map(p=>P(...p)[0]),ys=V.map(p=>P(...p)[1]),mx=Math.min(...xs)-8,my=Math.min(...ys)-8,W=Math.max(...xs)-mx+8,H=Math.max(...ys)-my+8;
+ return `<svg viewBox="${mx} ${my} ${W} ${H}" width="${Math.round(W*1.3)}" style="max-width:100%;height:auto" role="img" aria-label="Würfel in ${lab}">${E.map(([p,q])=>{const h=String(p)===String(hid)||String(q)===String(hid);const A=P(...p),B=P(...q);return `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="currentColor" stroke-width="${h?1.2:2.4}" ${h?'stroke-dasharray="5 3"':''}/>`}).join('')}</svg>`}
+const RAD=d=>d*Math.PI/180;
+
+T.grundlagen={nr:1,title:'Technische Kommunikation',area:'Zeichnungsarten · Zeichenwerkzeuge',
+desc:'Warum es technische Zeichnungen gibt, welche Zeichnungsarten man unterscheidet und welche Werkzeuge du brauchst.',
+komplett:`
+<p>Ein Produkt wird heute selten dort komplett gefertigt, wo es entworfen wurde. Fremdfirmen, andere Standorte und Zulieferer, oft im Ausland, fertigen einzelne Teile. Damit alle sich fehlerfrei verstehen, unabhängig von Sprache und Dialekt, gibt es feste Regeln: die <b>technische Kommunikation</b>. Ihr wichtigstes Mittel ist die <b>technische Zeichnung</b>.</p>
+<div class="box"><b>Eine technische Zeichnung muss</b> vollständig, eindeutig und gut lesbar (verständlich) sein. Zuständig für die Normung ist in Deutschland das <b>DIN</b> (Deutsches Institut für Normung e. V.).</div>
+<h3>Zeichnungsarten</h3>
+<table><thead><tr><th>Art</th><th>Was sie zeigt</th></tr></thead><tbody>
+<tr><td><b>Skizze</b></td><td>freihändig und nicht maßstäblich, z. B. beim Kunden oder im Gespräch mit dem Konstrukteur. Zur Veranschaulichung oder für einen einfachen Auftrag für ein Einzelteil.</td></tr>
+<tr><td><b>Einzelteilzeichnung</b></td><td>alle Informationen, um <i>ein</i> Bauteil zu fertigen: Maße, Maßstab, Benennung, Form, Toleranzen, Oberflächen, Bearbeitungsvorschriften, Werkstoff. Jedes Teil auf einem eigenen Blatt: <b>Teilblattsystem</b>.</td></tr>
+<tr><td><b>Schweißzeichnung</b></td><td>Ausnahme vom Teilblattsystem: mehrere Teile (meist Halbzeuge) im verschweißten Zustand, damit Maße und Schweißnähte angegeben werden können.</td></tr>
+<tr><td><b>Sammelzeichnung</b></td><td>alle Teile einer Baugruppe auf einem Blatt, <b>ohne</b> ihre räumliche Lage zueinander. Kompakt, aber nur für einfache Teile geeignet.</td></tr>
+<tr><td><b>Baugruppenzeichnung</b></td><td>(Gesamt-, Montage- oder Zusammenstellungszeichnung) zeigt die Teile zusammengebaut, mit Positionsnummern. Keine Oberflächen- oder Toleranzangaben, oft Montagehinweise.</td></tr>
+<tr><td><b>Explosionszeichnung</b></td><td>räumliche Darstellung der auseinandergezogenen Teile. Auch für Laien verständlich („IKEA-Zeichnung“), gut zum Planen von Montage und Demontage.</td></tr>
+</tbody></table>
+<h3>Die Stückliste</h3>
+<p>Die Teile einer Baugruppenzeichnung stehen in der <b>Stückliste</b>: Position, Menge, Einheit, Benennung, Norm, Sachnummer, Werkstoff und Bemerkung.</p>
+<h3>Zeichenwerkzeuge</h3>
+<div class="four">
+ <div><b>Minenbleistift</b><small>0,3 und 0,7 mm</small>für schmale und breite Linien</div>
+ <div style="--c:#f26b1d"><b>Zeichenplatte</b><small>mit Zeichenschiene</small>parallele und rechtwinklige Linien</div>
+ <div style="--c:#1d7a46"><b>Geodreieck</b><small>Winkel und Längen</small>messen und antragen</div>
+ <div style="--c:#7a5ea8"><b>Normschriftschablone</b><small>Schrifthöhe 3,5</small>Beschriftung und Maßpfeile</div>
+ <div style="--c:#2f6f8f"><b>Kreisschablone</b><small>Bohrungen, Radien</small>saubere Kreise</div>
+ <div style="--c:#8a6d3b"><b>Radiergummi</b><small>für Korrekturen</small>Zeichenpapier ist dafür fester</div>
+</div>`,
+kompakt:`
+<ul>
+<li>Viele Firmen fertigen an einem Produkt mit → <b>technische Kommunikation</b> braucht feste Regeln (DIN).</li>
+<li>Zeichnung: <b>vollständig, eindeutig, gut lesbar</b>.</li>
+<li><b>Skizze</b>: freihändig, nicht maßstäblich.</li>
+<li><b>Einzelteilzeichnung</b>: alles für ein Teil, Teilblattsystem.</li>
+<li><b>Schweißzeichnung</b>: mehrere Teile verschweißt auf einem Blatt.</li>
+<li><b>Sammelzeichnung</b>: alle Teile, ohne räumliche Lage.</li>
+<li><b>Baugruppenzeichnung</b>: zusammengebaut, Positionsnummern, Stückliste, keine Toleranzen.</li>
+<li><b>Explosionszeichnung</b>: auseinandergezogen, für Laien verständlich.</li>
+<li>Werkzeuge: Minenbleistift, Zeichenplatte, Geodreieck, Normschrift- und Kreisschablone, Radiergummi.</li>
+</ul>`,
+quiz:[
+{q:'Welche drei Anforderungen muss eine technische Zeichnung erfüllen?',o:['bunt, groß, schnell','vollständig, eindeutig, gut lesbar','kurz, billig, digital','freihändig, klein, ohne Maße'],a:1,e:'Nur dann können alle Beteiligten ohne Rückfragen danach fertigen.'},
+{q:'Wer ist in Deutschland für die Normung zuständig?',o:['die IHK','der TÜV','das DIN','die Berufsschule'],a:2,e:'DIN = Deutsches Institut für Normung e. V.'},
+{q:'Welche Zeichnung ist freihändig und nicht maßstäblich?',o:['Skizze','Einzelteilzeichnung','Baugruppenzeichnung','Sammelzeichnung'],a:0,e:'Skizzen halten schnell eine Idee fest.'},
+{q:'Was bedeutet Teilblattsystem?',o:['Jedes Teil steht auf einem eigenen Blatt.','Ein Blatt wird halbiert.','Alle Teile auf einem Blatt.','Nur Teile aus Blech.'],a:0,e:'So können die Teile unabhängig voneinander gefertigt werden.'},
+{q:'Was fehlt in einer Baugruppenzeichnung normalerweise?',o:['Positionsnummern','die Stückliste','Toleranzen und Oberflächenangaben','das Schriftfeld'],a:2,e:'Fertigungsdetails stehen in den Einzelteilzeichnungen.'},
+{q:'Welche Zeichnung nennt man auch „IKEA-Zeichnung“?',o:['Skizze','Explosionszeichnung','Schweißzeichnung','Sammelzeichnung'],a:1,e:'Die auseinandergezogenen Teile verstehen auch Laien.'}
+]};
+
+T.blatt={nr:2,title:'Blatt, Schriftfeld und Maßstab',area:'Formate · Faltung · Maßstab · Normschrift',
+desc:'Papierformate der Reihe A, das Schriftfeld, die Faltung von A3 auf A4, Maßstäbe und die Normschrift.',
+komplett:`
+<h3>Papierformate (DIN EN ISO 5457)</h3>
+<p>Zeichenpapier ist fester als Büropapier, damit es beim Radieren nicht kaputtgeht. Die Maße gelten für fertig beschnittene Blätter der Reihe A (Tabellenbuch S. 67).</p>
+<table><thead><tr><th>Format</th><th>Maße in mm</th></tr></thead><tbody>
+<tr><td>A0</td><td>841 × 1189</td></tr><tr><td>A1</td><td>594 × 841</td></tr><tr><td>A2</td><td>420 × 594</td></tr><tr><td>A3</td><td>297 × 420</td></tr><tr><td><b>A4</b></td><td><b>210 × 297</b></td></tr><tr><td>A5</td><td>148 × 210</td></tr><tr><td>A6</td><td>105 × 148</td></tr>
+</tbody></table>
+<div class="box"><b>Merke:</b> Die lange Seite wird halbiert (und abgerundet): Das ist die kurze Seite des nächstkleineren Formats. Die kurze Seite des größeren Formats wird zur langen Seite des kleineren. A0 hat eine Fläche von etwa 1 m².</div>
+<p>Je nach Bauteil zeichnest du im <b>Hochformat</b> oder im <b>Querformat</b>.</p>
+<h3>Schriftfeld (DIN EN ISO 7200)</h3>
+<p>Jede Zeichnung hat ein Schriftfeld <b>unten rechts</b>, bei A4 unterhalb der Zeichenfläche. An der Schule füllst du immer alle Felder aus: Blatt-Nr., Bauteilbezeichnung / Werkstoff, Maßstab, gezeichnet von, geprüft von, Klasse und Datum.</p>
+<h3>Faltung von A3 auf A4</h3>
+<p>1. Faltung nach hinten, <b>190 mm</b> von der rechten Blattkante. 2. Faltung nach vorne, sodass die gefaltete Zeichnung <b>210 mm</b> breit ist. Es bleibt ein freier Streifen von <b>20 mm</b> zum Lochen. Das Schriftfeld liegt danach oben auf.</p>
+<h3>Maßstab</h3>
+<div class="four">
+ <div><b>Vergrößerung</b><small>2:1, 5:1, 10:1</small>kleine Teile größer zeichnen (2:1 = 2 &gt; 1)</div>
+ <div style="--c:#1d7a46"><b>Natürliche Größe</b><small>1:1</small>Zeichnung so groß wie das Bauteil</div>
+ <div style="--c:#f26b1d"><b>Verkleinerung</b><small>1:2, 1:5, 1:10</small>große Teile kleiner zeichnen (1:2 = 0,5 &lt; 1)</div>
+</div>
+<div class="formula">Zeichnungsmaß = Bauteilmaß × Maßstab</div>
+<table><thead><tr><th>Bauteil</th><th>2:1</th><th>5:1</th><th>1:5</th></tr></thead><tbody>
+<tr><td>7 mm</td><td>14 mm</td><td>35 mm</td><td>1,4 mm</td></tr><tr><td>105 mm</td><td>210 mm</td><td>525 mm</td><td>21 mm</td></tr></tbody></table>
+<div class="box p"><b>Wichtig:</b> In die Zeichnung schreibst du immer das <b>Nennmaß des Bauteils</b>, nie das gezeichnete Maß.</div>
+<h3>Normschrift (DIN EN ISO 3098)</h3>
+<p>Die genormte Schrift sorgt für Lesbarkeit und Einheitlichkeit. Nennhöhen: 1,8 · 2,5 · 3,5 · 5 · 7 · 10 · 14 · 20 mm. Im Metallbereich des BSZ Roth gilt immer <b>3,5</b>: Ein Großbuchstabe ist 3,5 mm hoch. Beschriften und bemaßen nur mit der Schriftschablone.</p>`,
+kompakt:`
+<ul>
+<li>A4 = <b>210 × 297</b>, A3 = 297 × 420. Lange Seite halbieren → nächstkleineres Format.</li>
+<li>Schriftfeld unten rechts (DIN EN ISO 7200), immer alle Felder ausfüllen.</li>
+<li>A3 → A4: 1. Falz 190 mm nach hinten, 2. Falz auf 210 mm Breite, 20 mm Heftrand.</li>
+<li>Vergrößerung 2:1, 5:1 · natürliche Größe 1:1 · Verkleinerung 1:2, 1:5.</li>
+<li>Zeichnungsmaß = Bauteilmaß × Maßstab. Eingetragen wird immer das Bauteilmaß.</li>
+<li>Normschrift DIN EN ISO 3098, an der Schule Nennhöhe 3,5 mm.</li>
+</ul>`,
+quiz:[
+{q:'Wie groß ist ein DIN-A4-Blatt?',o:['148 × 210 mm','210 × 297 mm','297 × 420 mm','200 × 300 mm'],a:1,e:'A4 = 210 × 297 mm.'},
+{q:'A3 ist 297 × 420 mm. Wie erhält man A4?',o:['kurze Seite verdoppeln','lange Seite halbieren','beide Seiten halbieren','10 mm abschneiden'],a:1,e:'420 : 2 = 210, und 297 wird zur langen Seite.'},
+{q:'Wo befindet sich das Schriftfeld?',o:['oben links','unten rechts','in der Mitte','auf der Rückseite'],a:1,e:'DIN EN ISO 7200: unten rechts.'},
+{q:'Ein Teil ist 40 mm lang. Wie lang zeichnest du es im Maßstab 1:2?',o:['80 mm','20 mm','40 mm','42 mm'],a:1,e:'40 × 0,5 = 20 mm. Die Maßzahl bleibt 40.'},
+{q:'Welcher Maßstab ist ein Vergrößerungsmaßstab?',o:['1:5','1:1','5:1','1:10'],a:2,e:'5:1 = 5, größer als 1.'},
+{q:'Welche Schrifthöhe verwendest du an der Schule?',o:['2,5 mm','3,5 mm','5 mm','7 mm'],a:1,e:'Normschrift mit Nennhöhe 3,5 mm.'}
+]};
+
+T.linien={nr:3,title:'Linienarten',area:'Volllinie · Strichlinie · Strich-Punkt-Linie',
+desc:'Die sieben wichtigsten Linienarten, ihre Breiten und wofür du sie verwendest.',
+komplett:`
+<p>Schmale Linien zeichnest du an der Schule immer mit <b>0,3</b>, breite immer mit <b>0,7</b>. Die vollständige Übersicht steht im Tabellenbuch.</p>
+<table><thead><tr><th>Nr.</th><th>Linie</th><th>Anwendung (Auswahl)</th></tr></thead><tbody>
+<tr><td>1</td><td><b>Volllinie schmal</b><br>${ln(1)}</td><td>Maßlinien, Maßhilfslinien, Maßlinienbegrenzung, Hinweis- und Bezugslinien, Schraffuren, Gewindegrund, kurze Mittellinien, Biegelinien, Umrisse eingeklappter Schnitte, Diagonalkreuz für ebene Flächen</td></tr>
+<tr><td>2</td><td><b>Freihandlinie schmal</b><br>${ln(2)}</td><td>Begrenzung von unterbrochenen Ansichten und Schnitten, Teilansichten und Teilschnitten</td></tr>
+<tr><td>3</td><td><b>Volllinie breit</b><br>${ln(3)}</td><td>sichtbare Kanten, sichtbare Umrisse, Gewindespitzen, Grenze der nutzbaren Gewindelänge, Formteilungslinien in Ansichten</td></tr>
+<tr><td>4</td><td><b>Strichlinie schmal</b><br>${ln(4)}</td><td>verdeckte Kanten und verdeckte Umrisse</td></tr>
+<tr><td>5</td><td><b>Strichlinie breit</b><br>${ln(5)}</td><td>Kennzeichnung von Oberflächenbehandlungen</td></tr>
+<tr><td>6</td><td><b>Strich-Punkt-Linie schmal</b><br>${ln(6)}</td><td>Mittellinien, Symmetrielinien, Teilkreise von Verzahnungen, Teilkreise für Löcher</td></tr>
+<tr><td>7</td><td><b>Strich-Punkt-Linie breit</b><br>${ln(7)}</td><td>Kennzeichnung von Schnittebenen</td></tr>
+</tbody></table>
+<div class="four">
+ <div><b>Strichlinie</b><small>Empfehlung</small>ca. 4 mm Strich, 1 mm Lücke</div>
+ <div style="--c:#f26b1d"><b>Strich-Punkt-Linie</b><small>Empfehlung</small>ca. 8 mm Strich, 1 mm Lücke, Punkt, 1 mm Lücke</div>
+</div>
+<p class="note">Die Längen hängen von der Größe des Bauteils ab.</p>
+<h3>Übung: Bleche nach Rasterskizze</h3>
+<p>In der Übung zeichnest du nur die Außenkontur der Bleche. 1 Kästchen entspricht 5 mm Nennmaß. Das Blech „Bezugskantenbemaßung“ (S235JR, 4 mm, Maßstab 1:1) liegt 20 mm vom linken und vom unteren Zeichenrand entfernt, das Blech „Symmetriebemaßung“ (C45, 2 mm, 2:1) mittig im Zeichenfeld.</p>
+<div class="box"><b>Merke:</b> Was man sieht, ist breit und voll. Was verdeckt ist, ist gestrichelt. Mitten und Symmetrien sind Strich-Punkt. Alles rund um Maße ist schmal und voll.</div>`,
+kompakt:`
+<ul>
+<li>Schmal = <b>0,3</b>, breit = <b>0,7</b>.</li>
+<li><b>Volllinie breit</b>: sichtbare Kanten und Umrisse, Gewindespitzen.</li>
+<li><b>Volllinie schmal</b>: Maß- und Maßhilfslinien, Hinweislinien, Schraffur, Gewindegrund.</li>
+<li><b>Freihandlinie schmal</b>: Bruchkante, Teilansicht, Teilschnitt.</li>
+<li><b>Strichlinie schmal</b>: verdeckte Kanten. <b>breit</b>: Oberflächenbehandlung.</li>
+<li><b>Strich-Punkt schmal</b>: Mittel- und Symmetrielinien, Teilkreise. <b>breit</b>: Schnittebenen.</li>
+</ul>`,
+quiz:[
+{q:'Mit welcher Linie zeichnest du sichtbare Kanten?',o:['Volllinie schmal','Volllinie breit','Strichlinie schmal','Strich-Punkt-Linie schmal'],a:1,e:'Sichtbare Kanten: Volllinie breit (0,7).'},
+{q:'Wie werden verdeckte Kanten dargestellt?',o:['Strichlinie schmal','Volllinie breit','Freihandlinie','gar nicht'],a:0,e:'Verdeckte Kanten und Umrisse: Strichlinie schmal.'},
+{q:'Welche Linie ist für Mittellinien und Symmetrielinien?',o:['Strichlinie breit','Strich-Punkt-Linie schmal','Volllinie schmal','Strich-Punkt-Linie breit'],a:1,e:'Strich-Punkt-Linie schmal.'},
+{q:'Mit welcher Linie zeichnest du Maßlinien und Maßhilfslinien?',o:['Volllinie breit','Volllinie schmal','Strichlinie schmal','Freihandlinie'],a:1,e:'Alles rund um Maße ist schmal und voll.'},
+{q:'Welche Breite haben breite Linien an der Schule?',o:['0,3','0,5','0,7','1,0'],a:2,e:'Breit = 0,7, schmal = 0,3.'},
+{q:'Wofür ist die Freihandlinie schmal?',o:['Schnittebenen','Begrenzung von Teilansichten und Teilschnitten','Gewindespitzen','Schraffuren'],a:1,e:'Sie begrenzt unterbrochene Ansichten, Teilansichten und Teilschnitte.'}
+]};
+
+T.ansichten={nr:4,title:'3-Tafel-Ansicht',area:'Vorderansicht · Draufsicht · Seitenansicht',
+desc:'Wie ein Körper in drei rechtwinkligen Ansichten dargestellt wird und wo welche Ansicht liegt.',
+komplett:`
+<p>Die 3-Tafel-Ansicht (Mehrtafelprojektion) stellt einen Körper in mehreren rechtwinkligen Ansichten dar. So beschreibst du ein Werkstück maßhaltig und eindeutig, genau so, wie es gefertigt und geprüft wird (Tabellenbuch S. 72).</p>
+<svg viewBox="0 0 520 330" style="width:100%;max-width:520px;height:auto;display:block;margin:12px 0" role="img" aria-label="Anordnung der drei Ansichten: Vorderansicht oben links, Seitenansicht von links rechts daneben, Draufsicht darunter, mit 45-Grad-Spiegelgerade">
+<g fill="none" stroke="currentColor" stroke-width="2.6">
+<path d="M40 30 H110 V90 H170 V140 H40 Z"/><line x1="80" y1="30" x2="80" y2="140"/>
+<rect x="300" y="30" width="90" height="110"/><line x1="345" y1="30" x2="345" y2="140"/>
+<rect x="40" y="200" width="130" height="90"/><line x1="110" y1="200" x2="110" y2="290"/><line x1="80" y1="200" x2="80" y2="290"/>
+</g>
+<line x1="300" y1="90" x2="390" y2="90" stroke="currentColor" stroke-width="1.3" stroke-dasharray="7 3"/>
+<g stroke="currentColor" stroke-width=".8" opacity=".55" stroke-dasharray="3 4" fill="none">
+<line x1="170" y1="140" x2="170" y2="200"/><line x1="40" y1="140" x2="40" y2="200"/><line x1="170" y1="30" x2="300" y2="30"/><line x1="170" y1="140" x2="300" y2="140"/>
+<path d="M170 200 H230 L300 270"/><path d="M170 290 H230"/><line x1="300" y1="140" x2="300" y2="270"/><line x1="390" y1="140" x2="390" y2="290"/><path d="M230 290 H390"/>
+<line x1="200" y1="170" x2="420" y2="390" stroke-dasharray="10 4" opacity="1"/></g>
+<g font-size="14" font-weight="700" fill="currentColor"><text x="40" y="20">Vorderansicht</text><text x="300" y="20">Seitenansicht von links</text><text x="40" y="314">Draufsicht</text><text x="262" y="228" font-size="12" font-weight="500">45°-Spiegelgerade</text></g>
+</svg>
+<h3>Die drei Hauptansichten</h3>
+<div class="four">
+ <div><b>Vorderansicht</b><small>Hauptansicht</small>oben links. Zeigt Breite und Höhe.</div>
+ <div style="--c:#f26b1d"><b>Draufsicht</b><small>Blick von oben</small>unter der Vorderansicht. Zeigt Breite und Tiefe.</div>
+ <div style="--c:#1d7a46"><b>Seitenansicht von links</b><small>Blick von links</small>rechts neben der Vorderansicht. Zeigt Tiefe und Höhe.</div>
+</div>
+<p>Die Seitenansicht <b>von links</b> liegt <b>rechts</b>, weil der Körper nach rechts weggeklappt wird. Das ist die Projektionsmethode 1, die in Europa üblich ist.</p>
+<h3>So zeichnest du eine 3-Tafel-Ansicht</h3>
+<ol>
+<li><b>Hauptansicht wählen</b>: meist die Vorderansicht, die das Werkstück am besten beschreibt (viele sichtbare, wenig verdeckte Kanten).</li>
+<li><b>Vorderansicht zeichnen</b>: sauber im Maßstab, sichtbare Kanten als Volllinie breit.</li>
+<li><b>Draufsicht ableiten</b>: mit senkrechten Projektionslinien nach unten übertragen.</li>
+<li><b>Seitenansicht ableiten</b>: Höhe aus der Vorderansicht, Tiefe aus der Draufsicht, oft über die <b>45°-Spiegelgerade</b>.</li>
+<li><b>Verdeckte Kanten</b> als Strichlinie eintragen.</li>
+<li><b>Kontrolle</b>: Stimmen die Fluchten? Passen Breite, Höhe und Tiefe in allen Ansichten?</li>
+<li><b>Bemaßen</b>: jedes Maß nur einmal. Maßhilfslinien und Mittellinien nicht von einer Ansicht in die andere durchziehen.</li>
+</ol>
+<div class="box"><b>Merke:</b> Breite: Vorderansicht = Draufsicht. Höhe: Vorderansicht = Seitenansicht. Tiefe: Draufsicht = Seitenansicht.</div>
+<h3>Eckpunkte zuordnen</h3>
+<p>In der Übung nummerierst du die Ecken am räumlichen Bild und trägst sie in jede Ansicht ein. Liegen zwei Ecken hintereinander, schreibst du die verdeckte Ecke in Klammern dahinter, z. B. <b>1(2)</b>.</p>`,
+kompakt:`
+<ul>
+<li>Drei Hauptansichten: <b>Vorderansicht</b>, <b>Draufsicht</b>, <b>Seitenansicht von links</b> (TB S. 72).</li>
+<li>Draufsicht <b>unter</b> der Vorderansicht, Seitenansicht von links <b>rechts</b> daneben.</li>
+<li>Breite: VA = DA · Höhe: VA = SA · Tiefe: DA = SA (über 45°-Spiegelgerade).</li>
+<li>Reihenfolge: Hauptansicht wählen → VA → DA → SA → verdeckte Kanten → Kontrolle → Bemaßung.</li>
+<li>Verdeckte Ecke in Klammern: 1(2).</li>
+</ul>`,
+quiz:[
+{q:'Wo liegt die Draufsicht in der 3-Tafel-Ansicht?',o:['über der Vorderansicht','unter der Vorderansicht','links neben der Vorderansicht','rechts neben der Seitenansicht'],a:1,e:'Projektionsmethode 1: Draufsicht unter der Vorderansicht.'},
+{q:'Wo liegt die Seitenansicht von links?',o:['links neben der Vorderansicht','rechts neben der Vorderansicht','unter der Draufsicht','über der Vorderansicht'],a:1,e:'Sie liegt rechts, weil der Körper nach rechts geklappt wird.'},
+{q:'Welche Maße zeigt die Draufsicht?',o:['Breite und Höhe','Breite und Tiefe','Höhe und Tiefe','nur die Höhe'],a:1,e:'Von oben siehst du Breite und Tiefe.'},
+{q:'Wofür nutzt man die 45°-Spiegelgerade?',o:['für Schraffuren','um die Tiefe von der Draufsicht in die Seitenansicht zu übertragen','für Winkelmaße','für das Schriftfeld'],a:1,e:'Die Tiefe wird über die Spiegelgerade umgelenkt.'},
+{q:'Welche Ansicht wählt man als Hauptansicht?',o:['die mit den meisten verdeckten Kanten','die das Werkstück am besten beschreibt','immer die Draufsicht','die kleinste'],a:1,e:'Viele sichtbare, möglichst wenig verdeckte Kanten.'},
+{q:'Was bedeutet die Angabe 5(6) an einer Ecke?',o:['Ecke 5 ist 6 mm lang','Ecke 6 liegt verdeckt hinter Ecke 5','Ecke 5 fehlt','Maßstab 5:6'],a:1,e:'Die verdeckte Ecke steht in Klammern.'}
+]};
+
+T.raeumlich={nr:5,title:'Räumliche Darstellung',area:'Isometrie · Dimetrie · Kabinett · Kavalier',
+desc:'Vier Methoden, einen Körper räumlich zu zeichnen: Winkel und Seitenverhältnisse.',
+komplett:`
+<p>Ein Würfel mit 30 mm Seitenlänge, dargestellt mit vier räumlichen Methoden. Verdeckte Kanten sind gestrichelt.</p>
+<div class="scheme">
+ <div><h4 style="margin:0">Isometrische Projektion</h4>${cube([Math.cos(RAD(30)),-Math.sin(RAD(30))],[-Math.cos(RAD(30)),-Math.sin(RAD(30))],[1,0,1],'isometrischer Projektion')}<dl><dt>Winkel</dt><dd>α = 30°, β = 30°</dd><dt>H : B : T</dt><dd><b>1 : 1 : 1</b></dd></dl></div>
+ <div><h4 style="margin:0">Dimetrische Projektion</h4>${cube([Math.cos(RAD(7)),-Math.sin(RAD(7))],[.5*Math.cos(RAD(42)),-.5*Math.sin(RAD(42))],[0,0,1],'dimetrischer Projektion')}<dl><dt>Winkel</dt><dd>α = 42°, β = 7°</dd><dt>H : B : T</dt><dd><b>1 : 1 : 0,5</b></dd></dl></div>
+ <div><h4 style="margin:0">Kabinettprojektion</h4>${cube([1,0],[.5*Math.cos(RAD(45)),-.5*Math.sin(RAD(45))],[0,0,1],'Kabinettprojektion')}<dl><dt>Winkel</dt><dd>α = 45°</dd><dt>H : B : T</dt><dd><b>1 : 1 : 0,5</b></dd></dl></div>
+ <div><h4 style="margin:0">Kavalierprojektion</h4>${cube([1,0],[Math.cos(RAD(45)),-Math.sin(RAD(45))],[0,0,1],'Kavalierprojektion')}<dl><dt>Winkel</dt><dd>α = 45°</dd><dt>H : B : T</dt><dd><b>1 : 1 : 1</b></dd></dl></div>
+</div>
+<table><thead><tr><th></th><th>Breite</th><th>Tiefe</th><th>Verkürzung</th></tr></thead><tbody>
+<tr><td><b>Isometrisch</b></td><td>30°</td><td>30°</td><td>keine</td></tr>
+<tr><td><b>Dimetrisch</b></td><td>7°</td><td>42°</td><td>Tiefe halbiert</td></tr>
+<tr><td><b>Kabinett</b></td><td>waagerecht</td><td>45°</td><td>Tiefe halbiert</td></tr>
+<tr><td><b>Kavalier</b></td><td>waagerecht</td><td>45°</td><td>keine</td></tr></tbody></table>
+<div class="box"><b>Merke:</b> Kabinett und Kavalier haben eine unverzerrte Vorderfläche (echtes Quadrat). Bei Kabinett und Dimetrie wird die Tiefe halbiert. Isometrie: alle Kanten in voller Länge, beide Winkel 30°.</div>
+<p class="note">Kavalier wirkt durch die volle Tiefe oft zu lang. Darum wird für Werkstücke meist die Kabinettprojektion verwendet.</p>`,
+kompakt:`
+<ul>
+<li><b>Isometrisch</b>: 30° und 30°, 1 : 1 : 1.</li>
+<li><b>Dimetrisch</b>: Breite 7°, Tiefe 42°, 1 : 1 : 0,5.</li>
+<li><b>Kabinett</b>: Tiefe 45°, 1 : 1 : 0,5.</li>
+<li><b>Kavalier</b>: Tiefe 45°, 1 : 1 : 1.</li>
+<li>Kabinett und Kavalier: Vorderfläche unverzerrt.</li>
+</ul>`,
+quiz:[
+{q:'Welche Winkel hat die isometrische Projektion?',o:['7° und 42°','30° und 30°','45° und 0°','15° und 45°'],a:1,e:'Beide Achsen 30° zur Waagerechten.'},
+{q:'Welches Seitenverhältnis H : B : T hat die Kabinettprojektion?',o:['1 : 1 : 1','1 : 1 : 0,5','1 : 0,5 : 0,5','2 : 1 : 1'],a:1,e:'Die Tiefe wird halbiert.'},
+{q:'Welche Winkel hat die dimetrische Projektion?',o:['30° / 30°','42° / 7°','45° / 45°','60° / 30°'],a:1,e:'Tiefe 42°, Breite 7°.'},
+{q:'Was unterscheidet Kavalier und Kabinett?',o:['der Winkel','die Tiefe: Kavalier volle Länge, Kabinett halbiert','die Höhe','nichts'],a:1,e:'Beide 45°, aber Kavalier ohne Verkürzung.'},
+{q:'Ein Würfel hat 30 mm Kante. Wie lang zeichnest du die Tiefe in Kabinettprojektion?',o:['30 mm','15 mm','60 mm','21 mm'],a:1,e:'30 × 0,5 = 15 mm.'},
+{q:'Bei welchen Projektionen ist die Vorderfläche ein unverzerrtes Quadrat?',o:['Isometrie und Dimetrie','Kabinett und Kavalier','nur Isometrie','bei allen'],a:1,e:'Bei Kabinett und Kavalier liegt die Vorderfläche parallel zum Blatt.'}
+]};
+
+T.bemassung={nr:6,title:'Bemaßung',area:'Maßlinien · Maßzahlen · Bemaßungsregeln',
+desc:'Wie Maße aufgebaut sind, welche Abstände gelten und die Regeln für Bezugskanten-, Symmetrie- und Winkelbemaßung.',
+komplett:`
+<h3>Aufbau eines Maßes</h3>
+<svg viewBox="0 0 420 150" style="width:100%;max-width:420px;height:auto;display:block;margin:10px 0" role="img" aria-label="Rechteck mit Maßhilfslinien, Maßlinie, Maßpfeilen und Maßzahl 40">
+<rect x="110" y="90" width="200" height="50" fill="none" stroke="currentColor" stroke-width="2.6"/>
+<g stroke="currentColor" stroke-width="1.1"><line x1="110" y1="86" x2="110" y2="40"/><line x1="310" y1="86" x2="310" y2="40"/><line x1="110" y1="48" x2="310" y2="48"/></g>
+<path d="M110 48 l14 -3.5 v7 z M310 48 l-14 -3.5 v7 z" fill="currentColor"/>
+<text x="210" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">40</text>
+<g font-size="12" fill="currentColor"><text x="210" y="16" text-anchor="middle">Maßzahl</text><text x="330" y="52">Maßpfeil</text><text x="330" y="70">Maßlinie</text><text x="6" y="66">Maßhilfslinie</text></g>
+<g stroke="currentColor" stroke-width=".7" opacity=".6"><line x1="210" y1="20" x2="210" y2="28"/><line x1="326" y1="49" x2="302" y2="48"/><line x1="326" y1="66" x2="270" y2="49"/><line x1="80" y1="62" x2="108" y2="60"/></g>
+</svg>
+<div class="scheme">
+ <div><b>Maßzahlen</b><ul style="margin:6px 0 0;padding-left:18px"><li>Schrifthöhe 3,5 mm</li><li>mittig <b>über</b> der Maßlinie</li><li>lesbar von unten oder von rechts</li><li>immer in mm, <b>ohne Einheit</b></li></ul></div>
+ <div><b>Maßlinien</b><ul style="margin:6px 0 0;padding-left:18px"><li>Volllinie schmal</li><li><b>10 mm</b> Abstand zur Körperkante</li><li><b>7 mm</b> zur nächsten Maßlinie</li><li>dürfen sich nicht mit anderen Linien schneiden</li></ul></div>
+ <div><b>Maßhilfslinien</b><ul style="margin:6px 0 0;padding-left:18px"><li>Volllinie schmal</li><li>ragen <b>2 mm</b> über die Maßlinie</li><li>nicht von einer Ansicht in die andere durchziehen</li></ul></div>
+ <div><b>Maßpfeile</b><ul style="margin:6px 0 0;padding-left:18px"><li>ausgefüllt, 15° Öffnung</li><li>nur bei Platzmangel als Punkte</li><li>Form auf der Schriftschablone</li></ul></div>
+</div>
+<h3>Bemaßungsregeln</h3>
+<table><tbody>
+<tr><td><b>Überbemaßung</b></td><td>ist ein Fehler. Jedes Maß nur einmal eintragen, auch keine Maße, die sich aus anderen ergeben. Zulässig nur als Hilfsmaß in <b>Klammern</b>, z. B. (25).</td></tr>
+<tr><td><b>Geschlossene Maßkette</b></td><td>vermeiden, weil sich die Toleranzen in der Fertigung addieren.</td></tr>
+<tr><td><b>Platzmangel</b></td><td>Maße im Werkstück eintragen, Maßzahl mit Hinweislinie oder verlängerter Maßlinie, Maße von außen anziehen, Pfeile als Punkte.</td></tr>
+<tr><td><b>Flache Werkstücke</b></td><td>Bleche zeigt man in einer Ansicht. Die Dicke steht mit <b>t</b> daneben, z. B. t = 5.</td></tr>
+<tr><td><b>Bezugskantenbemaßung</b></td><td>alle Maße von einer gemeinsamen Kante aus. Ein letztes Teilmaß, das sich aus der Gesamtlänge ergibt, fällt weg.</td></tr>
+<tr><td><b>Symmetrische Bemaßung</b></td><td>symmetrisch zur Mittellinie. Bei parallelen Maßlinien die Maßzahlen versetzen. Die Mittellinie ragt ca. 3 mm über die Körperkante.</td></tr>
+<tr><td><b>Winkelbemaßung</b></td><td>Maßhilfslinien zeigen zum Scheitelpunkt. Über der waagerechten Mittellinie zeigt der Fuß der Zahl zum Scheitel, darunter der Kopf.</td></tr>
+</tbody></table>
+<div class="box p"><b>Fehler finden:</b> „38mm“ und „2 cm“ an einer Zeichnung sind falsch: keine Einheit, alles in mm, also 38 und 20. Auch „8,0“ für eine 80 mm lange Kante ist falsch: Die Maßzahl ist 80.</div>`,
+kompakt:`
+<ul>
+<li>Maß = Maßhilfslinien + Maßlinie + Maßpfeile + Maßzahl.</li>
+<li>Maßzahl 3,5 mm hoch, mittig über der Maßlinie, lesbar von unten oder rechts, in mm ohne Einheit.</li>
+<li>Maßlinie: 10 mm zur Kante, 7 mm zur nächsten Maßlinie. Maßhilfslinie: 2 mm Überstand.</li>
+<li>Jedes Maß nur einmal. Hilfsmaße in Klammern. Keine geschlossenen Maßketten.</li>
+<li>Bleche: eine Ansicht, Dicke mit t = …</li>
+<li>Bezugskante: alles von einer Kante, letztes Teilmaß weglassen.</li>
+<li>Symmetrie: Mittellinie ca. 3 mm über die Kante. Winkel: Hilfslinien zum Scheitelpunkt.</li>
+</ul>`,
+quiz:[
+{q:'Wie weit ist die erste Maßlinie von der Körperkante entfernt?',o:['5 mm','7 mm','10 mm','15 mm'],a:2,e:'10 mm zur Kante, jede weitere 7 mm.'},
+{q:'Wie weit ragen Maßhilfslinien über die Maßlinie hinaus?',o:['0 mm','2 mm','5 mm','10 mm'],a:1,e:'2 mm.'},
+{q:'Welche Angabe ist richtig für eine 20 mm lange Kante?',o:['2 cm','20 mm','20','0,02 m'],a:2,e:'Maße stehen in mm ohne Einheit.'},
+{q:'Was ist eine Überbemaßung?',o:['ein Maß über der Maßlinie','ein Maß, das doppelt oder überflüssig eingetragen ist','ein sehr großes Maß','ein Winkelmaß'],a:1,e:'Jedes Maß nur einmal. Hilfsmaße dürfen in Klammern stehen.'},
+{q:'Warum vermeidet man geschlossene Maßketten?',o:['weil sie hässlich sind','weil sich die Toleranzen addieren','weil sie zu kurz sind','weil die Norm keine Ketten kennt'],a:1,e:'Die Abweichungen der Einzelmaße summieren sich.'},
+{q:'Wie gibt man die Dicke eines Blechs an, das nur in einer Ansicht gezeichnet ist?',o:['mit d = 4','mit t = 4','mit Ø 4','gar nicht'],a:1,e:'Kennzeichnung t, z. B. t = 4.'}
+]};
+
+/* ---------- Prüfung ---------- */
+const EXAM={min:45,A:[
+T.grundlagen.quiz[2],T.blatt.quiz[0],T.blatt.quiz[3],T.linien.quiz[0],T.linien.quiz[1],T.ansichten.quiz[0],
+T.ansichten.quiz[1],T.raeumlich.quiz[1],T.bemassung.quiz[0],T.bemassung.quiz[2]],
+B:[
+{q:'Nennen Sie vier Zeichnungsarten und beschreiben Sie jeweils kurz, wofür sie verwendet werden.',p:4,
+ m:'Je 1 Punkt, z. B.: <b>Skizze</b> (freihändig, nicht maßstäblich, schnelles Festhalten), <b>Einzelteilzeichnung</b> (alle Angaben zum Fertigen eines Teils), <b>Baugruppenzeichnung</b> (Teile zusammengebaut mit Positionsnummern und Stückliste), <b>Explosionszeichnung</b> (auseinandergezogen, auch für Laien verständlich), <b>Sammelzeichnung</b>, <b>Schweißzeichnung</b>.'},
+{q:'Ein Bauteil ist 64 mm lang und 12 mm breit. Es soll im Maßstab 2:1 gezeichnet werden. Wie lang und breit zeichnen Sie es, und welche Maßzahlen tragen Sie ein?',p:4,
+ m:'Gezeichnet: 64 × 2 = <b>128 mm</b> und 12 × 2 = <b>24 mm</b> (2 Punkte). Eingetragen werden die Nennmaße des Bauteils: <b>64</b> und <b>12</b> (2 Punkte).'},
+{q:'Ordnen Sie zu: sichtbare Kante, verdeckte Kante, Mittellinie, Maßlinie. Nennen Sie jeweils die Linienart.',p:4,
+ m:'Sichtbare Kante: Volllinie breit. Verdeckte Kante: Strichlinie schmal. Mittellinie: Strich-Punkt-Linie schmal. Maßlinie: Volllinie schmal. (je 1 Punkt)'},
+{q:'Beschreiben Sie, wo in der 3-Tafel-Ansicht Draufsicht und Seitenansicht von links liegen und wie die Tiefe in die Seitenansicht kommt.',p:4,
+ m:'Draufsicht <b>unter</b> der Vorderansicht (1 Punkt), Seitenansicht von links <b>rechts</b> neben der Vorderansicht (1 Punkt). Die Höhe kommt aus der Vorderansicht, die Tiefe wird aus der Draufsicht über die <b>45°-Spiegelgerade</b> übertragen (2 Punkte).'},
+{q:'In einer Zeichnung stehen die Maße „8,0“, „6,5“ und „2,5“ für Kanten von 80, 65 und 25 mm. Außerdem ist die Gesamtlänge zusätzlich als Summe aller Teilmaße eingetragen. Nennen Sie die Fehler und korrigieren Sie sie.',p:4,
+ m:'Maße müssen in <b>mm</b> stehen: 80, 65, 25 (2 Punkte). Ein Maß, das sich aus anderen ergibt, ist eine <b>Überbemaßung</b>: weglassen oder als Hilfsmaß in Klammern setzen (2 Punkte).'}
+]};
+const GRADES=[[92,'1 · sehr gut'],[81,'2 · gut'],[67,'3 · befriedigend'],[50,'4 · ausreichend'],[30,'5 · mangelhaft'],[0,'6 · ungenügend']];
+
+/* ---------- Spiele ---------- */
+const BINS=[['1','Volllinie schmal','0,3 · ───','#2f6f8f'],['2','Freihand schmal','0,3 · ∿∿∿','#8a6d3b'],['3','Volllinie breit','0,7 · ━━━','#12505f'],['4','Strichlinie schmal','0,3 · - - -','#7a5ea8'],
+['5','Strichlinie breit','0,7 · ▬ ▬ ▬','#b3261e'],['6','Strich-Punkt schmal','0,3 · ─ · ─','#1d7a46'],['7','Strich-Punkt breit','0,7 · ━ · ━','#f26b1d']];
+const SORT=[
+[['Sichtbare Kanten','3'],['Verdeckte Kanten','4'],['Mittellinien','6'],['Maßlinien','1'],['Schnittebenen','7'],['Begrenzung einer Teilansicht','2']],
+[['Maßhilfslinien','1'],['Schraffuren','1'],['Symmetrielinien','6'],['Sichtbare Umrisse','3'],['Oberflächenbehandlung kennzeichnen','5'],['Teilschnitt begrenzen','2']],
+[['Gewindespitzen','3'],['Gewindegrund','1'],['Teilkreis für Löcher','6'],['Verdeckte Umrisse','4'],['Hinweis- und Bezugslinien','1'],['Diagonalkreuz für ebene Flächen','1'],['Grenze der nutzbaren Gewindelänge','3'],['Teilkreis einer Verzahnung','6']]];
+const SORTCFG={title:'Linien-Sortierer',levels:['Level 1: Die Klassiker','Level 2: Mehr Anwendungen','Level 3: Gewinde und Details, mit Zeitdruck (8 Sekunden pro Karte)'],
+ how:'Eine Anwendung kommt auf dem Band. Mit welcher Linie zeichnest du sie?',lost:'Keine Leben mehr. Schau dir in Thema 3 die Tabelle der Linienarten an.',topic:'linien',topicName:'Thema 3'};
+
+const OILS=[{id:'sk',n:'Skizze',k:'Skizze',d:'freihändig',c:'#8a6d3b'},{id:'ez',n:'Einzelteilzeichnung',k:'Einzelteilzeichnung',d:'ein Teil, alle Angaben',c:'#12505f'},
+{id:'sa',n:'Sammelzeichnung',k:'Sammelzeichnung',d:'alle Teile, ohne Lage',c:'#2f6f8f'},{id:'bg',n:'Baugruppenzeichnung',k:'Baugruppenzeichnung',d:'zusammengebaut',c:'#7a5ea8'},
+{id:'ex',n:'Explosionszeichnung',k:'Explosionszeichnung',d:'auseinandergezogen',c:'#f26b1d'},{id:'sw',n:'Schweißzeichnung',k:'Schweißzeichnung',d:'verschweißt',c:'#b3261e'},
+{id:'st',n:'Stückliste',k:'Stückliste',d:'Positionen',c:'#1d7a46'},{id:'sf',n:'Schriftfeld',k:'Schriftfeld',d:'unten rechts',c:'#8aa9b2'}];
+const OILTASKS=[
+{t:'Du bist beim Kunden und willst eine Idee für eine Halterung schnell festhalten.',d:'Was erstellst du?',ok:k=>k==='Skizze',w:'Schnell und freihändig, ohne Maßstab: eine Skizze.'},
+{t:'Ein Zulieferer soll nur das Spanneisen fertigen, mit Toleranzen und Oberflächen.',d:'Was schickst du ihm?',ok:k=>k==='Einzelteilzeichnung',w:'Alles für ein einzelnes Teil steht in der Einzelteilzeichnung.'},
+{t:'Ein Kunde ohne Technikwissen soll den Aufbau einer Baugruppe verstehen.',d:'Welche Darstellung hilft am besten?',ok:k=>k==='Explosionszeichnung',w:'Die Explosionszeichnung verstehen auch Laien.'},
+{t:'Drei einfache Teile einer Baugruppe sollen auf einem Blatt stehen, egal wie sie später liegen.',d:'Welche Zeichnung ist das?',ok:k=>k==='Sammelzeichnung',w:'Sammelzeichnung: alle Teile, ohne räumliche Lage.'},
+{t:'Der Monteur soll sehen, wie die Teile zusammengebaut liegen, mit Positionsnummern.',d:'Welche Zeichnung braucht er?',ok:k=>k==='Baugruppenzeichnung',w:'Die Baugruppenzeichnung zeigt die Teile zusammengebaut.'},
+{t:'Drei Rohre werden zu einem Abzweig verbunden, die Nähte sollen angegeben werden.',d:'Welche Zeichnung ist das?',ok:k=>k==='Schweißzeichnung',w:'Mehrere Teile im verschweißten Zustand: Schweißzeichnung.'},
+{t:'Du suchst Menge, Norm und Werkstoff von Position 4.',d:'Wo schaust du nach?',ok:k=>k==='Stückliste',w:'Positionen mit Menge, Norm und Werkstoff stehen in der Stückliste.'},
+{t:'Du willst wissen, in welchem Maßstab gezeichnet wurde und wer gezeichnet hat.',d:'Wo schaust du nach?',ok:k=>k==='Schriftfeld',w:'Maßstab, Zeichner und Datum stehen im Schriftfeld unten rechts.'}];
+const OILCFG={title:'Zeichnungs-Theke',lost:'Keine Leben mehr. Schau dir in Thema 1 die Zeichnungsarten an.',topic:'grundlagen',topicName:'Thema 1'};
+
+/* ---------- Abzeichen ---------- */
+const BADGES=[['quiz-grundlagen','Zeichnungskenner','TZ · Thema 1','#12505f'],['quiz-blatt','Format-Profi','TZ · Thema 2','#c77d16'],['quiz-linien','Linien-Profi','TZ · Thema 3','#7a5ea8'],
+['quiz-ansichten','Drei-Tafel-Blick','TZ · Thema 4','#2f6f8f'],['quiz-raeumlich','Raumdenker','TZ · Thema 5','#b3261e'],['quiz-bemassung','Maß-Meister','TZ · Thema 6','#1d7a46'],
+['spiel-sortieren','Linien-Sortierer','TZ · Spiel','#3d8a4f'],['spiel-oel','Zeichnungs-Theke','TZ · Spiel','#8a6d3b'],['spiel-mathe','Zeichen-Blitz','TZ · Spiel','#2f6f8f'],['pruefung','Prüfung bestanden','TZ · Prüfung','#f26b1d']];
+function medal(k){
+ const m=BADGES.find(x=>x[0]===k),b=store.info(k),on=!!b,c=on?m[3]:'#9aa9ae',nm=on?(b.n||store.name()):'';
+ const long=m[1].length>15;
+ return `<svg class="medal${on?'':' off'}" viewBox="0 0 220 290" role="img" aria-label="Abzeichen ${esc(m[1])}${on?(nm?' für '+esc(nm):'')+(b.d?' am '+esc(b.d):''):', noch offen'}">
+ <path d="M72 160 L48 278 L82 262 L100 290 L112 172Z" fill="${c}" opacity=".8"/><path d="M148 160 L172 278 L138 262 L120 290 L108 172Z" fill="${c}" opacity=".8"/>
+ <circle cx="110" cy="110" r="100" fill="${c}"/><circle cx="110" cy="110" r="86" fill="#fff"/><circle cx="110" cy="110" r="79" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 5"/>
+ <text x="110" y="62" text-anchor="middle" font-family="Archivo,sans-serif" font-size="11" fill="#53656c">${esc(m[2])}</text>
+ <text x="110" y="98" text-anchor="middle" font-family="Archivo Narrow,sans-serif" font-weight="700" font-size="${long?21:26}" fill="#14232a"${long?' textLength="150" lengthAdjust="spacingAndGlyphs"':''}>${esc(m[1])}</text>
+ ${on?`<line x1="60" y1="110" x2="160" y2="110" stroke="${c}" stroke-width="2"/>
+ <text x="110" y="134" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="${nm.length>16?13:16}" fill="#14232a">${esc(nm||'Name fehlt')}</text>
+ <text x="110" y="155" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13" fill="#53656c">${b.d?'am '+esc(b.d):''}${b.g?' · Note '+esc(String(b.g).split(' ')[0]):''}</text>`
+ :`<text x="110" y="140" text-anchor="middle" font-family="Archivo,sans-serif" font-size="14" fill="#53656c">noch offen</text>`}
+ </svg>`;
+}
+const bslot=k=>`<div class="bslot" data-k="${k}"></div>`;
+function fillSlots(root){
+ root.querySelectorAll('.bslot').forEach(el=>{
+  if(!store.name()){el.innerHTML=`<p><b>Geschafft!</b> Wie heißt du? Dein Name kommt auf das Abzeichen.</p><form><input aria-label="Dein Name" placeholder="Vor- und Nachname" maxlength="30" required><button class="btn">Abzeichen ausstellen</button></form>`;
+   el.querySelector('form').onsubmit=e=>{e.preventDefault();const v=el.querySelector('input').value.trim();if(v){store.setName(v);fillSlots(root)}};}
+  else el.innerHTML=medal(el.dataset.k)+'<p class="note">Mach einen Screenshot, wenn du es deiner Lehrkraft zeigen willst.</p>';
+ });
+}
+function medalSection(){
+ const nm=store.name(),n=BADGES.filter(([k])=>store.info(k)).length;
+ return `<section class="sec" id="abz"><div class="wrap"><h2>Meine Abzeichen · ${n} von ${BADGES.length}</h2>
+ <p class="lead">Für jedes abgeschlossene Modul bekommst du ein Abzeichen mit deinem Namen und dem Datum. Ein Thema ist abgeschlossen, wenn du das Quiz mit mindestens 80 % schaffst.</p>
+ <form class="namebox" id="nf" style="justify-content:flex-start"><label for="nm">Name auf den Abzeichen:</label><input id="nm" value="${esc(nm)}" placeholder="Vor- und Nachname" maxlength="30"><button class="btn ghost">Speichern</button></form>
+ <div class="medals">${BADGES.map(([k])=>`<button data-m="${k}" aria-label="Abzeichen groß anzeigen">${medal(k)}</button>`).join('')}</div>
+ <p class="note">Die Abzeichen werden nur in diesem Browser auf diesem Gerät gespeichert.</p></div></section>
+ <dialog class="big" id="dlg"><div id="dlgc"></div><div class="row"><button class="btn" id="dlgx">Schließen</button></div></dialog>`;
+}
+function bindMedals(){
+ const f=document.getElementById('nf');if(!f)return;
+ f.onsubmit=e=>{e.preventDefault();const v=document.getElementById('nm').value.trim();if(v){store.setName(v);viewStart();document.getElementById('abz').scrollIntoView()}};
+ const d=document.getElementById('dlg');document.getElementById('dlgx').onclick=()=>d.close();
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.getElementById('dlgc').innerHTML=medal(b.dataset.m);try{d.showModal()}catch(e){d.setAttribute('open','')}});
+}
+
+/* ---------- Ansichten ---------- */
+const app=document.getElementById('app');
+const topics=Object.keys(T);
+
+function lathe(){
+ const hs=[['grundlagen',44,38,'Grundlagen'],['bemassung',186,38,'Bemaßung'],['linien',352,38,'Linienarten'],['raeumlich',436,96,'3D-Darstellung'],['blatt',398,256,'Blatt und Maßstab'],['ansichten',44,318,'3-Tafel-Ansicht']];
+ const grid=[];for(let x=40;x<620;x+=20)grid.push(`<line x1="${x}" y1="0" x2="${x}" y2="380"/>`);for(let y=0;y<380;y+=20)grid.push(`<line x1="0" y1="${y}" x2="640" y2="${y}"/>`);
+ const c=46,cx=500,cy=228,k=Math.cos(Math.PI/6),s=.5;const iso=(i,j,h)=>[cx+(i-j)*c*k,cy+(i+j)*c*s-h*c-40];
+ const P=(a)=>a.map(p=>iso(...p).join(',')).join(' ');
+ return `<svg class="lathe" viewBox="0 0 640 380" role="img" aria-label="Zeichenblatt mit 3-Tafel-Ansicht eines abgesetzten Werkstücks, einem isometrischen Würfel und dem Schriftfeld">
+ <rect width="640" height="380" rx="14" fill="#0d3f4b"/><g stroke="#ffffff" stroke-opacity=".06">${grid.join('')}</g>
+ <rect x="20" y="18" width="600" height="344" rx="4" fill="#f6f8f7"/><rect x="34" y="30" width="572" height="320" fill="none" stroke="#12505f" stroke-width="1.6"/>
+ <g stroke="#9fb5bb" stroke-width=".8" stroke-dasharray="3 4"><line x1="110" y1="214" x2="110" y2="236"/><line x1="230" y1="214" x2="230" y2="236"/><line x1="230" y1="104" x2="290" y2="104"/><line x1="230" y1="214" x2="290" y2="214"/></g>
+ <g fill="none" stroke="#14232a" stroke-width="2.4"><path d="M110 104 H170 V160 H230 V214 H110 Z"/><line x1="146" y1="104" x2="146" y2="214"/>
+ <rect x="290" y="104" width="70" height="110"/><line x1="325" y1="104" x2="325" y2="214"/><rect x="110" y="236" width="120" height="70"/><line x1="170" y1="236" x2="170" y2="306"/><line x1="146" y1="236" x2="146" y2="306"/></g>
+ <line x1="290" y1="160" x2="360" y2="160" stroke="#14232a" stroke-width="1.2" stroke-dasharray="6 3"/>
+ <g stroke="#12505f" stroke-width="1"><line x1="110" y1="100" x2="110" y2="80"/><line x1="230" y1="156" x2="230" y2="80"/><line x1="110" y1="84" x2="230" y2="84"/></g>
+ <path d="M110 84 l10 -3 v6 z M230 84 l-10 -3 v6 z" fill="#12505f"/><text x="170" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#12505f">120</text>
+ <g fill="none" stroke="#14232a" stroke-width="2.4" stroke-linejoin="round"><polygon points="${P([[0,0,1],[1,0,1],[1,1,1],[0,1,1]])}" fill="#f26b1d" fill-opacity=".9"/><polygon points="${P([[1,0,0],[1,0,1],[1,1,1],[1,1,0]])}" fill="#dfe8ea"/><polygon points="${P([[0,1,0],[1,1,0],[1,1,1],[0,1,1]])}" fill="#b9cdd2"/></g>
+ <g stroke="#12505f" stroke-width="1.2" fill="none"><rect x="430" y="296" width="176" height="54"/><line x1="430" y1="323" x2="606" y2="323"/><line x1="470" y1="296" x2="470" y2="350"/><line x1="560" y1="296" x2="560" y2="350"/></g>
+ <g font-size="11" fill="#12505f" font-weight="600"><text x="438" y="314">Nr. 1</text><text x="478" y="314">Absatzstück</text><text x="568" y="314">BSZ</text><text x="438" y="341">1:1</text><text x="478" y="341">S235JR</text><text x="566" y="341">MGF</text></g>
+ ${hs.map(([id,x,y,l])=>{const w=l.length*8.2+44;return `<a class="hot" href="#${id}" aria-label="Thema ${l} öffnen"><rect x="${x}" y="${y}" width="${w}" height="32" rx="16" fill="#12505f"/><text x="${x+14}" y="${y+21}" font-size="15" font-weight="700" fill="#ffffff">${T[id].nr} · ${l}</text></a>`}).join('')}
+ </svg>`;
+}
+function topicCard(id){
+ const t=T[id],b=store.get();
+ return `<div class="card"><span class="num">Thema ${t.nr}</span><span class="k">${t.area}</span><h3>${t.title}</h3><p>${t.desc}</p>
+ <div class="tags"><span class="tag">Komplett</span><span class="tag">Kompakt</span><span class="tag ${b['quiz-'+id]?'got':''}">Quiz${b['quiz-'+id]?' · Abzeichen':''}</span></div>
+ <a class="btn" href="#${id}">Thema öffnen</a></div>`;
+}
+const GAMES=[['spiel-sortieren','Linien-Sortierer','Thema 3','Anwendungen rollen über das Band: Welche der sieben Linienarten gehört dazu? 3 Level, 3 Leben.'],
+['spiel-oel','Zeichnungs-Theke','Thema 1','Lies die Situation und wähle die passende Zeichnung, die Stückliste oder das Schriftfeld.'],
+['spiel-mathe','Zeichen-Blitz','Thema 2, 5 und 6','60 Sekunden: Maßstab rechnen, Formate, Bemaßungsabstände und Projektionswinkel.']];
+function gameCard([id,t,a,d]){const b=store.get();return `<div class="card"><span class="k">${a}</span><h3>${t}</h3><p>${d}</p><div class="tags"><span class="tag ${b[id]?'got':''}">${b[id]?'Abzeichen erhalten':'Abzeichen'}</span></div><a class="btn" href="#${id}">Spiel starten</a></div>`}
+
+function viewStart(){
+ const b=store.get(),n=BADGES.filter(([k])=>store.info(k)).length;
+ app.innerHTML=`<section class="hero"><div class="wrap">
+ <div><h1>Technisches Zeichnen: lesen, zeichnen, bemaßen</h1>
+ <p>Zeichnungsarten, Blatt und Maßstab, Linienarten, die 3-Tafel-Ansicht, räumliche Darstellung und Bemaßung. Wähle ein Thema auf dem Zeichenblatt oder unten in der Liste. Jedes Thema hat eine Komplett-Version, eine Kompakt-Version und ein Quiz.</p>
+ <div class="meta"><div><b>6</b><span>Themen</span></div><div><b>3</b><span>Spiele</span></div><div><b>${n}/10</b><span>Abzeichen</span></div></div></div>
+ <div>${lathe()}</div></div></section>
+ <section class="sec"><div class="wrap"><h2>Themen</h2><p class="lead">In der Reihenfolge des Unterrichts.</p><div class="grid">${topics.map(topicCard).join('')}</div></div></section>
+ <section class="sec" style="background:var(--pet2)"><div class="wrap"><h2>Prüfungssimulation</h2><p class="lead">Block B im IHK/PAL-Format: 45 Minuten, gebundene und ungebundene Aufgaben, Note nach IHK-Schlüssel.</p>
+ <div class="grid"><div class="card"><span class="k">Alle sechs Themen</span><h3>Übung im Prüfungsformat</h3><p>Teil A: 10 Aufgaben mit einer richtigen Antwort (je 2 Punkte). Teil B: 5 Aufgaben mit eigener Antwort, die du danach mit der Musterlösung bewertest (je 4 Punkte).</p><div class="tags"><span class="tag">45 min</span><span class="tag">40 Punkte</span><span class="tag ${b.pruefung?'got':''}">${store.info('pruefung')?'Bestnote: '+esc(store.info('pruefung').g||''):'Note'}</span></div><a class="btn" href="#pruefung">Prüfung starten</a></div></div></div></section>
+ <section class="sec"><div class="wrap"><h2>Spiele</h2><p class="lead">Üben mit Tempo. Jedes Spiel gehört zu einem Thema.</p><div class="grid">${GAMES.map(gameCard).join('')}</div></div></section>`+medalSection();
+ bindMedals();
+}
+function viewSpiele(){app.innerHTML=`<section class="sec"><div class="wrap"><h2>Spiele</h2><p class="lead">Jedes Spiel gehört zu einem Thema.</p><div class="grid">${GAMES.map(gameCard).join('')}</div></div></section>`}
+
+function viewTopic(id){
+ const t=T[id];
+ app.innerHTML=`<div class="tbar"><div class="wrap"><div class="crumb"><a href="#start">Übersicht</a> · Thema ${t.nr}</div><h1>${t.title}</h1><div class="crumb">${t.area}</div>
+ <div class="tabs" role="tablist"><button data-tab="komplett" class="on">Komplett</button><button data-tab="kompakt">Kompakt</button><button data-tab="quiz">Quiz</button></div></div></div>
+ <div class="wrap"><div id="pane"></div></div>`;
+ const pane=document.getElementById('pane');
+ const show=tab=>{app.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  if(tab==='quiz')runQuiz(pane,t.quiz,'quiz-'+id,t.title);else pane.innerHTML=`<div class="doc">${t[tab]}${tab==='kompakt'?'<p><button class="btn" data-go="quiz">Jetzt das Quiz</button></p>':'<p><button class="btn" data-go="kompakt">Zur Kompakt-Version</button> <button class="btn ghost" data-go="quiz">Zum Quiz</button></p>'}</div>`;
+  pane.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);window.scrollTo(0,0)});};
+ app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+ show('komplett');
+}
+
+function runQuiz(el,qs,key,title){
+ qs=shuffle(qs);let i=0,score=0;
+ const step=()=>{
+  if(i>=qs.length){const p=Math.round(score/qs.length*100),pass=p>=80;if(pass)store.earn(key);
+   el.innerHTML=`<div class="quiz"><div class="result"><div class="big">${score} / ${qs.length}</div><p>${p} % richtig</p>${pass?`${bslot(key)}`:'<p>Für das Abzeichen brauchst du 80 %. Lies die Kompakt-Version und versuch es nochmal.</p>'}<div class="row"><button class="btn" id="again">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div></div>`;
+   fillSlots(el);el.querySelector('#again').onclick=()=>runQuiz(el,qs,key,title);return}
+  const q=qs[i];
+  el.innerHTML=`<div class="quiz"><div class="qhead"><span>Frage ${i+1} von ${qs.length}</span><span>${score} richtig</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+  <p class="qq">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${j+1} · ${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+   const j=+b.dataset.j,ok=j===q.a;if(ok)score++;
+   el.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('r')});if(!ok)b.classList.add('w');
+   el.querySelector('#fb').innerHTML=`<div class="expl"><b class="${ok?'r':'w'}">${ok?'Richtig.':'Nicht ganz.'}</b> ${esc(q.e)}</div><p><button class="btn" id="next">${i+1<qs.length?'Weiter':'Ergebnis'}</button></p>`;
+   const n=el.querySelector('#next');n.focus();n.onclick=()=>{i++;step()};});
+ };step();
+}
+
+/* ---------- Prüfung ---------- */
+let examTimer=null,blitzTimer=null;
+function viewExam(){
+ clearInterval(examTimer);
+ app.innerHTML=`<div class="wrap"><div class="exam"><div class="crumb"><a href="#start">Übersicht</a> · Prüfungssimulation</div><h1>Übung im Prüfungsformat · TZ</h1>
+ <p>Block B wie in der IHK/PAL-Prüfung. <b>Teil A</b>: Nur eine Antwort ist richtig (je 2 Punkte). <b>Teil B</b>: Antworte in den Feldern. Nach der Abgabe siehst du die Musterlösung und vergibst deine Punkte selbst. Hilfsmittel: Tabellenbuch. Zeit: ${EXAM.min} Minuten, gesamt 40 Punkte.</p>
+ <div class="box">Tipp: Rechne bei Teil B auf Papier im Rechenschema (Gegeben, Gesucht, Formel, Einsetzen, Ergebnis) und schreib das Ergebnis hier hinein.</div>
+ <button class="btn" id="go">Prüfung starten</button></div></div>`;
+ document.getElementById('go').onclick=startExam;
+}
+function startExam(){
+ const A=EXAM.A,B=EXAM.B;let left=EXAM.min*60,done=false;
+ app.innerHTML=`<div class="wrap"><div class="exam"><div class="exhead"><b>Prüfung TZ</b><span class="timer" id="tm"></span><button class="btn" id="sub">Abgeben</button></div>
+ <h2>Teil A · gebundene Aufgaben</h2>${A.map((q,i)=>`<div class="task" id="a${i}"><div class="tn">A${i+1} · 2 Punkte</div><div>${esc(q.q)}</div><ol>${q.o.map((o,j)=>`<li><label data-j="${j}"><input type="radio" name="a${i}" value="${j}">${j+1} · ${esc(o)}</label></li>`).join('')}</ol></div>`).join('')}
+ <h2>Teil B · ungebundene Aufgaben</h2>${B.map((q,i)=>`<div class="task" id="b${i}"><div class="tn">U${i+1} · ${q.p} Punkte</div><div>${esc(q.q)}</div><textarea aria-label="Antwort U${i+1}"></textarea><div class="mlw"></div></div>`).join('')}
+ <div id="res"></div></div></div>`;
+ const tm=document.getElementById('tm');
+ const tick=()=>{tm.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');tm.classList.toggle('low',left<300);if(left--<=0)finish()};
+ tick();examTimer=setInterval(tick,1000);
+ const bpts=B.map(()=>null);
+ const finish=()=>{if(done)return;done=true;clearInterval(examTimer);tm.textContent='abgegeben';document.getElementById('sub').remove();
+  let pa=0;A.forEach((q,i)=>{const t=document.getElementById('a'+i),s=t.querySelector('input:checked');t.classList.add('r');t.querySelectorAll('input').forEach(x=>x.disabled=true);
+   t.querySelectorAll('label').forEach(l=>{if(+l.dataset.j===q.a)l.classList.add('c');else if(s&&+s.value===+l.dataset.j)l.classList.add('x')});
+   if(s&&+s.value===q.a)pa+=2;t.insertAdjacentHTML('beforeend',`<div class="ml">${esc(q.e)}</div>`)});
+  B.forEach((q,i)=>{const t=document.getElementById('b'+i);t.querySelector('textarea').readOnly=true;
+   t.querySelector('.mlw').innerHTML=`<div class="ml"><b>Musterlösung:</b> ${q.m}</div><div class="pts">Deine Punkte: ${Array.from({length:q.p+1},(_,k)=>`<button data-k="${k}">${k}</button>`).join('')}</div>`;
+   t.querySelectorAll('.pts button').forEach(b=>b.onclick=()=>{bpts[i]=+b.dataset.k;t.querySelectorAll('.pts button').forEach(x=>x.classList.toggle('on',x===b));calc()})});
+  const res=document.getElementById('res');
+  const calc=()=>{const open=bpts.filter(x=>x===null).length,pb=bpts.reduce((s,x)=>s+(x||0),0),tot=pa+pb,pct=tot/40*100,g=GRADES.find(([m])=>pct>=m)[1];
+   const passed=!open&&pct>=50;if(passed){const prev=store.info('pruefung');if(!prev||!prev.g||+String(prev.g)[0]>+g[0])store.earn('pruefung',{g,better:true})}
+   res.innerHTML=`<div class="task" style="text-align:center"><h2>Ergebnis</h2><p>Teil A: <b>${pa} / 20</b> · Teil B: <b>${pb} / 20</b>${open?` (noch ${open} Aufgabe${open>1?'n':''} bewerten)`:''}</p><div class="result" style="padding:0"><div class="big">${tot} / 40</div><p>${de(pct,0)} % · Note <b>${g}</b></p></div>
+   ${passed?bslot('pruefung'):(!open?'<p>Ab Note 4 (50 %) gibt es das Abzeichen.</p>':'')}<table class="gradetbl"><tr><th>Punkte in %</th><th>Note</th></tr>${GRADES.map(([m,n],k)=>`<tr><td>${k?`${m} bis unter ${GRADES[k-1][0]}`:'100 bis 92'}</td><td>${n}</td></tr>`).join('')}</table>
+   <div class="row"><button class="btn" id="re">Neuer Versuch</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;
+   fillSlots(res);document.getElementById('re').onclick=viewExam};
+  calc();document.getElementById('a0').scrollIntoView({behavior:'smooth'});};
+ document.getElementById('sub').onclick=()=>{const miss=A.filter((_,i)=>!document.querySelector(`input[name=a${i}]:checked`)).length;
+  if(miss&&!document.getElementById('warn')){document.querySelector('.exhead').insertAdjacentHTML('afterend',`<div class="box" id="warn">Noch ${miss} Aufgabe${miss>1?'n':''} in Teil A offen. Nochmal auf „Abgeben“ tippen, um trotzdem abzugeben.</div>`);return}
+  finish()};
+}
+
+/* ---------- Spiel: Sortieren ---------- */
+function viewSort(){
+ let lvl=0,lives=3,pts=0,queue=[],cur=null,timer=null,left=0;
+ const hud=()=>`<div class="ghud"><span>Level <b>${lvl+1}</b>/3</span><span>Punkte <b>${pts}</b></span>${lvl===2?`<span>Zeit <b id="tl">${left}</b> s</span>`:''}<span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>`;
+ const intro=()=>{clearInterval(timer);const txt=SORTCFG.levels[lvl];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${SORTCFG.title}</h1>${hud()}<div class="station"><h3>${txt}</h3><p>${SORTCFG.how}</p><button class="btn" id="st">Los geht's</button></div></div></div>`;
+  document.getElementById('st').onclick=()=>{queue=shuffle(SORT[lvl]);next()}};
+ const next=()=>{clearInterval(timer);
+  if(lives<=0){app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div><p>${SORTCFG.lost}</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${SORTCFG.topic}">Zu ${SORTCFG.topicName}</a></div></div>`;document.getElementById('rs').onclick=viewSort;return}
+  if(!queue.length){lvl++;if(lvl>2){store.earn('spiel-sortieren');app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div>${bslot('spiel-sortieren')}<p>Alle drei Level geschafft.</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;fillSlots(app);document.getElementById('rs').onclick=viewSort;return}intro();return}
+  cur=queue.shift();left=8;
+  app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1>${hud()}<div class="belt run"><div class="part">${esc(cur[0])}</div></div><div class="bins">${BINS.map(([k,n,s,c])=>`<button data-k="${k}" style="--c:${c}">${n}<small>${s}</small></button>`).join('')}</div><div class="flash" id="fl" aria-live="polite"></div>`;
+  app.querySelectorAll('.bins button').forEach(b=>b.onclick=()=>answer(b.dataset.k));
+  if(lvl===2)timer=setInterval(()=>{left--;const e=document.getElementById('tl');if(e)e.textContent=left;if(left<=0)answer(null)},1000);
+ };
+ const answer=k=>{clearInterval(timer);const ok=k===cur[1],right=BINS.find(b=>b[0]===cur[1])[1];
+  if(ok)pts+=lvl===2?10+left:10;else lives--;
+  app.querySelectorAll('.bins button').forEach(b=>b.disabled=true);
+  const fl=document.getElementById('fl');fl.style.color=ok?'var(--ok)':'var(--bad)';fl.textContent=ok?'Richtig: '+right:(k?'Falsch. ':'Zu langsam. ')+'Richtig wäre: '+right;
+  setTimeout(next,ok?700:1800)};
+ intro();
+}
+
+/* ---------- Spiel: Ölregal ---------- */
+function viewOil(){
+ let i=0,lives=3,pts=0;const tasks=OILTASKS.slice(0,2).concat(shuffle(OILTASKS.slice(2)));
+ const draw=(msg='')=>{
+  if(lives<=0||i>=tasks.length){const win=lives>0;if(win)store.earn('spiel-oel');
+   app.innerHTML=`<div class="wrap"><div class="game"><h1>${OILCFG.title}</h1><div class="result"><div class="big">${pts} / ${tasks.length}</div>${win?bslot('spiel-oel'):`<p>${OILCFG.lost}</p>`}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${OILCFG.topic}">Zu ${OILCFG.topicName}</a></div></div></div></div>`;
+   fillSlots(app);document.getElementById('rs').onclick=viewOil;return}
+  const t=tasks[i];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${OILCFG.title}</h1>
+  <div class="ghud"><span>Auftrag <b>${i+1}</b>/${tasks.length}</span><span>Richtig <b>${pts}</b></span><span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>
+  <div class="station"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></div>
+  <div class="shelf">${OILS.map(o=>`<button class="can" data-id="${o.id}" style="--cc:${o.c}"><i></i><b>${esc(o.n)}</b><small>${esc(o.d||o.k)}</small></button>`).join('')}</div>
+  <div class="flash" id="fl" aria-live="polite">${msg}</div></div></div>`;
+  app.querySelectorAll('.can').forEach(b=>b.onclick=()=>{const o=OILS.find(x=>x.id===b.dataset.id);app.querySelectorAll('.can').forEach(x=>x.disabled=true);
+   const fl=document.getElementById('fl');
+   if(t.ok(o.k)){pts++;fl.style.color='var(--ok)';fl.textContent='Richtig: '+o.k+' passt.'}else{lives--;fl.style.color='var(--bad)';fl.textContent=o.k+' passt nicht. '+t.w}
+   i++;setTimeout(()=>draw(),t.ok(o.k)?900:2400)});
+ };draw();
+}
+
+/* ---------- Spiel: Mathe-Blitz ---------- */
+function viewBlitz(){
+ const R=n=>Math.floor(Math.random()*n);
+ const G=[
+ ()=>{const l=[6,8,12,15,17,24,35][R(7)];return [`Bauteil ${l} mm, Maßstab 2:1. Gezeichnet = ? mm`,l*2]},
+ ()=>{const l=[4,6,9,12][R(4)];return [`Bauteil ${l} mm, Maßstab 5:1. Gezeichnet = ? mm`,l*5]},
+ ()=>{const l=[50,80,120,150,240][R(5)];return [`Bauteil ${l} mm, Maßstab 1:2. Gezeichnet = ? mm`,l/2]},
+ ()=>{const l=[50,100,125,200][R(4)];return [`Bauteil ${l} mm, Maßstab 1:5. Gezeichnet = ? mm`,l/5]},
+ ()=>{const z=[20,30,50,70][R(4)];return [`Gezeichnet ${z} mm im Maßstab 2:1. Bauteil = ? mm`,z/2]},
+ ()=>[`DIN A4: kurze Seite = ? mm`,210],
+ ()=>[`DIN A4: lange Seite = ? mm`,297],
+ ()=>[`DIN A3: lange Seite = ? mm`,420],
+ ()=>[`DIN A5: kurze Seite = ? mm`,148],
+ ()=>[`Normschrift an der Schule: Nennhöhe ? mm`,3.5],
+ ()=>[`Abstand Maßlinie zur Körperkante = ? mm`,10],
+ ()=>[`Abstand Maßlinie zur nächsten Maßlinie = ? mm`,7],
+ ()=>[`Überstand der Maßhilfslinie = ? mm`,2],
+ ()=>[`Isometrie: Winkel der Achsen = ? °`,30],
+ ()=>[`Dimetrie: Winkel der Tiefenachse = ? °`,42],
+ ()=>{const t=[20,30,40,50][R(4)];return [`Kabinett: Tiefe ${t} mm wird gezeichnet mit ? mm`,t/2]},
+ ()=>[`Faltung A3: 1. Falz ? mm von der rechten Kante`,190],
+ ()=>[`Faltung A3: freier Heftrand = ? mm`,20],
+ ()=>{const k=[3,4,6,7,9][R(5)];return [`Rasterskizze: ${k} Kästchen à 5 mm = ? mm`,k*5]},
+ ()=>{return [`Breite Linie an der Schule = ? mm`,0.7]}
+];
+ const GOAL=8;let score=0,left=60,cur=null,busy=false;
+ const start=()=>{
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Zeichen-Blitz</h1>
+  <div class="ghud"><span>Zeit <b id="tl">60</b> s</span><span>Richtig <b id="sc">0</b> / Ziel ${GOAL}</span></div>
+  <div class="station"><p class="qq" id="q" style="font-size:24px"></p>
+  <form id="fm" class="ctrl" style="grid-template-columns:auto auto;justify-content:start"><input id="ans" type="text" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort" style="font-size:20px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:180px"><button class="btn">OK</button></form>
+  <div class="flash" id="fl" style="text-align:left" aria-live="polite"></div></div></div></div>`;
+  next();document.getElementById('fm').onsubmit=e=>{e.preventDefault();check()};
+  blitzTimer=setInterval(()=>{left--;const e=document.getElementById('tl');if(!e){clearInterval(blitzTimer);return}e.textContent=left;if(left<=0)end()},1000);
+ };
+ const next=()=>{cur=G[R(G.length)]();document.getElementById('q').textContent=cur[0];const a=document.getElementById('ans');a.value='';a.focus();busy=false};
+ const check=()=>{if(busy)return;const v=parseFloat(document.getElementById('ans').value.replace(/\s/g,'').replace(',','.'));const ok=Math.abs(v-cur[1])<0.01;const fl=document.getElementById('fl');
+  if(ok){score++;document.getElementById('sc').textContent=score;fl.style.color='var(--ok)';fl.textContent='Richtig!';next()}
+  else{busy=true;fl.style.color='var(--bad)';fl.textContent='Richtig wäre: '+de(cur[1],3);setTimeout(()=>{if(left>0)next()},1300)}};
+ const end=()=>{clearInterval(blitzTimer);const win=score>=GOAL;if(win)store.earn('spiel-mathe');
+  app.querySelector('.game').innerHTML=`<h1>Zeichen-Blitz</h1><div class="result"><div class="big">${score}</div><p>richtige Aufgaben in 60 Sekunden</p>${win?bslot('spiel-mathe'):`<p>Für das Abzeichen brauchst du ${GOAL} richtige. Probier's nochmal!</p>`}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#blatt">Zu Thema 2</a></div></div>`;
+  fillSlots(app);document.getElementById('rs').onclick=viewBlitz};
+ app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Zeichen-Blitz</h1><div class="station"><h3>60 Sekunden Maße und Regeln</h3><p>Maßstab rechnen, Blattformate, Abstände beim Bemaßen, Projektionswinkel und Faltung. Tippe das Ergebnis ein und drücke OK. Mit ${GOAL} richtigen bekommst du das Abzeichen. Dezimalzahlen mit Komma.</p><button class="btn" id="go">Start</button></div></div></div>`;
+ document.getElementById('go').onclick=start;
+}
+
+/* ---------- Router ---------- */
+const routes={abzeichen:()=>{viewStart();requestAnimationFrame(()=>document.getElementById('abz').scrollIntoView())},start:viewStart,spiele:viewSpiele,pruefung:viewExam,'spiel-sortieren':viewSort,'spiel-oel':viewOil,'spiel-mathe':viewBlitz};
+function route(){
+ clearInterval(examTimer);clearInterval(blitzTimer);
+ const h=location.hash.slice(1)||'start';
+ if(T[h])viewTopic(h);else(routes[h]||viewStart)();
+ document.querySelectorAll('#topnav a').forEach(a=>a.classList.toggle('on',a.dataset.r===h||(a.dataset.r==='spiele'&&h.startsWith('spiel'))));
+ if(h!=='abzeichen')window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

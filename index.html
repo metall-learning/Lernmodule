@@ -6,28 +6,28 @@
 <title>Lernmodule</title>
 <meta name="claude:search" content="Übersichtsseite mit Lernmodulen für die Berufsschule, sortiert nach Fächern und Lernfeldern. Jedes Fach öffnet einen eigenen Bereich mit Themen, Quiz, Prüfungssimulation, Spielen und Abzeichen. Industrielles Design in Petrol und Signalorange.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f5f6f4,#0e1a1e);--card:light-dark(#ffffff,#16262c);--ink:light-dark(#14232a,#e7eef0);--mute:light-dark(#53656c,#9db2b9);--line:light-dark(#d9dfdf,#2a3d44);--pet:#12505f;--pet2:light-dark(#e3eef0,#1b3a43);--acc:#f26b1d}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .4em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Narrow",Archivo,sans-serif;line-height:1.05;margin:0 0 .4em}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;background:var(--pet);color:#fff;font-weight:600;text-decoration:none;align-self:flex-start}
 .btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="hub">
 
 <style>
 header{background:var(--pet);color:#fff;padding:22px 0 40px}
-.top{display:flex;align-items:center;gap:10px;font:700 22px "Barlow Condensed",sans-serif;margin-bottom:34px}
+.top{display:flex;align-items:center;gap:10px;font:700 22px "Archivo Narrow",sans-serif;margin-bottom:34px}
 .top i{display:inline-block;width:26px;height:26px;border-radius:6px;background:var(--acc)}
 header h1{font-size:clamp(38px,7vw,60px)}
 header p{font-size:18px;color:#d8e8ec;max-width:36em;margin:0}
 .stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px}
-.stats b{display:block;font:700 36px "Barlow Condensed",sans-serif;color:var(--acc)}
+.stats b{display:block;font:700 36px "Archivo Narrow",sans-serif;color:var(--acc)}
 .stats span{font-size:14px;color:#cfe1e6}
 </style>
 <header><div class="wrap">
@@ -54,6 +54,7 @@ header p{font-size:18px;color:#d8e8ec;max-width:36em;margin:0}
 .card.soon .btn{background:var(--line);color:var(--mute);pointer-events:none}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
 </style>
+<link rel="stylesheet" href="theme.css">
 <main class="sec"><div class="wrap">
   <h2 style="font-size:36px">Fächer</h2>
   <div class="grid" id="grid"></div>
@@ -85,6 +86,9 @@ const F=[
  {id:'fachpraxis',href:'fachpraxis/',area:'Fachpraktischer Lernanteil',title:'Fachpraxis',c:'#c77d16',key:'fachpraxis-badges',total:7,
   desc:'Mit dem Messschieber prüfen, Zeichnungen lesen und die Modell-Dampflok bauen.',
   topics:['Der Messschieber','Technische Zeichnungen lesen','Projekt Modell-Dampflok'],extra:'Prüfungssimulation · 3 Spiele mit Nonius-Trainer'},
+ {id:'tz',href:'tz/',area:'Fachpraktischer Lernanteil',title:'Technisches Zeichnen',c:'#355c7d',key:'tz-badges',total:10,
+  desc:'Zeichnungsarten, Blatt und Maßstab, Linienarten, 3-Tafel-Ansicht, räumliche Darstellung und Bemaßung.',
+  topics:['Technische Kommunikation','Blatt, Schriftfeld und Maßstab','Linienarten','3-Tafel-Ansicht','Räumliche Darstellung','Bemaßung'],extra:'Prüfungssimulation · 3 Spiele'},
  {id:'pug',href:'pug/',area:'Allgemeinbildung',title:'Politik und Gesellschaft',c:'#3d8a4f',key:'pug-badges',total:8,
   desc:'Duales System, Ausbildungsvertrag, Rechte und Pflichten und Jugendarbeitsschutz.',
   topics:['Das duale Ausbildungssystem','Der Ausbildungsvertrag','Rechte und Pflichten (BBiG)','Jugendarbeitsschutzgesetz'],extra:'Prüfungssimulation · 3 Spiele'}
