@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernmodule LF 1 Werkstoffe</title>
+<meta name="claude:search" content="Interaktive Lernmodule für Lernfeld 1 Werkstoffe: Werkstoffgruppen einteilen, Masse und Dichte berechnen, Werkstoffeigenschaften bewerten und den Kerbschlagbiegeversuch verstehen. Mit Regal-Sortierspiel, Dichte-Detektiv, Rechen-Blitz, Prüfungssimulation und Abzeichen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f4,#0e1a1e);--card:light-dark(#ffffff,#16262c);--ink:light-dark(#14232a,#e7eef0);--mute:light-dark(#53656c,#9db2b9);--line:light-dark(#d9dfdf,#2a3d44);--pet:#12505f;--pet2:light-dark(#e3eef0,#1b3a43);--acc:#f26b1d;--ok:light-dark(#1d7a46,#5fd18f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--pet);background:var(--pet);color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--pet);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+header.top .logo{font:700 22px "Barlow Condensed",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+header.top .logo i{display:inline-block;width:26px;height:26px;border-radius:6px;background:var(--acc)}
+header.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+header.top nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+header.top nav a:hover,header.top nav a.on{background:rgba(255,255,255,.14)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../"><i></i>Lernmodule</a>
+  <nav id="topnav">
+    <a href="../">Alle Fächer</a>
+    <a href="#start" data-r="start">LF 1</a>
+    <a href="#pruefung" data-r="pruefung">Prüfung</a>
+    <a href="#spiele" data-r="spiele">Spiele</a>
+    <a href="#abzeichen" data-r="abzeichen">Abzeichen</a>
+  </nav>
+</div></header>
+
+<main id="app"></main>
+
+<style>
+.hero{background:var(--pet);color:#fff;padding:26px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:center}
+.hero p{font-size:18px;max-width:34em;color:#d8e8ec}
+.hero .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.hero .meta b{display:block;font:700 34px "Barlow Condensed",sans-serif;color:var(--acc)}
+.hero .meta span{font-size:14px;color:#cfe1e6}
+.lathe{width:100%;height:auto;display:block}
+.lathe .hot{cursor:pointer}
+.lathe .hot:hover rect,.lathe .hot:focus rect{fill:var(--acc)}
+.lathe text{font-family:Barlow,sans-serif}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.sec{padding:34px 0}
+.sec h2{margin-bottom:6px}.sec .lead{color:var(--mute);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .k{font-size:13px;color:var(--mute);font-weight:600}
+.card h3{margin:0}
+.card p{margin:0;color:var(--mute);flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--pet2);color:var(--ink)}
+.tag.got{background:var(--acc);color:#fff}
+.card .btn{align-self:flex-start;margin-top:6px}
+.num{font:700 15px "Barlow Condensed",sans-serif;color:#fff;background:var(--acc);border-radius:6px;padding:1px 8px;align-self:flex-start}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
+</style>
+
+<style>
+.tbar{background:var(--card);border-bottom:1px solid var(--line)}
+.tbar .wrap{padding-top:18px}
+.crumb{font-size:14px;color:var(--mute)}
+.crumb a{font-weight:600}
+.tabs{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 16px;min-height:44px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.doc{max-width:820px;padding:26px 0 50px}
+.doc h3{margin-top:28px;font-size:26px}
+.doc p,.doc li{max-width:68ch}
+.doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--pet2)}
+.box{border-left:5px solid var(--acc);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0}
+.box.p{border-color:var(--pet)}
+.formula{font:700 clamp(30px,5vw,44px) "Barlow Condensed",sans-serif;text-align:center;padding:18px;border:2px solid var(--ink);border-radius:12px;margin:14px 0;background:var(--card)}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.four div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,var(--pet));border-radius:10px;padding:12px}
+.four b{font:700 22px "Barlow Condensed",sans-serif;display:block}
+.four small{color:var(--mute);display:block}
+.scheme{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.scheme div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.scheme dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 8px;margin:6px 0 0;font-size:15px}
+.scheme dt{color:var(--mute)}.scheme dd{margin:0}
+.kz{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.kz span{font:700 30px "Barlow Condensed",sans-serif;min-width:52px;text-align:center;padding:6px 10px;border-radius:8px;color:#fff;background:var(--pet)}
+.kz span:nth-child(2),.kz span:nth-child(3){background:var(--acc)}
+.kz span:last-child{background:var(--ink);color:var(--bg)}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.doc table{font-size:14px}}
+</style>
+
+<style>
+.quiz{max-width:760px;padding:26px 0 50px}
+.qhead{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-weight:600;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:8px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qq{font-size:20px;font-weight:600;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px 14px;min-height:48px}
+.opts button:hover:not(:disabled){border-color:var(--pet)}
+.opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.expl{margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--pet2)}
+.expl b.r{color:var(--ok)}.expl b.w{color:var(--bad)}
+.result{text-align:center;padding:30px 0}
+.result .big{font:700 64px "Barlow Condensed",sans-serif;color:var(--acc)}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.medal{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.medal.off{opacity:.45}
+.bslot{margin:14px auto;max-width:320px;text-align:center}
+.bslot .medal{max-width:260px}
+.bslot form,.namebox{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:10px}
+.bslot input,.namebox input{font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:220px}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:16px}
+.medals button{border:0;background:none;padding:6px;border-radius:12px;color:var(--ink)}
+.medals button:hover{background:var(--card)}
+dialog.big{border:0;border-radius:16px;padding:22px;background:var(--card);color:var(--ink);max-width:min(92vw,380px)}
+dialog.big::backdrop{background:rgba(0,0,0,.55)}
+dialog.big .medal{max-width:300px}
+</style>
+
+<style>
+.exam{max-width:860px;padding:26px 0 60px}
+.exhead{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font:700 30px "Barlow Condensed",sans-serif}
+.timer.low{color:var(--bad)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.task .tn{font:700 18px "Barlow Condensed",sans-serif;color:var(--acc)}
+.task ol{margin:8px 0 0;padding-left:0;list-style:none;display:grid;gap:6px}
+.task label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.task label input{width:20px;height:20px;margin-top:2px;flex:none}
+.task textarea{width:100%;min-height:110px;font:16px/1.5 Barlow,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.ml{margin-top:10px;padding:12px;border-radius:8px;background:var(--pet2)}
+.pts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.pts button{min-width:44px;min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.pts button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.task.r label.c{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.task.r label.x{border-color:var(--bad)}
+.gradetbl td,.gradetbl th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+.gradetbl{border-collapse:collapse;margin:10px auto}
+</style>
+
+<style>
+.game{max-width:900px;padding:22px 0 60px}
+.ghud{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--pet);color:#fff;border-radius:12px;padding:10px 16px}
+.ghud b{font:700 24px "Barlow Condensed",sans-serif}
+.lives span{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--acc);margin-right:4px}
+.lives span.off{background:rgba(255,255,255,.25)}
+.belt{position:relative;margin:18px 0;height:120px;border-radius:12px;background:repeating-linear-gradient(90deg,var(--line) 0 22px,transparent 22px 44px),var(--card);border:2px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.belt.run{animation:belt 1s linear infinite}
+@keyframes belt{to{background-position:44px 0,0 0}}
+.part{background:var(--card);border:3px solid var(--ink);border-radius:10px;padding:12px 18px;font-weight:700;font-size:18px;max-width:90%;text-align:center;box-shadow:0 6px 0 var(--line);animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bins button{min-height:84px;border-radius:12px;border:3px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--ink);font:700 22px "Barlow Condensed",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bins button small{font:500 13px Barlow,sans-serif;color:var(--mute)}
+.flash{min-height:28px;margin-top:10px;font-weight:600;text-align:center}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.can{border:2px solid var(--line);border-radius:12px 12px 8px 8px;background:var(--card);color:var(--ink);padding:12px 8px;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.can i{display:block;width:46px;height:54px;border-radius:6px 6px 4px 4px;background:var(--cc);position:relative}
+.can i::before{content:"";position:absolute;top:-8px;left:12px;width:14px;height:8px;background:var(--cc);border-radius:2px}
+.can b{font-size:15px}.can small{color:var(--mute);font-size:13px}
+.station{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.station h3{margin:0 0 6px}
+.drive{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.ctrl{display:grid;gap:10px;margin-top:10px}
+.ctrl input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.ctrl input[type=number]{font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:160px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.readout div{background:var(--pet2);border-radius:10px;padding:10px}
+.readout b{display:block;font:700 26px "Barlow Condensed",sans-serif}
+.readout small{color:var(--mute)}
+.wheel{transform-origin:center;transform-box:fill-box}
+.spin .wheel{animation:spin 1.2s linear infinite}
+.slip .wheel.m{animation:spin .4s linear infinite}
+.slip .wheel.g,.spin .wheel.g{animation:spin .8s linear infinite}
+.slip .slide{animation:slide .7s ease-in infinite}
+@keyframes slide{to{transform:translateX(-60px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+
+<footer><div class="wrap">Lernmodule für die Berufsschule · LF 1 Werkstoffe · erstellt aus Unterrichtsmaterial der Klasse MGF 10a. Hersteller, Maschinen und Firmen in den Aufgaben sind fiktiv. Tabellenbuch-Seiten beziehen sich auf das Tabellenbuch Metall.<br><small>Erstellt von Bastian Peuntinger mit Claude</small></div></footer>
+
+<script>
+{
+/* ---------- Speicher (Abzeichen) ---------- */
+const store={get(){try{return JSON.parse(localStorage.getItem('lf1-badges')||'{}')}catch(e){return {}}},
+  set(k,v){try{const b=store.get();b[k]=v;localStorage.setItem('lf1-badges',JSON.stringify(b))}catch(e){}},
+  name(){try{return localStorage.getItem('lf4-name')||''}catch(e){return ''}},
+  setName(n){try{localStorage.setItem('lf4-name',n);const b=store.get();for(const k in b)if(b[k]&&!b[k].n)b[k].n=n;localStorage.setItem('lf1-badges',JSON.stringify(b))}catch(e){}},
+  info(k){const v=store.get()[k];if(!v)return null;if(v===true)return {d:''};if(typeof v==='string')return {d:'',g:v};return v},
+  earn(k,extra){const old=store.info(k);if(old&&!(extra&&extra.better))return;const n=store.name();store.set(k,Object.assign({d:today()},n?{n}:{},extra&&extra.g?{g:extra.g}:{}))}};
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const de=(n,d=0)=>n.toLocaleString('de-DE',{maximumFractionDigits:d,minimumFractionDigits:0});
+
+/* ---------- Themen ---------- */
+const T={};
+
+T.einteilung={nr:1,title:'Einteilung der Werkstoffe',area:'Werkstoffgruppen · Tabellenbuch',
+desc:'Metalle, Nichtmetalle, Verbundwerkstoffe: das neue Regal bei Berger Metallbau richtig einräumen.',
+komplett:`
+<p>Damit man bei der großen Vielfalt der Werkstoffe den Überblick behält, ordnet man sie nach Zusammensetzung und gemeinsamen Eigenschaften in <b>Werkstoffgruppen</b>. Die drei Hauptgruppen sind <b>Metalle</b>, <b>Nichtmetalle</b> und <b>Verbundwerkstoffe</b>.</p>
+<table class="stack"><thead><tr><th>Gruppe</th><th>Untergruppe</th><th>Beispiele</th></tr></thead><tbody>
+<tr><td rowspan="2"><b>Eisenwerkstoffe</b> (Basis Eisen)</td><td>Stähle: große Festigkeit</td><td>Baustahl, Werkzeugstahl, Vergütungsstahl für Wellen, Schrauben, Zahnräder</td></tr>
+<tr><td>Eisen-Gusswerkstoffe: gut vergießbar</td><td>Gusseisen, Stahlguss für Gehäuse mit schwieriger Form</td></tr>
+<tr><td rowspan="2"><b>Nichteisenmetalle</b> (NE-Metalle)</td><td>Schwermetalle: ρ &gt; 5 kg/dm³</td><td>Kupfer, Nickel, Chrom, Zink, Blei</td></tr>
+<tr><td>Leichtmetalle: ρ ≤ 5 kg/dm³</td><td>Aluminium, Magnesium, Titan</td></tr>
+<tr><td rowspan="2"><b>Nichtmetalle</b></td><td>künstliche Nichtmetallwerkstoffe</td><td>Kunststoffe, Glas, Keramik</td></tr>
+<tr><td>Naturwerkstoffe</td><td>Holz, Granit, Grafit</td></tr>
+<tr><td><b>Verbundwerkstoffe</b></td><td>vereinen die Vorteile mehrerer Werkstoffe</td><td>GFK (glasfaserverstärkter Kunststoff: leicht und fest), Hartmetall (harte Körner in zähem Metall, für Schneidplatten)</td></tr></tbody></table>
+<div class="box"><b>Merke:</b> Ob ein NE-Metall ein Leicht- oder Schwermetall ist, sieht man nicht. Das entscheidet die <b>Dichte</b>. Die Grenze liegt bei <b>5 kg/dm³</b> (Tabellenbuch).</div>
+<h3>Dichten zum Entscheiden</h3>
+<table><tr><th>Metall</th><th>Dichte in kg/dm³</th><th>Gruppe</th></tr>
+<tr><td>Magnesium (Mg)</td><td>1,74</td><td>Leichtmetall</td></tr><tr><td>Aluminium (Al)</td><td>2,7</td><td>Leichtmetall</td></tr><tr><td>Titan (Ti)</td><td>4,5</td><td>Leichtmetall (4,5 ≤ 5)</td></tr>
+<tr><td>Zink (Zn)</td><td>7,13</td><td>Schwermetall</td></tr><tr><td>Kupfer (Cu)</td><td>8,96</td><td>Schwermetall</td></tr><tr><td>Blei (Pb)</td><td>11,3</td><td>Schwermetall</td></tr></table>
+<h3>Das Regal bei Berger Metallbau</h3>
+<table class="stack"><thead><tr><th>Teil aus der Kiste</th><th>Hauptgruppe</th><th>Fach</th></tr></thead><tbody>
+<tr><td>Welle aus Vergütungsstahl</td><td>Metall</td><td>Stähle</td></tr>
+<tr><td>Getriebegehäuse aus Gusseisen</td><td>Metall</td><td>Eisen-Gusswerkstoffe</td></tr>
+<tr><td>Rundstab aus Kupfer</td><td>Metall</td><td>Schwermetalle</td></tr>
+<tr><td>Blech aus Aluminium</td><td>Metall</td><td>Leichtmetalle</td></tr>
+<tr><td>Schrauben aus Titan</td><td>Metall</td><td>Leichtmetalle</td></tr>
+<tr><td>Dachrinnenblech aus Zink</td><td>Metall</td><td>Schwermetalle</td></tr>
+<tr><td>Zahnräder aus Kunststoff</td><td>Nichtmetall</td><td>künstliche Nichtmetallwerkstoffe</td></tr>
+<tr><td>Unterlegkeile aus Holz</td><td>Nichtmetall</td><td>Naturwerkstoffe</td></tr>
+<tr><td>Wendeschneidplatten aus Hartmetall</td><td>Verbundwerkstoff</td><td>Verbundwerkstoffe</td></tr>
+<tr><td>Abdeckhaube aus GFK</td><td>Verbundwerkstoff</td><td>Verbundwerkstoffe</td></tr></tbody></table>
+<p><b>Titan ins Fach „Schwermetalle“?</b> Nein: Titan hat eine Dichte von 4,5 kg/dm³ und liegt damit unter der Grenze von 5 kg/dm³. Es ist ein Leichtmetall.</p>`,
+kompakt:`
+<ul>
+<li>Drei Hauptgruppen: <b>Metalle</b>, <b>Nichtmetalle</b>, <b>Verbundwerkstoffe</b>.</li>
+<li>Metalle: Eisenwerkstoffe (Stähle, Eisen-Gusswerkstoffe) und Nichteisenmetalle.</li>
+<li>NE-Metalle: Schwermetalle ρ &gt; 5 kg/dm³ (Cu, Ni, Zn, Pb), Leichtmetalle ρ ≤ 5 kg/dm³ (Al, Mg, Ti).</li>
+<li>Nichtmetalle: künstlich (Kunststoff, Glas, Keramik) und Naturwerkstoffe (Holz, Granit, Grafit).</li>
+<li>Verbundwerkstoffe: GFK, Hartmetall.</li>
+</ul>`,
+quiz:[
+{q:'Welche drei Hauptgruppen der Werkstoffe gibt es?',o:['Stahl, Guss, Kunststoff','Metalle, Nichtmetalle, Verbundwerkstoffe','Eisen, Kupfer, Holz','fest, flüssig, gasförmig'],a:1,e:'Metalle, Nichtmetalle und Verbundwerkstoffe.'},
+{q:'Wo liegt die Grenze zwischen Leicht- und Schwermetallen?',o:['bei 1 kg/dm³','bei 5 kg/dm³','bei 7,85 kg/dm³','bei 10 kg/dm³'],a:1,e:'Laut Tabellenbuch: Leichtmetalle bis 5 kg/dm³, Schwermetalle darüber.'},
+{q:'Titan hat 4,5 kg/dm³. Zu welcher Gruppe gehört es?',o:['Schwermetalle','Leichtmetalle','Eisenwerkstoffe','Verbundwerkstoffe'],a:1,e:'4,5 liegt unter 5 kg/dm³, also Leichtmetall.'},
+{q:'Ein Getriebegehäuse aus Gusseisen gehört zu …',o:['Stählen','Eisen-Gusswerkstoffen','Schwermetallen','Verbundwerkstoffen'],a:1,e:'Gusseisen ist ein Eisen-Gusswerkstoff: gut vergießbar für schwierige Formen.'},
+{q:'Wendeschneidplatten aus Hartmetall sind …',o:['Schwermetalle','Verbundwerkstoffe','Naturwerkstoffe','Stähle'],a:1,e:'Hartmetall verbindet harte Körner mit einem zähen Metall: ein Verbundwerkstoff.'},
+{q:'Holz ist ein …',o:['künstlicher Nichtmetallwerkstoff','Naturwerkstoff','Verbundwerkstoff','Leichtmetall'],a:1,e:'Holz kommt in der Natur vor: Naturwerkstoff.'},
+{q:'Zink (7,13 kg/dm³) ist ein …',o:['Leichtmetall','Schwermetall','Eisenwerkstoff','Nichtmetall'],a:1,e:'7,13 > 5 kg/dm³ → Schwermetall.'},
+{q:'Was sind Nichteisenmetalle?',o:['Metalle ohne Eisen als Basis','alle Nichtmetalle','rostfreie Stähle','Kunststoffe'],a:0,e:'NE-Metalle sind alle Metalle, die nicht auf Eisen basieren.'}
+]};
+
+T.dichte={nr:2,title:'Masse und Dichte',area:'ρ = m : V · Tabellenbuch',
+desc:'Dichte berechnen, Formel umstellen, Masse von Werkstücken bestimmen und unbekannte Metalle erkennen.',
+komplett:`
+<p>Die <b>Dichte ρ</b> (sprich „rho“) gibt an, wie viel Masse in einem bestimmten Volumen steckt. Sie ist ein Kennwert jedes Werkstoffs und steht im Tabellenbuch.</p>
+<div class="formula">ρ = m : V</div>
+<table><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr>
+<tr><td>ρ</td><td>Dichte</td><td>kg/dm³ (= g/cm³)</td></tr><tr><td>m</td><td>Masse</td><td>kg</td></tr><tr><td>V</td><td>Volumen</td><td>dm³</td></tr></table>
+<p>Umgestellt: <b>m = V · ρ</b> und <b>V = m : ρ</b>. Anschaulich ist die Dichte die Masse eines Würfels mit 1 dm Kantenlänge.</p>
+<div class="box"><b>Wichtig:</b> Die Maße zuerst in <b>dm</b> umrechnen (1 dm = 100 mm = 10 cm), weil die Dichte in kg/dm³ angegeben ist. Sonst stimmen die Einheiten nicht zusammen.</div>
+<h3>Volumenformeln</h3>
+<table><tr><th>Körper</th><th>Volumen</th></tr><tr><td>Quader</td><td>V = l · b · h</td></tr><tr><td>Würfel</td><td>V = a³</td></tr><tr><td>Zylinder (Rundstab)</td><td>V = π · d² : 4 · l</td></tr><tr><td>Kugel</td><td>V = π · d³ : 6</td></tr></table>
+<h3>Aufgabe 1: Masse berechnen</h3>
+<div class="scheme"><div><b>Quader aus unlegiertem Stahl, 250 × 80 × 50 mm</b><dl>
+<dt>Dichte</dt><dd>ρ = 7,85 kg/dm³</dd><dt>Maße</dt><dd>l = 2,5 dm, b = 0,8 dm, h = 0,5 dm</dd><dt>Volumen</dt><dd>V = 2,5 · 0,8 · 0,5 = 1 dm³</dd><dt>Masse</dt><dd><b>m = 1 · 7,85 = 7,85 kg</b></dd></dl></div></div>
+<h3>Aufgabe 2: Titan oder Stahl?</h3>
+<p>Ein Stab ohne Etikett: l = 200 mm, b = 40 mm, h = 30 mm, m = 1,08 kg. Vorgehen nach der vollständigen Handlung:</p>
+<ol><li><b>Informieren</b>: gesucht ist ρ, gegeben sind Maße und Masse. Formeln ρ = m : V und V = l · b · h.</li>
+<li><b>Planen</b>: Maße in dm umrechnen → Volumen berechnen → Dichte berechnen → mit Tabellenbuch vergleichen.</li>
+<li><b>Ausführen</b>: l = 2 dm, b = 0,4 dm, h = 0,3 dm. V = 2 · 0,4 · 0,3 = 0,24 dm³. ρ = 1,08 : 0,24 = <b>4,5 kg/dm³</b>.</li>
+<li><b>Kontrollieren</b>: Titan 4,5 kg/dm³ ✓, unlegierter Stahl 7,8 kg/dm³ ✗</li>
+<li><b>Bewerten</b>: Der Stab besteht aus <b>Titan</b>, weil seine berechnete Dichte 4,5 kg/dm³ beträgt und damit dem Tabellenwert von Titan entspricht.</li></ol>
+<h3>Der Anschauungskasten: welches Stück ist welches?</h3>
+<table class="stack"><thead><tr><th>Stück</th><th>Rechnung</th><th>Dichte</th><th>Metall</th></tr></thead><tbody>
+<tr><td>1 Vierkant 0,12 × 0,12 × 0,6 dm, 0,023 kg</td><td>V = 0,00864 dm³</td><td>≈ 2,7 kg/dm³</td><td>Aluminium</td></tr>
+<tr><td>2 Würfel 2 cm, 36 g</td><td>V = 8 cm³</td><td>4,5 g/cm³</td><td>Titan</td></tr>
+<tr><td>3 Platte 0,3 × 0,3 dm × 5 mm, 35 g</td><td>V = 0,0045 dm³</td><td>≈ 7,8 kg/dm³</td><td>Eisen (Stahl)</td></tr>
+<tr><td>4 Kugel Ø 1,5 cm, 20 g</td><td>V = π · 1,5³ : 6 ≈ 1,77 cm³</td><td>≈ 11,3 g/cm³</td><td>Blei</td></tr>
+<tr><td>5 Rundstab Ø 10 mm, 6 cm lang, 91 g</td><td>V = π · 1² : 4 · 6 ≈ 4,71 cm³</td><td>≈ 19,3 g/cm³</td><td>Wolfram</td></tr></tbody></table>
+<p class="note">Vergleichswerte: Magnesium 1,74 · Aluminium 2,7 · Titan 4,5 · Zink 7,13 · Zinn 7,3 · Eisen 7,87 · Nickel 8,9 · Kupfer 8,96 · Blei 11,3 · Wolfram 19,3 kg/dm³. Prüfe sie im Tabellenbuch.</p>`,
+kompakt:`
+<div class="formula">ρ = m : V · m = V · ρ · V = m : ρ</div>
+<ul>
+<li>ρ in kg/dm³ = g/cm³, m in kg, V in dm³.</li>
+<li>Maße zuerst in dm umrechnen: 100 mm = 1 dm.</li>
+<li>Quader V = l · b · h · Zylinder V = π · d² : 4 · l · Kugel V = π · d³ : 6</li>
+<li>Unbekanntes Metall: Dichte berechnen und mit dem Tabellenbuch vergleichen.</li>
+<li>Stahl 7,85 · Al 2,7 · Ti 4,5 · Cu 8,96 · Pb 11,3 · W 19,3 kg/dm³</li>
+</ul>`,
+quiz:[
+{q:'Wie lautet die Formel für die Dichte?',o:['ρ = m · V','ρ = m : V','ρ = V : m','ρ = m + V'],a:1,e:'Dichte = Masse geteilt durch Volumen.'},
+{q:'Wie berechnest du die Masse?',o:['m = V : ρ','m = V · ρ','m = ρ : V','m = V − ρ'],a:1,e:'Umgestellt: m = V · ρ.'},
+{q:'Warum rechnest du die Maße zuerst in dm um?',o:['weil es schöner aussieht','weil die Dichte in kg/dm³ angegeben ist','weil mm verboten sind','weil der Messschieber dm anzeigt'],a:1,e:'Die Einheiten müssen zusammenpassen: kg/dm³ braucht ein Volumen in dm³.'},
+{q:'Quader aus Stahl (7,85 kg/dm³), 250 × 80 × 50 mm. Masse?',o:['0,785 kg','7,85 kg','78,5 kg','1 kg'],a:1,e:'V = 2,5 · 0,8 · 0,5 = 1 dm³. m = 1 · 7,85 = 7,85 kg.'},
+{q:'Ein Stab hat V = 0,24 dm³ und m = 1,08 kg. Welches Metall?',o:['Aluminium (2,7)','Titan (4,5)','Stahl (7,8)','Kupfer (8,96)'],a:1,e:'ρ = 1,08 : 0,24 = 4,5 kg/dm³ → Titan.'},
+{q:'1 kg/dm³ ist gleich …',o:['1 g/cm³','1 g/mm³','1000 g/cm³','1 kg/m³'],a:0,e:'1 kg/dm³ = 1 000 g / 1 000 cm³ = 1 g/cm³.'},
+{q:'Ein Würfel mit 2 cm Kantenlänge wiegt 36 g. Dichte?',o:['18 g/cm³','4,5 g/cm³','9 g/cm³','2,7 g/cm³'],a:1,e:'V = 2³ = 8 cm³. ρ = 36 : 8 = 4,5 g/cm³ (Titan).'},
+{q:'Welche Volumenformel gilt für einen Rundstab?',o:['V = l · b · h','V = π · d² : 4 · l','V = π · d³ : 6','V = a³'],a:1,e:'Kreisfläche π · d² : 4 mal Länge.'}
+]};
+
+T.eigenschaften={nr:3,title:'Werkstoffeigenschaften',area:'Fall: Haltewinkel für Hydraulikschläuche',
+desc:'Physikalische, mechanische, fertigungstechnische und chemische Eigenschaften und eine begründete Werkstoffempfehlung.',
+komplett:`
+<h3>Die vier Eigenschaftsgruppen</h3>
+<div class="four">
+ <div style="--c:#12505f"><b>physikalisch</b>Dichte, Schmelztemperatur, Wärmeausdehnung, elektrische und Wärmeleitfähigkeit</div>
+ <div style="--c:#b3261e"><b>mechanisch-technologisch</b>Zugfestigkeit, Streckgrenze, Härte, Zähigkeit, Elastizität</div>
+ <div style="--c:#1d7a46"><b>fertigungstechnisch</b>Umformbarkeit, Schweißbarkeit, Gießbarkeit, Zerspanbarkeit</div>
+ <div style="--c:#c77d16"><b>chemisch-technologisch</b>Korrosionsbeständigkeit, Giftigkeit, Brennbarkeit</div>
+</div>
+<h3>Fall: Haltewinkel für Hydraulikschläuche</h3>
+<p>Neue Haltewinkel werden in der <b>feuchten Produktionshalle</b> montiert. Sie müssen <b>F = 12 kN</b> Zug bei <b>S₀ = 200 mm²</b> dauerhaft halten. Das Halbzeug wird <b>kaltgebogen</b> und <b>geschweißt</b>. Volumen <b>V = 0,25 dm³</b>, Masse höchstens <b>2 kg</b>. Die Halle schwankt um <b>Δt = 40 K</b>, der Winkel ist <b>500 mm</b> lang.</p>
+<table><tr><th>Anforderung</th><th>Kategorie</th><th>Eigenschaft</th></tr>
+<tr><td>hält 12 kN Zug dauerhaft</td><td>mechanisch-technologisch</td><td>Zugfestigkeit, Streckgrenze</td></tr>
+<tr><td>feuchte Halle</td><td>chemisch-technologisch</td><td>Korrosionsbeständigkeit</td></tr>
+<tr><td>wird kaltgebogen</td><td>fertigungstechnisch</td><td>Umformbarkeit</td></tr>
+<tr><td>wird geschweißt</td><td>fertigungstechnisch</td><td>Schweißbarkeit</td></tr>
+<tr><td>möglichst leicht</td><td>physikalisch</td><td>Dichte</td></tr></table>
+<h3>Vorgehen</h3>
+<ol><li>Anforderungen herausarbeiten und einordnen</li><li>Drei Kandidaten aus der Werkstofftabelle wählen</li><li>Kandidaten bewerten und den besten auswählen</li><li>Mit Berechnungen prüfen</li><li>Ergebnis prüfen und begründete Empfehlung schreiben</li></ol>
+<h3>Werkstofftabelle</h3>
+<table class="stack"><thead><tr><th>Werkstoff</th><th>R<sub>m</sub></th><th>R<sub>e</sub></th><th>Umformen</th><th>Schweißen</th><th>Korrosion</th><th>ρ</th><th>α in mm/(m·K)</th></tr></thead><tbody>
+<tr><td>S235JR (Baustahl)</td><td>360–510</td><td>235</td><td>++</td><td>++</td><td>− rostet</td><td>7,8</td><td>0,012</td></tr>
+<tr><td>S355J2 (Feinkornbaustahl)</td><td>510–680</td><td>355</td><td>+</td><td>+</td><td>− rostet</td><td>7,8</td><td>0,012</td></tr>
+<tr><td>EN AW-6060 (Aluminium)</td><td>190</td><td>150</td><td>+</td><td>+</td><td>+ Oxidschicht</td><td>2,7</td><td>0,024</td></tr>
+<tr><td>Cu-ETP (Kupfer)</td><td>200–250</td><td>180</td><td>++</td><td>o</td><td>++</td><td>8,9</td><td>0,017</td></tr>
+<tr><td>X5CrNi18-10 (Edelstahl V2A)</td><td>520–720</td><td>210</td><td>+</td><td>o</td><td>++</td><td>7,9</td><td>0,016</td></tr></tbody></table>
+<h3>Die drei Berechnungen (Beispiel S235JR)</h3>
+<table><tr><th>Prüfung</th><th>Rechnung</th><th>Ergebnis</th></tr>
+<tr><td>Zugspannung</td><td>σ<sub>z</sub> = F : S₀ = 12 000 N : 200 mm²</td><td>60 N/mm² &lt; R<sub>e</sub> = 235 N/mm² ✓</td></tr>
+<tr><td>Masse</td><td>m = ρ · V = 7,8 kg/dm³ · 0,25 dm³</td><td>1,95 kg ≤ 2 kg ✓ (knapp)</td></tr>
+<tr><td>Längenausdehnung</td><td>Δl = l₁ · α · Δt = 0,5 m · 0,012 mm/(m·K) · 40 K</td><td>0,24 mm</td></tr>
+<tr><td>Gegenkontrolle</td><td>F<sub>max</sub> = R<sub>e</sub> · S₀ = 235 N/mm² · 200 mm²</td><td>47 000 N = 47 kN &gt; 12 kN ✓</td></tr></table>
+<p>Zum Vergleich: Aluminium wiegt nur 0,675 kg, dehnt sich aber doppelt so stark (0,48 mm). Edelstahl wiegt 1,975 kg, dehnt sich 0,32 mm und rostet nicht, ist aber schlechter schweißbar.</p>
+<div class="box p"><b>Mögliche Empfehlung:</b> S235JR, weil er fest genug ist (60 N/mm² liegen weit unter 235 N/mm²), sich sehr gut kaltbiegen und schweißen lässt und die Masse mit 1,95 kg unter 2 kg bleibt. Nachteil: Er rostet in der feuchten Halle. Deshalb ist ein <b>Korrosionsschutz</b> nötig, z. B. Verzinken oder Lackieren. Wer den Schutz sparen will, nimmt Edelstahl V2A und muss beim Schweißen sorgfältiger sein.</div>`,
+kompakt:`
+<ul>
+<li><b>physikalisch</b>: Dichte, Wärmeausdehnung, Leitfähigkeit, Schmelztemperatur</li>
+<li><b>mechanisch-technologisch</b>: Festigkeit (R<sub>m</sub>, R<sub>e</sub>), Härte, Zähigkeit</li>
+<li><b>fertigungstechnisch</b>: Umformbarkeit, Schweißbarkeit, Gießbarkeit, Zerspanbarkeit</li>
+<li><b>chemisch-technologisch</b>: Korrosionsbeständigkeit</li>
+<li>σ<sub>z</sub> = F : S₀ muss unter R<sub>e</sub> liegen.</li>
+<li>m = ρ · V · Δl = l₁ · α · Δt</li>
+<li>Haltewinkel: S235JR mit Korrosionsschutz (60 N/mm² &lt; 235, 1,95 kg, Δl 0,24 mm).</li>
+</ul>`,
+quiz:[
+{q:'Zu welcher Gruppe gehört die Korrosionsbeständigkeit?',o:['physikalisch','mechanisch-technologisch','fertigungstechnisch','chemisch-technologisch'],a:3,e:'Korrosion ist eine chemische Reaktion mit der Umgebung.'},
+{q:'Zu welcher Gruppe gehört die Schweißbarkeit?',o:['physikalisch','fertigungstechnisch','chemisch-technologisch','mechanisch-technologisch'],a:1,e:'Sie sagt, wie gut sich der Werkstoff verarbeiten lässt.'},
+{q:'Die Dichte gehört zu den …',o:['physikalischen Eigenschaften','fertigungstechnischen Eigenschaften','chemischen Eigenschaften'],a:0,e:'Dichte, Wärmeausdehnung und Leitfähigkeit sind physikalisch.'},
+{q:'F = 12 kN, S₀ = 200 mm². Wie groß ist die Zugspannung?',o:['6 N/mm²','60 N/mm²','600 N/mm²','2 400 N/mm²'],a:1,e:'12 000 N : 200 mm² = 60 N/mm².'},
+{q:'Masse eines Haltewinkels aus Stahl (7,8 kg/dm³) mit V = 0,25 dm³?',o:['1,95 kg','3,12 kg','0,675 kg','31,2 kg'],a:0,e:'m = 7,8 · 0,25 = 1,95 kg.'},
+{q:'Δl = l₁ · α · Δt mit 0,5 m, 0,012 mm/(m·K), 40 K ergibt …',o:['0,024 mm','0,24 mm','2,4 mm','24 mm'],a:1,e:'0,5 · 0,012 · 40 = 0,24 mm.'},
+{q:'Warum braucht S235JR in der feuchten Halle einen Schutz?',o:['weil er zu schwer ist','weil er rostet','weil er nicht schweißbar ist','weil er zu weich ist'],a:1,e:'Unlegierter Baustahl rostet. Verzinken oder Lackieren schützt.'},
+{q:'Welcher Werkstoff aus der Tabelle dehnt sich bei Wärme am stärksten?',o:['S235JR','Aluminium','Edelstahl','Kupfer'],a:1,e:'Aluminium hat α = 0,024 mm/(m·K), doppelt so viel wie Stahl.'}
+]};
+
+T.kerbschlag={nr:4,title:'Kerbschlagbiegeversuch',area:'Zähigkeit prüfen · KV, KU, JR, J0, J2',
+desc:'Wie der Pendelhammer Zähigkeit misst, was KV2 = 40 J bedeutet und warum Stahl bei Kälte spröde wird.',
+komplett:`
+<p>Manche Bauteile werden schlagartig belastet, z. B. eine Konsole, gegen die ein Stapler stößt. Dann kommt es darauf an, ob der Werkstoff <b>zäh</b> oder <b>spröde</b> ist:</p>
+<ul><li><b>zäh</b>: Er verformt sich deutlich, bevor er bricht. Man sieht den Schaden rechtzeitig.</li><li><b>spröde</b>: Er bricht plötzlich und fast ohne Verformung, wie Glas.</li></ul>
+<h3>Ablauf</h3>
+<p>Eine genormte Probe bekommt eine Kerbe und liegt auf zwei Widerlagern, die Kerbe zeigt vom Hammer weg. Der <b>Pendelhammer</b> wird auf die <b>Fallhöhe h₁</b> angehoben und losgelassen. Er schlägt die Probe mit einem Schlag durch und schwingt bis zur <b>Steighöhe h₂</b>. Ein <b>Schleppzeiger</b> bleibt am höchsten Punkt stehen und zeigt auf der <b>Skala</b> die verbrauchte Schlagenergie in Joule.</p>
+<table><tr><th>zäher Werkstoff</th><th>spröder Werkstoff</th></tr>
+<tr><td>bremst den Hammer stark, er schwingt wenig hoch → viel Energie verbraucht</td><td>bricht leicht, der Hammer schwingt fast so hoch wie am Start → wenig Energie verbraucht</td></tr></table>
+<div class="box">Je höher der Hammer nach dem Schlag schwingt, desto <b>weniger</b> Energie wurde verbraucht und desto <b>spröder</b> ist der Werkstoff. Die <b>Kerbe</b> legt fest, wo die Probe bricht, und macht sprödes Verhalten deutlich sichtbar.</div>
+<h3>Proben und Kurzzeichen</h3>
+<p>Normalproben sind 55 mm lang mit 10 × 10 mm Querschnitt, mit U-Kerb oder V-Kerb.</p>
+<ul><li><b>K</b> = Kerbschlagbiegeversuch, zweiter Buchstabe = Kerbform (U oder V)</li><li>tiefgestellte Zahl = Radius der Hammerfinne (2 mm oder 8 mm)</li><li>weitere Zahl = Arbeitsvermögen des Hammers in J. Fehlt sie: 300 J</li><li>hinter dem = : verbrauchte Schlagenergie in J</li></ul>
+<table><tr><th>Kurzzeichen</th><th>Kerbform</th><th>Hammerfinne</th><th>Arbeitsvermögen</th><th>verbraucht</th></tr>
+<tr><td>KU<sub>8</sub> = 95 J</td><td>U</td><td>R 8 mm</td><td>300 J</td><td>95 J</td></tr>
+<tr><td>KV<sub>2</sub> = 40 J</td><td>V</td><td>R 2 mm</td><td>300 J</td><td>40 J</td></tr>
+<tr><td>KU<sub>2</sub> = 120 J</td><td>U</td><td>R 2 mm</td><td>300 J</td><td>120 J</td></tr>
+<tr><td>KV<sub>8</sub>150 = 64 J</td><td>V</td><td>R 8 mm</td><td>150 J</td><td>64 J</td></tr></table>
+<h3>Einfluss der Temperatur</h3>
+<p>Viele Stähle sind bei Raumtemperatur zäh, werden aber bei Kälte spröde. Trägt man die Schlagenergie über der Temperatur auf, hat die Kurve drei Bereiche:</p>
+<ol><li><b>Hochlage</b>: hohe Schlagenergie, der Stahl ist zäh.</li><li><b>Steilabfall</b> (Übergangsbereich): Die Schlagenergie fällt stark ab.</li><li><b>Tieflage</b>: niedrige Schlagenergie, der Stahl ist spröde.</li></ol>
+<table><tr><th>Zusatzsymbol</th><th>Schlagenergie mindestens</th><th>Prüftemperatur</th></tr>
+<tr><td>JR</td><td>27 J</td><td>+20 °C</td></tr><tr><td>J0</td><td>27 J</td><td>0 °C</td></tr><tr><td>J2</td><td>27 J</td><td>−20 °C</td></tr></table>
+<p><b>Konsole im Freien, Winter bis −20 °C:</b> S235J2 statt S235JR, weil S235J2 noch bei −20 °C mindestens 27 J erreicht und zäh bleibt. S235JR ist nur bei +20 °C geprüft und könnte bei starker Kälte spröde brechen.</p>`,
+kompakt:`
+<ul>
+<li>Prüft die <b>Zähigkeit</b> bei schlagartiger Belastung.</li>
+<li>Pendelhammer aus Fallhöhe h₁, Probe durchschlagen, Steighöhe h₂, Schleppzeiger zeigt verbrauchte Energie in J.</li>
+<li>Hammer schwingt hoch → wenig Energie → spröde. Schwingt wenig → viel Energie → zäh.</li>
+<li>Probe 55 × 10 × 10 mm, U- oder V-Kerb.</li>
+<li>KV<sub>2</sub> = 40 J: V-Kerb, Finne R 2 mm, 300 J Hammer, 40 J verbraucht.</li>
+<li>Kurve: Hochlage (zäh) → Steilabfall → Tieflage (spröde).</li>
+<li>27 J bei: JR +20 °C · J0 0 °C · J2 −20 °C</li>
+</ul>`,
+quiz:[
+{q:'Was prüft der Kerbschlagbiegeversuch?',o:['die Härte','die Zähigkeit bei schlagartiger Belastung','die Dichte','die Korrosion'],a:1,e:'Er zeigt, ob ein Werkstoff bei einem Schlag zäh oder spröde bricht.'},
+{q:'Der Hammer schwingt nach dem Schlag fast so hoch wie am Start. Der Werkstoff ist …',o:['zäh','spröde'],a:1,e:'Wenig Energie verbraucht → spröde.'},
+{q:'Was zeigt der Schleppzeiger an?',o:['die Temperatur','die verbrauchte Schlagenergie in J','die Fallhöhe','die Probenlänge'],a:1,e:'Er bleibt am höchsten Punkt stehen und zeigt die verbrauchte Energie.'},
+{q:'Wofür ist die Kerbe?',o:['zum Festhalten','sie legt fest, wo die Probe bricht, und macht sie empfindlicher','zur Kennzeichnung','für die Temperaturmessung'],a:1,e:'Die Kerbe bestimmt die Bruchstelle und macht sprödes Verhalten sichtbar.'},
+{q:'Was bedeutet KV₂ = 40 J?',o:['U-Kerb, 2 J','V-Kerb, Finne R 2 mm, 300-J-Hammer, 40 J verbraucht','V-Kerb, 2 Proben, 40 °C','Kerbtiefe 2 mm, 40 N'],a:1,e:'Ohne weitere Zahl hat der Hammer 300 J Arbeitsvermögen.'},
+{q:'In KV₈150 = 64 J bedeutet 150 …',o:['die Temperatur','das Arbeitsvermögen des Hammers in J','die Probenlänge','die Kerbtiefe'],a:1,e:'Die weitere Zahl ist das Arbeitsvermögen, hier 150 J.'},
+{q:'Bei welcher Temperatur erreicht S235J2 mindestens 27 J?',o:['+20 °C','0 °C','−20 °C','−40 °C'],a:2,e:'J2 = 27 J bei −20 °C.'},
+{q:'In welchem Bereich der Kurve bricht der Stahl spröde?',o:['Hochlage','Steilabfall','Tieflage'],a:2,e:'Tieflage = niedrige Schlagenergie = spröde.'},
+{q:'Wie lang ist eine Normalprobe?',o:['10 mm','55 mm','100 mm','150 mm'],a:1,e:'55 mm lang, 10 × 10 mm Querschnitt.'}
+]};
+
+/* ---------- Prüfung ---------- */
+const EXAM={min:60,A:[
+T.einteilung.quiz[1],T.einteilung.quiz[2],T.einteilung.quiz[4],T.dichte.quiz[2],T.dichte.quiz[4],T.eigenschaften.quiz[0],
+T.eigenschaften.quiz[3],T.kerbschlag.quiz[1],T.kerbschlag.quiz[4],T.kerbschlag.quiz[6]],
+B:[
+{q:'Ordnen Sie zu und begründen Sie kurz: Schrauben aus Titan, Dachrinnenblech aus Zink, Wendeschneidplatten aus Hartmetall, Unterlegkeile aus Holz.',p:4,
+ m:'Titan → Leichtmetall (4,5 ≤ 5 kg/dm³). Zink → Schwermetall (7,13 > 5 kg/dm³). Hartmetall → Verbundwerkstoff (harte Körner in zähem Metall). Holz → Naturwerkstoff. (je 1 Punkt)'},
+{q:'Ein Stab ohne Etikett misst 200 × 40 × 30 mm und wiegt 1,08 kg. Berechnen Sie die Dichte und bestimmen Sie den Werkstoff (Titan 4,5 kg/dm³, Stahl 7,8 kg/dm³).',p:4,
+ m:'V = 2 dm · 0,4 dm · 0,3 dm = 0,24 dm³ (1 Punkt). ρ = 1,08 kg : 0,24 dm³ = <b>4,5 kg/dm³</b> (2 Punkte). Der Stab ist aus <b>Titan</b> (1 Punkt).'},
+{q:'Haltewinkel aus S235JR: F = 12 kN, S₀ = 200 mm², R<sub>e</sub> = 235 N/mm². Berechnen Sie die Zugspannung und entscheiden Sie, ob der Winkel hält.',p:4,
+ m:'σ<sub>z</sub> = F : S₀ = 12 000 N : 200 mm² = <b>60 N/mm²</b> (2 Punkte). 60 N/mm² < 235 N/mm², der Winkel hält, die Streckgrenze wird nicht überschritten (2 Punkte).'},
+{q:'Berechnen Sie die Längenänderung eines 500 mm langen Haltewinkels aus Aluminium (α = 0,024 mm/(m·K)) bei Δt = 40 K und vergleichen Sie mit Stahl (0,24 mm).',p:4,
+ m:'Δl = l₁ · α · Δt = 0,5 m · 0,024 mm/(m·K) · 40 K = <b>0,48 mm</b> (3 Punkte). Aluminium dehnt sich doppelt so stark wie Stahl (1 Punkt).'},
+{q:'Erklären Sie, warum für eine Konsole im Freien (Winter bis −20 °C) S235J2 statt S235JR verwendet wird.',p:4,
+ m:'Viele Stähle werden bei Kälte spröde. S235J2 erreicht noch bei <b>−20 °C</b> mindestens 27 J Schlagenergie, S235JR nur bei <b>+20 °C</b> (2 Punkte). Dadurch bleibt S235J2 im Winter zäh und bricht bei einem Stoß nicht plötzlich spröde (2 Punkte).'}
+]};
+const GRADES=[[92,'1 · sehr gut'],[81,'2 · gut'],[67,'3 · befriedigend'],[50,'4 · ausreichend'],[30,'5 · mangelhaft'],[0,'6 · ungenügend']];
+
+/* ---------- Spiele ---------- */
+const BINS=[['ST','Stähle','Fach 1','#12505f'],['EG','Eisenguss','Fach 2','#3b7383'],['SM','Schwermetalle','Fach 3','#b3261e'],['LM','Leichtmetalle','Fach 4','#c77d16'],['KN','Kunststoff, Glas, Keramik','Fach 5','#7a5ea8'],['NW','Naturwerkstoffe','Fach 6','#1d7a46'],['VW','Verbundwerkstoffe','Fach 7','#f26b1d']];
+const SORT=[
+[['Welle aus Vergütungsstahl','ST'],['Getriebegehäuse aus Gusseisen','EG'],['Rundstab aus Kupfer','SM'],['Blech aus Aluminium','LM'],['Zahnräder aus Kunststoff','KN'],['Unterlegkeile aus Holz','NW'],['Abdeckhaube aus GFK','VW']],
+[['Schrauben aus Titan','LM'],['Dachrinnenblech aus Zink','SM'],['Wendeschneidplatte aus Hartmetall','VW'],['Schutzscheibe aus Glas','KN'],['Grafit-Schmierstift','NW'],['Pumpengehäuse aus Stahlguss','EG'],['Werkzeug aus Werkzeugstahl','ST']],
+[['Gehäuse aus Magnesium','LM'],['Gewicht aus Blei','SM'],['Isolator aus Keramik','KN'],['Granitplatte zum Anreißen','NW'],['Nickel-Draht','SM'],['Baustahl-Träger','ST'],['Fahrradrahmen aus CFK','VW'],['Felge aus Aluminium','LM']]];
+const SORTCFG={title:'Regal-Sortierer',levels:['Level 1: Die Kiste von Herrn Wagner','Level 2: Noch mehr Teile','Level 3: Gemischt, mit Zeitdruck (8 Sekunden pro Teil)'],
+ how:'Ein Teil kommt auf dem Band. In welches der sieben Fächer gehört es? Achtung bei Leicht- und Schwermetallen: Grenze 5 kg/dm³.',lost:'Keine Leben mehr. Schau dir in Thema 1 die Werkstoffgruppen an.',topic:'einteilung',topicName:'Thema 1'};
+
+const OILS=[{id:'mg',n:'Magnesium · 1,74',k:'Magnesium',c:'#9aa9ae'},{id:'al',n:'Aluminium · 2,7',k:'Aluminium',c:'#8aa9b2'},{id:'ti',n:'Titan · 4,5',k:'Titan',c:'#7a8a90'},
+{id:'zn',n:'Zink · 7,13',k:'Zink',c:'#5d97a6'},{id:'fe',n:'Eisen/Stahl · 7,85',k:'Eisen',c:'#3b4a50'},{id:'cu',n:'Kupfer · 8,96',k:'Kupfer',c:'#c77d16'},
+{id:'pb',n:'Blei · 11,3',k:'Blei',c:'#4b5563'},{id:'w',n:'Wolfram · 19,3',k:'Wolfram',c:'#2a3d44'}];
+const OILTASKS=[
+{t:'Stück 1: Vierkant 0,12 × 0,12 × 0,6 dm, 0,023 kg',d:'Berechne die Dichte (auf Papier) und leg das Stück ins richtige Fach. Werte in kg/dm³.',ok:k=>k==='Aluminium',w:'V = 0,00864 dm³, ρ = 0,023 : 0,00864 ≈ 2,7 kg/dm³ → Aluminium.'},
+{t:'Stück 2: Würfel mit 2 cm Kantenlänge, 36 g',d:'Welches Metall?',ok:k=>k==='Titan',w:'V = 8 cm³, ρ = 36 : 8 = 4,5 g/cm³ → Titan.'},
+{t:'Stück 3: Platte 0,3 × 0,3 dm × 5 mm, 35 g',d:'Welches Metall?',ok:k=>k==='Eisen',w:'V = 0,3 · 0,3 · 0,05 = 0,0045 dm³, ρ = 0,035 : 0,0045 ≈ 7,8 kg/dm³ → Eisen.'},
+{t:'Stück 4: Kugel Ø 1,5 cm, 20 g',d:'Kugel: V = π · d³ : 6. Welches Metall?',ok:k=>k==='Blei',w:'V ≈ 1,77 cm³, ρ = 20 : 1,77 ≈ 11,3 g/cm³ → Blei.'},
+{t:'Stück 5: Rundstab Ø 10 mm, 6 cm lang, 91 g',d:'Zylinder: V = π · d² : 4 · l. Welches Metall?',ok:k=>k==='Wolfram',w:'V ≈ 4,71 cm³, ρ = 91 : 4,71 ≈ 19,3 g/cm³ → Wolfram.'},
+{t:'Der Stab ohne Etikett: 200 × 40 × 30 mm, 1,08 kg',d:'Welches Metall?',ok:k=>k==='Titan',w:'V = 0,24 dm³, ρ = 1,08 : 0,24 = 4,5 kg/dm³ → Titan.'},
+{t:'Würfel mit 1 dm Kantenlänge, 8,96 kg',d:'Welches Metall?',ok:k=>k==='Kupfer',w:'V = 1 dm³, ρ = 8,96 kg/dm³ → Kupfer.'}];
+const OILCFG={title:'Dichte-Detektiv',lost:'Keine Leben mehr. Schau dir in Thema 2 an, wie man die Dichte berechnet.',topic:'dichte',topicName:'Thema 2'};
+
+/* ---------- Abzeichen ---------- */
+const BADGES=[['quiz-einteilung','Werkstoffgruppen','LF 1 · Thema 1','#12505f'],['quiz-dichte','Dichte-Profi','LF 1 · Thema 2','#c77d16'],
+['quiz-eigenschaften','Eigenschaften','LF 1 · Thema 3','#1d7a46'],['quiz-kerbschlag','Kerbschlag','LF 1 · Thema 4','#b3261e'],
+['spiel-sortieren','Regal-Profi','LF 1 · Spiel','#7a5ea8'],['spiel-oel','Dichte-Detektiv','LF 1 · Spiel','#3d8a4f'],['spiel-mathe','Rechen-Blitz','LF 1 · Spiel','#2f6f8f'],['pruefung','Prüfung bestanden','LF 1 · Prüfung','#f26b1d']];
+function medal(k){
+ const m=BADGES.find(x=>x[0]===k),b=store.info(k),on=!!b,c=on?m[3]:'#9aa9ae',nm=on?(b.n||store.name()):'';
+ const long=m[1].length>15;
+ return `<svg class="medal${on?'':' off'}" viewBox="0 0 220 290" role="img" aria-label="Abzeichen ${esc(m[1])}${on?(nm?' für '+esc(nm):'')+(b.d?' am '+esc(b.d):''):', noch offen'}">
+ <path d="M72 160 L48 278 L82 262 L100 290 L112 172Z" fill="${c}" opacity=".8"/><path d="M148 160 L172 278 L138 262 L120 290 L108 172Z" fill="${c}" opacity=".8"/>
+ <circle cx="110" cy="110" r="100" fill="${c}"/><circle cx="110" cy="110" r="86" fill="#fff"/><circle cx="110" cy="110" r="79" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 5"/>
+ <text x="110" y="62" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#53656c">${esc(m[2])}</text>
+ <text x="110" y="98" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${long?21:26}" fill="#14232a"${long?' textLength="150" lengthAdjust="spacingAndGlyphs"':''}>${esc(m[1])}</text>
+ ${on?`<line x1="60" y1="110" x2="160" y2="110" stroke="${c}" stroke-width="2"/>
+ <text x="110" y="134" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="${nm.length>16?13:16}" fill="#14232a">${esc(nm||'Name fehlt')}</text>
+ <text x="110" y="155" text-anchor="middle" font-family="Barlow,sans-serif" font-size="13" fill="#53656c">${b.d?'am '+esc(b.d):''}${b.g?' · Note '+esc(String(b.g).split(' ')[0]):''}</text>`
+ :`<text x="110" y="140" text-anchor="middle" font-family="Barlow,sans-serif" font-size="14" fill="#53656c">noch offen</text>`}
+ </svg>`;
+}
+const bslot=k=>`<div class="bslot" data-k="${k}"></div>`;
+function fillSlots(root){
+ root.querySelectorAll('.bslot').forEach(el=>{
+  if(!store.name()){el.innerHTML=`<p><b>Geschafft!</b> Wie heißt du? Dein Name kommt auf das Abzeichen.</p><form><input aria-label="Dein Name" placeholder="Vor- und Nachname" maxlength="30" required><button class="btn">Abzeichen ausstellen</button></form>`;
+   el.querySelector('form').onsubmit=e=>{e.preventDefault();const v=el.querySelector('input').value.trim();if(v){store.setName(v);fillSlots(root)}};}
+  else el.innerHTML=medal(el.dataset.k)+'<p class="note">Mach einen Screenshot, wenn du es deiner Lehrkraft zeigen willst.</p>';
+ });
+}
+function medalSection(){
+ const nm=store.name(),n=BADGES.filter(([k])=>store.info(k)).length;
+ return `<section class="sec" id="abz"><div class="wrap"><h2>Meine Abzeichen · ${n} von ${BADGES.length}</h2>
+ <p class="lead">Für jedes abgeschlossene Modul bekommst du ein Abzeichen mit deinem Namen und dem Datum. Ein Thema ist abgeschlossen, wenn du das Quiz mit mindestens 80 % schaffst.</p>
+ <form class="namebox" id="nf" style="justify-content:flex-start"><label for="nm">Name auf den Abzeichen:</label><input id="nm" value="${esc(nm)}" placeholder="Vor- und Nachname" maxlength="30"><button class="btn ghost">Speichern</button></form>
+ <div class="medals">${BADGES.map(([k])=>`<button data-m="${k}" aria-label="Abzeichen groß anzeigen">${medal(k)}</button>`).join('')}</div>
+ <p class="note">Die Abzeichen werden nur in diesem Browser auf diesem Gerät gespeichert.</p></div></section>
+ <dialog class="big" id="dlg"><div id="dlgc"></div><div class="row"><button class="btn" id="dlgx">Schließen</button></div></dialog>`;
+}
+function bindMedals(){
+ const f=document.getElementById('nf');if(!f)return;
+ f.onsubmit=e=>{e.preventDefault();const v=document.getElementById('nm').value.trim();if(v){store.setName(v);viewStart();document.getElementById('abz').scrollIntoView()}};
+ const d=document.getElementById('dlg');document.getElementById('dlgx').onclick=()=>d.close();
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.getElementById('dlgc').innerHTML=medal(b.dataset.m);try{d.showModal()}catch(e){d.setAttribute('open','')}});
+}
+
+/* ---------- Ansichten ---------- */
+const app=document.getElementById('app');
+const topics=Object.keys(T);
+
+function lathe(){
+ const hs=[['einteilung',330,34,'Werkstoffgruppen'],['dichte',330,110,'Masse und Dichte'],['eigenschaften',330,186,'Eigenschaften'],['kerbschlag',330,262,'Kerbschlagversuch']];
+ const F=['Stähle','Eisenguss','Schwermetalle','Leichtmetalle','Kunststoff','Natur','Verbund'];
+ return `<svg class="lathe" viewBox="0 0 640 380" role="img" aria-label="Lagerregal mit sieben beschrifteten Fächern für Werkstoffgruppen">
+ <rect x="0" y="0" width="640" height="380" fill="#0d3f4b" rx="14"/>
+ <rect x="30" y="30" width="270" height="320" fill="#5d97a6" stroke="#0a2e37" stroke-width="3"/>
+ ${F.map((f,i)=>{const c=i%2,r=Math.floor(i/2),x=40+c*130,y=40+r*76;return `<rect x="${x}" y="${y}" width="120" height="66" fill="#e3ecee" stroke="#0a2e37" stroke-width="2"/><rect x="${x+20}" y="${y+50}" width="80" height="14" fill="#ffffff" stroke="#0a2e37"/><text x="${x+60}" y="${y+61}" text-anchor="middle" font-family="Barlow,sans-serif" font-size="10" font-weight="700" fill="#14232a">${f}</text>`}).join('')}
+ <g stroke="#0a2e37" stroke-width="1.5"><rect x="58" y="62" width="70" height="10" fill="#7a8a90"/><rect x="186" y="56" width="40" height="20" rx="6" fill="#4b5563"/><circle cx="85" cy="135" r="12" fill="#c77d16"/><rect x="190" y="126" width="60" height="6" fill="#cfdde1"/><circle cx="90" cy="210" r="10" fill="#7a5ea8"/><rect x="180" y="200" width="60" height="16" fill="#a0784a"/><polygon points="60,290 120,290 90,268" fill="#f26b1d"/></g>
+ ${hs.map(([id,x,y,l])=>{const w=l.length*8.4+44;return `<a class="hot" href="#${id}" aria-label="Thema ${l} öffnen"><rect x="${x}" y="${y}" width="${w}" height="32" rx="16" fill="#ffffff"/><text x="${x+14}" y="${y+21}" font-size="15" font-weight="700" fill="#12505f">${T[id].nr} · ${l}</text></a>`}).join('')}
+ </svg>`;
+}
+function topicCard(id){
+ const t=T[id],b=store.get();
+ return `<div class="card"><span class="num">Thema ${t.nr}</span><span class="k">${t.area}</span><h3>${t.title}</h3><p>${t.desc}</p>
+ <div class="tags"><span class="tag">Komplett</span><span class="tag">Kompakt</span><span class="tag ${b['quiz-'+id]?'got':''}">Quiz${b['quiz-'+id]?' · Abzeichen':''}</span></div>
+ <a class="btn" href="#${id}">Thema öffnen</a></div>`;
+}
+const GAMES=[['spiel-sortieren','Regal-Sortierer','Thema 1','Teile rollen über das Band. In welches der sieben Fächer gehören sie? 3 Level, 3 Leben.'],
+['spiel-oel','Dichte-Detektiv','Thema 2','Der Anschauungskasten ist runtergefallen. Berechne die Dichte und leg jedes Stück ins richtige Fach.'],
+['spiel-mathe','Rechen-Blitz','Thema 2 und 3','60 Sekunden: Maße umrechnen, Masse, Dichte, Zugspannung und Längenausdehnung.']];
+function gameCard([id,t,a,d]){const b=store.get();return `<div class="card"><span class="k">${a}</span><h3>${t}</h3><p>${d}</p><div class="tags"><span class="tag ${b[id]?'got':''}">${b[id]?'Abzeichen erhalten':'Abzeichen'}</span></div><a class="btn" href="#${id}">Spiel starten</a></div>`}
+
+function viewStart(){
+ const b=store.get(),n=BADGES.filter(([k])=>store.info(k)).length;
+ app.innerHTML=`<section class="hero"><div class="wrap">
+ <div><h1>Werkstoffe: einteilen, berechnen, prüfen</h1>
+ <p>Lernfeld 1: Werkstoffgruppen, Dichte, Werkstoffeigenschaften und der Kerbschlagbiegeversuch. Wähle ein Thema am Regal oder unten in der Liste. Jedes Thema hat eine Komplett-Version, eine Kompakt-Version und ein Quiz.</p>
+ <div class="meta"><div><b>4</b><span>Themen</span></div><div><b>3</b><span>Spiele</span></div><div><b>${n}/8</b><span>Abzeichen</span></div></div></div>
+ <div>${lathe()}</div></div></section>
+ <section class="sec"><div class="wrap"><h2>Themen</h2><p class="lead">In der Reihenfolge des Unterrichts.</p><div class="grid">${topics.map(topicCard).join('')}</div></div></section>
+ <section class="sec" style="background:var(--pet2)"><div class="wrap"><h2>Prüfungssimulation</h2><p class="lead">Block B im IHK/PAL-Format: 60 Minuten, gebundene und ungebundene Aufgaben, Note nach IHK-Schlüssel.</p>
+ <div class="grid"><div class="card"><span class="k">Alle vier Themen</span><h3>Übung im Prüfungsformat</h3><p>Teil A: 10 Aufgaben mit einer richtigen Antwort (je 2 Punkte). Teil B: 5 Aufgaben mit eigener Antwort, die du danach mit der Musterlösung bewertest (je 4 Punkte).</p><div class="tags"><span class="tag">60 min</span><span class="tag">40 Punkte</span><span class="tag ${b.pruefung?'got':''}">${store.info('pruefung')?'Bestnote: '+esc(store.info('pruefung').g||''):'Note'}</span></div><a class="btn" href="#pruefung">Prüfung starten</a></div></div></div></section>
+ <section class="sec"><div class="wrap"><h2>Spiele</h2><p class="lead">Üben mit Tempo. Jedes Spiel gehört zu einem Thema.</p><div class="grid">${GAMES.map(gameCard).join('')}</div></div></section>`+medalSection();
+ bindMedals();
+}
+function viewSpiele(){app.innerHTML=`<section class="sec"><div class="wrap"><h2>Spiele</h2><p class="lead">Jedes Spiel gehört zu einem Thema.</p><div class="grid">${GAMES.map(gameCard).join('')}</div></div></section>`}
+
+function viewTopic(id){
+ const t=T[id];
+ app.innerHTML=`<div class="tbar"><div class="wrap"><div class="crumb"><a href="#start">Übersicht</a> · Thema ${t.nr}</div><h1>${t.title}</h1><div class="crumb">${t.area}</div>
+ <div class="tabs" role="tablist"><button data-tab="komplett" class="on">Komplett</button><button data-tab="kompakt">Kompakt</button><button data-tab="quiz">Quiz</button></div></div></div>
+ <div class="wrap"><div id="pane"></div></div>`;
+ const pane=document.getElementById('pane');
+ const show=tab=>{app.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  if(tab==='quiz')runQuiz(pane,t.quiz,'quiz-'+id,t.title);else pane.innerHTML=`<div class="doc">${t[tab]}${tab==='kompakt'?'<p><button class="btn" data-go="quiz">Jetzt das Quiz</button></p>':'<p><button class="btn" data-go="kompakt">Zur Kompakt-Version</button> <button class="btn ghost" data-go="quiz">Zum Quiz</button></p>'}</div>`;
+  pane.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);window.scrollTo(0,0)});};
+ app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+ show('komplett');
+}
+
+function runQuiz(el,qs,key,title){
+ qs=shuffle(qs);let i=0,score=0;
+ const step=()=>{
+  if(i>=qs.length){const p=Math.round(score/qs.length*100),pass=p>=80;if(pass)store.earn(key);
+   el.innerHTML=`<div class="quiz"><div class="result"><div class="big">${score} / ${qs.length}</div><p>${p} % richtig</p>${pass?`${bslot(key)}`:'<p>Für das Abzeichen brauchst du 80 %. Lies die Kompakt-Version und versuch es nochmal.</p>'}<div class="row"><button class="btn" id="again">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div></div>`;
+   fillSlots(el);el.querySelector('#again').onclick=()=>runQuiz(el,qs,key,title);return}
+  const q=qs[i];
+  el.innerHTML=`<div class="quiz"><div class="qhead"><span>Frage ${i+1} von ${qs.length}</span><span>${score} richtig</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+  <p class="qq">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${j+1} · ${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+   const j=+b.dataset.j,ok=j===q.a;if(ok)score++;
+   el.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('r')});if(!ok)b.classList.add('w');
+   el.querySelector('#fb').innerHTML=`<div class="expl"><b class="${ok?'r':'w'}">${ok?'Richtig.':'Nicht ganz.'}</b> ${esc(q.e)}</div><p><button class="btn" id="next">${i+1<qs.length?'Weiter':'Ergebnis'}</button></p>`;
+   const n=el.querySelector('#next');n.focus();n.onclick=()=>{i++;step()};});
+ };step();
+}
+
+/* ---------- Prüfung ---------- */
+let examTimer=null,blitzTimer=null;
+function viewExam(){
+ clearInterval(examTimer);
+ app.innerHTML=`<div class="wrap"><div class="exam"><div class="crumb"><a href="#start">Übersicht</a> · Prüfungssimulation</div><h1>Übung im Prüfungsformat · LF 1</h1>
+ <p>Block B wie in der IHK/PAL-Prüfung. <b>Teil A</b>: Nur eine Antwort ist richtig (je 2 Punkte). <b>Teil B</b>: Antworte in den Feldern. Nach der Abgabe siehst du die Musterlösung und vergibst deine Punkte selbst. Hilfsmittel: Tabellenbuch. Zeit: ${EXAM.min} Minuten, gesamt 40 Punkte.</p>
+ <div class="box">Tipp: Rechne bei Teil B auf Papier im Rechenschema (Gegeben, Gesucht, Formel, Einsetzen, Ergebnis) und schreib das Ergebnis hier hinein.</div>
+ <button class="btn" id="go">Prüfung starten</button></div></div>`;
+ document.getElementById('go').onclick=startExam;
+}
+function startExam(){
+ const A=EXAM.A,B=EXAM.B;let left=EXAM.min*60,done=false;
+ app.innerHTML=`<div class="wrap"><div class="exam"><div class="exhead"><b>Prüfung LF 1</b><span class="timer" id="tm"></span><button class="btn" id="sub">Abgeben</button></div>
+ <h2>Teil A · gebundene Aufgaben</h2>${A.map((q,i)=>`<div class="task" id="a${i}"><div class="tn">A${i+1} · 2 Punkte</div><div>${esc(q.q)}</div><ol>${q.o.map((o,j)=>`<li><label data-j="${j}"><input type="radio" name="a${i}" value="${j}">${j+1} · ${esc(o)}</label></li>`).join('')}</ol></div>`).join('')}
+ <h2>Teil B · ungebundene Aufgaben</h2>${B.map((q,i)=>`<div class="task" id="b${i}"><div class="tn">U${i+1} · ${q.p} Punkte</div><div>${esc(q.q)}</div><textarea aria-label="Antwort U${i+1}"></textarea><div class="mlw"></div></div>`).join('')}
+ <div id="res"></div></div></div>`;
+ const tm=document.getElementById('tm');
+ const tick=()=>{tm.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');tm.classList.toggle('low',left<300);if(left--<=0)finish()};
+ tick();examTimer=setInterval(tick,1000);
+ const bpts=B.map(()=>null);
+ const finish=()=>{if(done)return;done=true;clearInterval(examTimer);tm.textContent='abgegeben';document.getElementById('sub').remove();
+  let pa=0;A.forEach((q,i)=>{const t=document.getElementById('a'+i),s=t.querySelector('input:checked');t.classList.add('r');t.querySelectorAll('input').forEach(x=>x.disabled=true);
+   t.querySelectorAll('label').forEach(l=>{if(+l.dataset.j===q.a)l.classList.add('c');else if(s&&+s.value===+l.dataset.j)l.classList.add('x')});
+   if(s&&+s.value===q.a)pa+=2;t.insertAdjacentHTML('beforeend',`<div class="ml">${esc(q.e)}</div>`)});
+  B.forEach((q,i)=>{const t=document.getElementById('b'+i);t.querySelector('textarea').readOnly=true;
+   t.querySelector('.mlw').innerHTML=`<div class="ml"><b>Musterlösung:</b> ${q.m}</div><div class="pts">Deine Punkte: ${Array.from({length:q.p+1},(_,k)=>`<button data-k="${k}">${k}</button>`).join('')}</div>`;
+   t.querySelectorAll('.pts button').forEach(b=>b.onclick=()=>{bpts[i]=+b.dataset.k;t.querySelectorAll('.pts button').forEach(x=>x.classList.toggle('on',x===b));calc()})});
+  const res=document.getElementById('res');
+  const calc=()=>{const open=bpts.filter(x=>x===null).length,pb=bpts.reduce((s,x)=>s+(x||0),0),tot=pa+pb,pct=tot/40*100,g=GRADES.find(([m])=>pct>=m)[1];
+   const passed=!open&&pct>=50;if(passed){const prev=store.info('pruefung');if(!prev||!prev.g||+String(prev.g)[0]>+g[0])store.earn('pruefung',{g,better:true})}
+   res.innerHTML=`<div class="task" style="text-align:center"><h2>Ergebnis</h2><p>Teil A: <b>${pa} / 20</b> · Teil B: <b>${pb} / 20</b>${open?` (noch ${open} Aufgabe${open>1?'n':''} bewerten)`:''}</p><div class="result" style="padding:0"><div class="big">${tot} / 40</div><p>${de(pct,0)} % · Note <b>${g}</b></p></div>
+   ${passed?bslot('pruefung'):(!open?'<p>Ab Note 4 (50 %) gibt es das Abzeichen.</p>':'')}<table class="gradetbl"><tr><th>Punkte in %</th><th>Note</th></tr>${GRADES.map(([m,n],k)=>`<tr><td>${k?`${m} bis unter ${GRADES[k-1][0]}`:'100 bis 92'}</td><td>${n}</td></tr>`).join('')}</table>
+   <div class="row"><button class="btn" id="re">Neuer Versuch</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;
+   fillSlots(res);document.getElementById('re').onclick=viewExam};
+  calc();document.getElementById('a0').scrollIntoView({behavior:'smooth'});};
+ document.getElementById('sub').onclick=()=>{const miss=A.filter((_,i)=>!document.querySelector(`input[name=a${i}]:checked`)).length;
+  if(miss&&!document.getElementById('warn')){document.querySelector('.exhead').insertAdjacentHTML('afterend',`<div class="box" id="warn">Noch ${miss} Aufgabe${miss>1?'n':''} in Teil A offen. Nochmal auf „Abgeben“ tippen, um trotzdem abzugeben.</div>`);return}
+  finish()};
+}
+
+/* ---------- Spiel: Sortieren ---------- */
+function viewSort(){
+ let lvl=0,lives=3,pts=0,queue=[],cur=null,timer=null,left=0;
+ const hud=()=>`<div class="ghud"><span>Level <b>${lvl+1}</b>/3</span><span>Punkte <b>${pts}</b></span>${lvl===2?`<span>Zeit <b id="tl">${left}</b> s</span>`:''}<span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>`;
+ const intro=()=>{clearInterval(timer);const txt=SORTCFG.levels[lvl];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${SORTCFG.title}</h1>${hud()}<div class="station"><h3>${txt}</h3><p>${SORTCFG.how}</p><button class="btn" id="st">Los geht's</button></div></div></div>`;
+  document.getElementById('st').onclick=()=>{queue=shuffle(SORT[lvl]);next()}};
+ const next=()=>{clearInterval(timer);
+  if(lives<=0){app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div><p>${SORTCFG.lost}</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${SORTCFG.topic}">Zu ${SORTCFG.topicName}</a></div></div>`;document.getElementById('rs').onclick=viewSort;return}
+  if(!queue.length){lvl++;if(lvl>2){store.earn('spiel-sortieren');app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div>${bslot('spiel-sortieren')}<p>Alle drei Level geschafft.</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;fillSlots(app);document.getElementById('rs').onclick=viewSort;return}intro();return}
+  cur=queue.shift();left=8;
+  app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1>${hud()}<div class="belt run"><div class="part">${esc(cur[0])}</div></div><div class="bins">${BINS.map(([k,n,s,c])=>`<button data-k="${k}" style="--c:${c}">${n}<small>${s}</small></button>`).join('')}</div><div class="flash" id="fl" aria-live="polite"></div>`;
+  app.querySelectorAll('.bins button').forEach(b=>b.onclick=()=>answer(b.dataset.k));
+  if(lvl===2)timer=setInterval(()=>{left--;const e=document.getElementById('tl');if(e)e.textContent=left;if(left<=0)answer(null)},1000);
+ };
+ const answer=k=>{clearInterval(timer);const ok=k===cur[1],right=BINS.find(b=>b[0]===cur[1])[1];
+  if(ok)pts+=lvl===2?10+left:10;else lives--;
+  app.querySelectorAll('.bins button').forEach(b=>b.disabled=true);
+  const fl=document.getElementById('fl');fl.style.color=ok?'var(--ok)':'var(--bad)';fl.textContent=ok?'Richtig: '+right:(k?'Falsch. ':'Zu langsam. ')+'Richtig wäre: '+right;
+  setTimeout(next,ok?700:1800)};
+ intro();
+}
+
+/* ---------- Spiel: Ölregal ---------- */
+function viewOil(){
+ let i=0,lives=3,pts=0;const tasks=OILTASKS.slice(0,2).concat(shuffle(OILTASKS.slice(2)));
+ const draw=(msg='')=>{
+  if(lives<=0||i>=tasks.length){const win=lives>0;if(win)store.earn('spiel-oel');
+   app.innerHTML=`<div class="wrap"><div class="game"><h1>${OILCFG.title}</h1><div class="result"><div class="big">${pts} / ${tasks.length}</div>${win?bslot('spiel-oel'):`<p>${OILCFG.lost}</p>`}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${OILCFG.topic}">Zu ${OILCFG.topicName}</a></div></div></div></div>`;
+   fillSlots(app);document.getElementById('rs').onclick=viewOil;return}
+  const t=tasks[i];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${OILCFG.title}</h1>
+  <div class="ghud"><span>Auftrag <b>${i+1}</b>/${tasks.length}</span><span>Richtig <b>${pts}</b></span><span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>
+  <div class="station"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></div>
+  <div class="shelf">${OILS.map(o=>`<button class="can" data-id="${o.id}" style="--cc:${o.c}"><i></i><b>${esc(o.n)}</b><small>${esc(o.k)}</small></button>`).join('')}</div>
+  <div class="flash" id="fl" aria-live="polite">${msg}</div></div></div>`;
+  app.querySelectorAll('.can').forEach(b=>b.onclick=()=>{const o=OILS.find(x=>x.id===b.dataset.id);app.querySelectorAll('.can').forEach(x=>x.disabled=true);
+   const fl=document.getElementById('fl');
+   if(t.ok(o.k)){pts++;fl.style.color='var(--ok)';fl.textContent='Richtig: '+o.k+' ist das passende Teil.'}else{lives--;fl.style.color='var(--bad)';fl.textContent=o.k+' passt nicht. '+t.w}
+   i++;setTimeout(()=>draw(),t.ok(o.k)?900:2400)});
+ };draw();
+}
+
+/* ---------- Spiel: Mathe-Blitz ---------- */
+function viewBlitz(){
+ const R=n=>Math.floor(Math.random()*n);
+ const G=[
+ ()=>{const m=[200,250,40,80,30,500,120][R(7)];return [`${m} mm = ? dm`,m/100]},
+ ()=>{const v=[0.5,1,2,0.25,4][R(5)],r=[2.7,7.85,4.5,8.96][R(4)];return [`m = V · ρ mit V = ${de(v,2)} dm³ und ρ = ${de(r,2)} kg/dm³. m = ? kg`,+(v*r).toFixed(3)]},
+ ()=>{const r=[2.7,4.5,7.8,8.9][R(4)],v=[0.5,2,4,0.1][R(4)];return [`ρ = m : V mit m = ${de(r*v,2)} kg und V = ${de(v,2)} dm³. ρ = ? kg/dm³`,r]},
+ ()=>{const l=[2,4,5][R(3)],b=[1,2][R(2)],h=[1,0.5][R(2)];return [`Quader ${de(l,1)} dm · ${de(b,1)} dm · ${de(h,1)} dm. V = ? dm³`,l*b*h]},
+ ()=>{const f=[6,8,10,12,20][R(5)],s=[100,200,400][R(3)];return [`σ = F : S mit F = ${f} kN und S = ${s} mm². σ = ? N/mm²`,f*1000/s]},
+ ()=>{const a=[0.012,0.024][R(2)],l=[0.5,1,2][R(3)],t=[10,20,40][R(3)];return [`Δl = l · α · Δt mit l = ${de(l,1)} m, α = ${de(a,3)} mm/(m·K), Δt = ${t} K. Δl = ? mm`,+(l*a*t).toFixed(3)]},
+ ()=>{const k=[1,2,3,5][R(4)];return [`${k} kg/dm³ = ? g/cm³`,k]},
+ ()=>{const c=[[2,8],[3,27],[4,64]][R(3)];return [`Würfel mit a = ${c[0]} cm. V = ? cm³`,c[1]]}
+];
+ const GOAL=8;let score=0,left=60,cur=null,busy=false;
+ const start=()=>{
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Rechen-Blitz</h1>
+  <div class="ghud"><span>Zeit <b id="tl">60</b> s</span><span>Richtig <b id="sc">0</b> / Ziel ${GOAL}</span></div>
+  <div class="station"><p class="qq" id="q" style="font-size:24px"></p>
+  <form id="fm" class="ctrl" style="grid-template-columns:auto auto;justify-content:start"><input id="ans" type="text" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort" style="font-size:20px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:180px"><button class="btn">OK</button></form>
+  <div class="flash" id="fl" style="text-align:left" aria-live="polite"></div></div></div></div>`;
+  next();document.getElementById('fm').onsubmit=e=>{e.preventDefault();check()};
+  blitzTimer=setInterval(()=>{left--;const e=document.getElementById('tl');if(!e){clearInterval(blitzTimer);return}e.textContent=left;if(left<=0)end()},1000);
+ };
+ const next=()=>{cur=G[R(G.length)]();document.getElementById('q').textContent=cur[0];const a=document.getElementById('ans');a.value='';a.focus();busy=false};
+ const check=()=>{if(busy)return;const v=parseFloat(document.getElementById('ans').value.replace(/\s/g,'').replace(',','.'));const ok=Math.abs(v-cur[1])<0.01;const fl=document.getElementById('fl');
+  if(ok){score++;document.getElementById('sc').textContent=score;fl.style.color='var(--ok)';fl.textContent='Richtig!';next()}
+  else{busy=true;fl.style.color='var(--bad)';fl.textContent='Richtig wäre: '+de(cur[1],3);setTimeout(()=>{if(left>0)next()},1300)}};
+ const end=()=>{clearInterval(blitzTimer);const win=score>=GOAL;if(win)store.earn('spiel-mathe');
+  app.querySelector('.game').innerHTML=`<h1>Rechen-Blitz</h1><div class="result"><div class="big">${score}</div><p>richtige Aufgaben in 60 Sekunden</p>${win?bslot('spiel-mathe'):`<p>Für das Abzeichen brauchst du ${GOAL} richtige. Probier's nochmal!</p>`}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#dichte">Zu Thema 2</a></div></div>`;
+  fillSlots(app);document.getElementById('rs').onclick=viewBlitz};
+ app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Rechen-Blitz</h1><div class="station"><h3>60 Sekunden Werkstoff-Rechnen</h3><p>Maße in dm umrechnen, Masse, Dichte, Volumen, Zugspannung und Längenausdehnung. Ein Taschenrechner ist erlaubt. Tippe das Ergebnis ein und drücke OK. Mit ${GOAL} richtigen bekommst du das Abzeichen. Dezimalzahlen mit Komma.</p><button class="btn" id="go">Start</button></div></div></div>`;
+ document.getElementById('go').onclick=start;
+}
+
+/* ---------- Router ---------- */
+const routes={abzeichen:()=>{viewStart();requestAnimationFrame(()=>document.getElementById('abz').scrollIntoView())},start:viewStart,spiele:viewSpiele,pruefung:viewExam,'spiel-sortieren':viewSort,'spiel-oel':viewOil,'spiel-mathe':viewBlitz};
+function route(){
+ clearInterval(examTimer);clearInterval(blitzTimer);
+ const h=location.hash.slice(1)||'start';
+ if(T[h])viewTopic(h);else(routes[h]||viewStart)();
+ document.querySelectorAll('#topnav a').forEach(a=>a.classList.toggle('on',a.dataset.r===h||(a.dataset.r==='spiele'&&h.startsWith('spiel'))));
+ if(h!=='abzeichen')window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
