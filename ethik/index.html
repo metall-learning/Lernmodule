@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernmodule Ethik</title>
+<meta name="claude:search" content="Interaktive Lernmodule für Ethik an der Berufsschule: Ethik und Moral, Respekt, Toleranz und Akzeptanz, Kommunikations- und Feedbackregeln sowie Feste und Traditionen mit dem Weihnachtsbrief. Jedes Thema mit Komplett- und Kompakt-Version und Quiz, dazu Prüfungssimulation, zwei Lernspiele und Abzeichen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f4,#0e1a1e);--card:light-dark(#ffffff,#16262c);--ink:light-dark(#14232a,#e7eef0);--mute:light-dark(#53656c,#9db2b9);--line:light-dark(#d9dfdf,#2a3d44);--pet:#12505f;--pet2:light-dark(#e3eef0,#1b3a43);--acc:#f26b1d;--ok:light-dark(#1d7a46,#5fd18f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--pet);background:var(--pet);color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--pet);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+header.top .logo{font:700 22px "Barlow Condensed",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+header.top .logo i{display:inline-block;width:26px;height:26px;border-radius:6px;background:var(--acc)}
+header.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+header.top nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+header.top nav a:hover,header.top nav a.on{background:rgba(255,255,255,.14)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../"><i></i>Lernmodule</a>
+  <nav id="topnav">
+    <a href="../">Alle Fächer</a>
+    <a href="#start" data-r="start">Ethik</a>
+    <a href="#pruefung" data-r="pruefung">Prüfung</a>
+    <a href="#spiele" data-r="spiele">Spiele</a>
+    <a href="#abzeichen" data-r="abzeichen">Abzeichen</a>
+  </nav>
+</div></header>
+
+<main id="app"></main>
+
+<style>
+.hero{background:var(--pet);color:#fff;padding:26px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:center}
+.hero p{font-size:18px;max-width:34em;color:#d8e8ec}
+.hero .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.hero .meta b{display:block;font:700 34px "Barlow Condensed",sans-serif;color:var(--acc)}
+.hero .meta span{font-size:14px;color:#cfe1e6}
+.lathe{width:100%;height:auto;display:block}
+.lathe .hot{cursor:pointer}
+.lathe .hot:hover rect,.lathe .hot:focus rect{fill:var(--acc)}
+.lathe text{font-family:Barlow,sans-serif}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.sec{padding:34px 0}
+.sec h2{margin-bottom:6px}.sec .lead{color:var(--mute);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .k{font-size:13px;color:var(--mute);font-weight:600}
+.card h3{margin:0}
+.card p{margin:0;color:var(--mute);flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--pet2);color:var(--ink)}
+.tag.got{background:var(--acc);color:#fff}
+.card .btn{align-self:flex-start;margin-top:6px}
+.num{font:700 15px "Barlow Condensed",sans-serif;color:#fff;background:var(--acc);border-radius:6px;padding:1px 8px;align-self:flex-start}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
+</style>
+
+<style>
+.tbar{background:var(--card);border-bottom:1px solid var(--line)}
+.tbar .wrap{padding-top:18px}
+.crumb{font-size:14px;color:var(--mute)}
+.crumb a{font-weight:600}
+.tabs{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 16px;min-height:44px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.doc{max-width:820px;padding:26px 0 50px}
+.doc h3{margin-top:28px;font-size:26px}
+.doc p,.doc li{max-width:68ch}
+.doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--pet2)}
+.box{border-left:5px solid var(--acc);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0}
+.box.p{border-color:var(--pet)}
+.formula{font:700 clamp(30px,5vw,44px) "Barlow Condensed",sans-serif;text-align:center;padding:18px;border:2px solid var(--ink);border-radius:12px;margin:14px 0;background:var(--card)}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.four div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,var(--pet));border-radius:10px;padding:12px}
+.four b{font:700 22px "Barlow Condensed",sans-serif;display:block}
+.four small{color:var(--mute);display:block}
+.scheme{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.scheme div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.scheme dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 8px;margin:6px 0 0;font-size:15px}
+.scheme dt{color:var(--mute)}.scheme dd{margin:0}
+.kz{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.kz span{font:700 30px "Barlow Condensed",sans-serif;min-width:52px;text-align:center;padding:6px 10px;border-radius:8px;color:#fff;background:var(--pet)}
+.kz span:nth-child(2),.kz span:nth-child(3){background:var(--acc)}
+.kz span:last-child{background:var(--ink);color:var(--bg)}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.doc table{font-size:14px}}
+</style>
+
+<style>
+.quiz{max-width:760px;padding:26px 0 50px}
+.qhead{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-weight:600;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:8px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qq{font-size:20px;font-weight:600;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px 14px;min-height:48px}
+.opts button:hover:not(:disabled){border-color:var(--pet)}
+.opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.expl{margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--pet2)}
+.expl b.r{color:var(--ok)}.expl b.w{color:var(--bad)}
+.result{text-align:center;padding:30px 0}
+.result .big{font:700 64px "Barlow Condensed",sans-serif;color:var(--acc)}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.medal{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.medal.off{opacity:.45}
+.bslot{margin:14px auto;max-width:320px;text-align:center}
+.bslot .medal{max-width:260px}
+.bslot form,.namebox{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:10px}
+.bslot input,.namebox input{font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:220px}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:16px}
+.medals button{border:0;background:none;padding:6px;border-radius:12px;color:var(--ink)}
+.medals button:hover{background:var(--card)}
+dialog.big{border:0;border-radius:16px;padding:22px;background:var(--card);color:var(--ink);max-width:min(92vw,380px)}
+dialog.big::backdrop{background:rgba(0,0,0,.55)}
+dialog.big .medal{max-width:300px}
+</style>
+
+<style>
+.exam{max-width:860px;padding:26px 0 60px}
+.exhead{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font:700 30px "Barlow Condensed",sans-serif}
+.timer.low{color:var(--bad)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.task .tn{font:700 18px "Barlow Condensed",sans-serif;color:var(--acc)}
+.task ol{margin:8px 0 0;padding-left:0;list-style:none;display:grid;gap:6px}
+.task label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.task label input{width:20px;height:20px;margin-top:2px;flex:none}
+.task textarea{width:100%;min-height:110px;font:16px/1.5 Barlow,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.ml{margin-top:10px;padding:12px;border-radius:8px;background:var(--pet2)}
+.pts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.pts button{min-width:44px;min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.pts button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.task.r label.c{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.task.r label.x{border-color:var(--bad)}
+.gradetbl td,.gradetbl th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+.gradetbl{border-collapse:collapse;margin:10px auto}
+</style>
+
+<style>
+.game{max-width:900px;padding:22px 0 60px}
+.ghud{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--pet);color:#fff;border-radius:12px;padding:10px 16px}
+.ghud b{font:700 24px "Barlow Condensed",sans-serif}
+.lives span{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--acc);margin-right:4px}
+.lives span.off{background:rgba(255,255,255,.25)}
+.belt{position:relative;margin:18px 0;height:120px;border-radius:12px;background:repeating-linear-gradient(90deg,var(--line) 0 22px,transparent 22px 44px),var(--card);border:2px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.belt.run{animation:belt 1s linear infinite}
+@keyframes belt{to{background-position:44px 0,0 0}}
+.part{background:var(--card);border:3px solid var(--ink);border-radius:10px;padding:12px 18px;font-weight:700;font-size:18px;max-width:90%;text-align:center;box-shadow:0 6px 0 var(--line);animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bins button{min-height:84px;border-radius:12px;border:3px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--ink);font:700 22px "Barlow Condensed",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bins button small{font:500 13px Barlow,sans-serif;color:var(--mute)}
+.flash{min-height:28px;margin-top:10px;font-weight:600;text-align:center}
+.mk{line-height:2.6;font-size:19px}.mk button{border:0;background:var(--pet2);color:var(--ink);border-radius:6px;padding:6px 6px;min-height:40px;font:inherit}.mk button.on{background:#f3e04b;color:#14232a}.mk button.t{outline:3px solid var(--ok)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.can{border:2px solid var(--line);border-radius:12px 12px 8px 8px;background:var(--card);color:var(--ink);padding:12px 8px;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.can i{display:block;width:46px;height:54px;border-radius:6px 6px 4px 4px;background:var(--cc);position:relative}
+.can i::before{content:"";position:absolute;top:-8px;left:12px;width:14px;height:8px;background:var(--cc);border-radius:2px}
+.can b{font-size:15px}.can small{color:var(--mute);font-size:13px}
+.station{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.station h3{margin:0 0 6px}
+.drive{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.ctrl{display:grid;gap:10px;margin-top:10px}
+.ctrl input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.ctrl input[type=number]{font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:160px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.readout div{background:var(--pet2);border-radius:10px;padding:10px}
+.readout b{display:block;font:700 26px "Barlow Condensed",sans-serif}
+.readout small{color:var(--mute)}
+.wheel{transform-origin:center;transform-box:fill-box}
+.spin .wheel{animation:spin 1.2s linear infinite}
+.slip .wheel.m{animation:spin .4s linear infinite}
+.slip .wheel.g,.spin .wheel.g{animation:spin .8s linear infinite}
+.slip .slide{animation:slide .7s ease-in infinite}
+@keyframes slide{to{transform:translateX(-60px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+
+<footer><div class="wrap">Lernmodule für die Berufsschule · Ethik · erstellt aus Unterrichtsmaterial der Klasse MGF 10a. Firmen und Personen in den Aufgaben sind fiktiv.<br><small>Erstellt von Bastian Peuntinger mit Claude</small></div></footer>
+
+<script>
+{
+/* ---------- Speicher (Abzeichen) ---------- */
+const store={get(){try{return JSON.parse(localStorage.getItem('ethik-badges')||'{}')}catch(e){return {}}},
+  set(k,v){try{const b=store.get();b[k]=v;localStorage.setItem('ethik-badges',JSON.stringify(b))}catch(e){}},
+  name(){try{return localStorage.getItem('lf4-name')||''}catch(e){return ''}},
+  setName(n){try{localStorage.setItem('lf4-name',n);const b=store.get();for(const k in b)if(b[k]&&!b[k].n)b[k].n=n;localStorage.setItem('ethik-badges',JSON.stringify(b))}catch(e){}},
+  info(k){const v=store.get()[k];if(!v)return null;if(v===true)return {d:''};if(typeof v==='string')return {d:'',g:v};return v},
+  earn(k,extra){const old=store.info(k);if(old&&!(extra&&extra.better))return;const n=store.name();store.set(k,Object.assign({d:today()},n?{n}:{},extra&&extra.g?{g:extra.g}:{}))}};
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const de=(n,d=0)=>n.toLocaleString('de-DE',{maximumFractionDigits:d,minimumFractionDigits:0});
+
+/* ---------- Themen ---------- */
+const T={};
+
+T.ethik={nr:1,title:'Ethik und Moral',area:'Begriffe · Meinung oder begründete Position',
+desc:'Ethik, Moral, Werte und Normen unterscheiden und eine begründete ethische Position statt bloßer Meinung vertreten.',
+komplett:`
+<h3>Die vier Begriffe</h3>
+<div class="four">
+ <div style="--c:#12505f"><b>Ethik</b><small>Nachdenken über richtiges Handeln</small>systematisch überlegen, was in einer Situation richtig ist, und warum</div>
+ <div style="--c:#7a5ea8"><b>Moral</b><small>gewachsene Regeln</small>die Regeln und Gewohnheiten, die in einer Gemeinschaft gelten</div>
+ <div style="--c:#1d7a46"><b>Werte</b><small>Grundüberzeugungen</small>was uns wichtig ist, z. B. Gerechtigkeit, Ehrlichkeit, Fürsorge</div>
+ <div style="--c:#f26b1d"><b>Normen</b><small>konkrete Handlungsregeln</small>entstehen aus Werten, z. B. „Gefundenes wird abgegeben“</div>
+</div>
+<p>So hängen sie zusammen: Aus einem <b>Wert</b> (Ehrlichkeit) entsteht eine <b>Norm</b> (Gefundenes wird abgegeben). Die Summe solcher Regeln in einer Gemeinschaft ist ihre <b>Moral</b>. Die <b>Ethik</b> fragt, ob diese Regeln gut begründet sind und was in einer schwierigen Lage richtig ist.</p>
+<h3>Meinung oder begründete Position?</h3>
+<table><tr><th>Persönliche Meinung</th><th>Begründete ethische Position</th></tr>
+<tr><td>„Ich finde …“ – ein erster Eindruck</td><td>stützt sich auf <b>Werte</b>, <b>Regeln</b> und absehbare <b>Folgen</b></td></tr>
+<tr><td>muss nicht erklärt werden</td><td>kann für andere nachvollziehbar erklärt werden</td></tr>
+<tr><td>„Ich würde das Handy behalten, ist doch egal.“</td><td>„Ich gebe das Handy ab, weil Ehrlichkeit mir wichtig ist, weil es eine Regel gibt, Gefundenes abzugeben, und weil der Besitzer sonst Geld und Ausweis verliert.“</td></tr></table>
+<h3>Fall: Du findest ein Handy mit 50 Euro und Ausweis</h3>
+<table class="stack"><thead><tr><th>Handlungsoption</th><th>mögliche Folgen</th><th>betroffene Werte</th></tr></thead><tbody>
+<tr><td>a) Im Fundbüro oder bei der Polizei abgeben</td><td>Der Besitzer bekommt alles zurück, vielleicht gibt es Finderlohn. Ich habe ein gutes Gewissen.</td><td>Ehrlichkeit, Gerechtigkeit, Fürsorge</td></tr>
+<tr><td>b) Das Geld behalten, das Handy wegwerfen</td><td>Der Besitzer hat Schaden und Ärger mit dem Ausweis. Das ist strafbar (Unterschlagung). Ich habe vielleicht ein schlechtes Gewissen.</td><td>Ehrlichkeit und Gerechtigkeit werden verletzt</td></tr></tbody></table>
+<p>Welche Werte dir am wichtigsten sind, ist deine Entscheidung. Wichtig ist, dass du sie <b>begründest</b>: mit Werten, Normen und Folgen.</p>
+<h3>Wahrheit oder Rücksichtnahme?</h3>
+<p>Jemand fragt: „Wie findest du meine Präsentation?“ Was steht im Vordergrund?</p>
+<table><tr><th>Schwerpunkt Ehrlichkeit</th><th>Schwerpunkt Rücksichtnahme</th></tr>
+<tr><td>Eine ehrliche Rückmeldung hilft, besser zu werden. Ehrlichkeit schafft Vertrauen.</td><td>Gefühle schonen, die Person nicht vor anderen bloßstellen. Auf den richtigen Moment achten.</td></tr></table>
+<div class="box"><b>Ein Weg dazwischen:</b> ehrlich, aber freundlich. Mit den Feedbackregeln (Thema 3) sagst du die Wahrheit so, dass sie den anderen weiterbringt und nicht verletzt.</div>`,
+kompakt:`
+<ul>
+<li><b>Ethik</b>: systematisch überlegen, was richtig ist und warum.</li>
+<li><b>Moral</b>: gewachsene Regeln und Gewohnheiten einer Gemeinschaft.</li>
+<li><b>Werte</b>: Grundüberzeugungen (Ehrlichkeit, Gerechtigkeit, Fürsorge, Sicherheit, Freundschaft).</li>
+<li><b>Normen</b>: konkrete Regeln, die aus Werten entstehen („Gefundenes wird abgegeben“).</li>
+<li><b>Meinung</b> = „Ich finde …“. <b>Begründete Position</b> = mit Werten, Normen und Folgen, für andere nachvollziehbar.</li>
+<li>Dilemma lösen: Handlungsoptionen → Folgen → betroffene Werte → begründet entscheiden.</li>
+</ul>`,
+quiz:[
+{q:'Was ist Ethik?',o:['die Regeln einer Gemeinschaft','systematisches Nachdenken darüber, was richtiges Handeln ist und warum','eine persönliche Meinung','ein Gesetz'],a:1,e:'Ethik fragt systematisch nach dem richtigen Handeln und seiner Begründung.'},
+{q:'Was ist Moral?',o:['die gewachsenen Regeln und Gewohnheiten einer Gemeinschaft','eine Wissenschaft','eine Grundüberzeugung','ein Gefühl'],a:0,e:'Moral = die Regeln und Gewohnheiten, die in einer Gemeinschaft gelten.'},
+{q:'„Ehrlichkeit“ ist …',o:['eine Norm','ein Wert','eine Moral','eine Meinung'],a:1,e:'Ehrlichkeit ist eine Grundüberzeugung, also ein Wert.'},
+{q:'„Gefundenes wird abgegeben“ ist …',o:['ein Wert','eine Norm','Ethik','eine Meinung'],a:1,e:'Eine konkrete Handlungsregel, die aus einem Wert entsteht: eine Norm.'},
+{q:'Was unterscheidet eine begründete ethische Position von einer Meinung?',o:['Sie ist lauter.','Sie stützt sich auf Werte, Regeln und Folgen und ist nachvollziehbar.','Sie ist immer richtig.','Sie beginnt mit „Ich finde“.'],a:1,e:'Eine begründete Position kann man anderen mit Werten, Normen und Folgen erklären.'},
+{q:'Welche Aussage ist eine begründete Position?',o:['„Ist doch egal.“','„Ich finde das blöd.“','„Ich gebe das Handy ab, weil mir Ehrlichkeit wichtig ist und der Besitzer sonst Schaden hat.“','„Mal sehen.“'],a:2,e:'Hier stehen ein Wert (Ehrlichkeit) und eine Folge (Schaden) als Begründung.'},
+{q:'Woraus entstehen Normen?',o:['aus Werten','aus Zufall','aus Meinungen','aus Mode'],a:0,e:'Aus Werten entstehen Normen, also konkrete Handlungsregeln.'}
+]};
+
+T.rta={nr:2,title:'Respekt, Toleranz und Akzeptanz',area:'Werte für das Zusammenleben',
+desc:'Was die drei Begriffe bedeuten, wie sie sich unterscheiden und warum sie im Betrieb so wichtig sind.',
+komplett:`
+<p>Wir treffen täglich auf Menschen mit unterschiedlichen Meinungen, Erfahrungen und Einstellungen. Damit das Zusammenleben gelingt, brauchen wir Werte und Regeln, um Konflikte zu lösen und Kompromisse zu finden.</p>
+<div class="four">
+ <div style="--c:#12505f"><b>Respekt</b><small>Achtung vor dem anderen</small>Jeder Mensch hat die gleiche Würde – egal wie alt, wie lange im Betrieb oder woher.</div>
+ <div style="--c:#f26b1d"><b>Toleranz</b><small>dulden</small>Andere Meinungen und Lebensweisen gelten lassen, auch wenn ich sie nicht teile.</div>
+ <div style="--c:#1d7a46"><b>Akzeptanz</b><small>annehmen</small>Die Meinung oder Idee des anderen als gleichwertig anerkennen und mittragen.</div>
+</div>
+<h3>Respekt zeigt sich, wenn …</h3>
+<ul><li>ich höflich und freundlich bleibe, auch im Streit,</li><li>ich andere ausreden lasse und zuhöre,</li><li>ich Ideen ernst nehme, auch von neuen oder jüngeren Kollegen,</li><li>ich die Grenzen anderer achte und niemanden bloßstelle.</li></ul>
+<h3>Toleranz zeigt sich, wenn …</h3>
+<ul><li>ich andere Meinungen, Religionen und Lebensweisen gelten lasse,</li><li>ich nicht versuche, andere zu meiner Meinung zu zwingen,</li><li>ich Unterschiede aushalte. Die Grenze liegt dort, wo die Würde oder die Rechte anderer verletzt werden.</li></ul>
+<h3>Akzeptanz zeigt sich, wenn …</h3>
+<ul><li>ich eine andere Sicht nicht nur dulde, sondern als gleichwertig anerkenne,</li><li>ich meine Meinung ändern kann, wenn das Argument gut ist,</li><li>ich eine gemeinsame Entscheidung mittrage.</li></ul>
+<div class="box"><b>Der Unterschied:</b> Toleranz heißt „Ich lasse es gelten“. Akzeptanz geht weiter: „Ich nehme es an.“</div>
+<h3>Warum ist das im Betrieb so wichtig?</h3>
+<p>In einem Betrieb arbeiten Menschen mit unterschiedlicher Erfahrung, Herkunft und Meinung zusammen. Wenn sie sich respektieren, trauen sich alle, Ideen und Probleme anzusprechen. Dadurch werden Fehler früher bemerkt, Abläufe besser und Konflikte schneller gelöst. Wer dagegen abgewertet wird, zieht sich zurück. Dann gehen gute Ideen verloren und die Stimmung leidet.</p>`,
+kompakt:`
+<ul>
+<li><b>Respekt</b>: Achtung vor jedem Menschen. Ausreden lassen, zuhören, Ideen ernst nehmen, niemanden bloßstellen.</li>
+<li><b>Toleranz</b>: andere Meinungen und Lebensweisen dulden, auch wenn ich sie nicht teile. Grenze: Würde und Rechte anderer.</li>
+<li><b>Akzeptanz</b>: die andere Sicht als gleichwertig annehmen und mittragen.</li>
+<li>Toleranz = gelten lassen. Akzeptanz = annehmen.</li>
+<li>Im Betrieb: Alle trauen sich, Ideen und Fehler anzusprechen. Dadurch bessere Abläufe, weniger Konflikte.</li>
+</ul>`,
+quiz:[
+{q:'Was bedeutet Toleranz?',o:['eine andere Meinung übernehmen','andere Meinungen und Lebensweisen dulden, auch wenn ich sie nicht teile','alles gut finden','nichts sagen'],a:1,e:'Toleranz heißt gelten lassen, auch ohne zuzustimmen.'},
+{q:'Was ist der Unterschied zwischen Toleranz und Akzeptanz?',o:['Es gibt keinen.','Toleranz = gelten lassen, Akzeptanz = annehmen und anerkennen','Akzeptanz ist schwächer als Toleranz.','Toleranz gilt nur für Religion.'],a:1,e:'Akzeptanz geht weiter: Ich nehme die andere Sicht an und trage sie mit.'},
+{q:'Woran erkennt man Respekt?',o:['Man unterbricht, wenn man es besser weiß.','Man lässt ausreden und nimmt Ideen ernst, auch von Neuen.','Man redet nur mit Erfahrenen.','Man sagt nie seine Meinung.'],a:1,e:'Respekt heißt: jeden ernst nehmen, unabhängig von Alter oder Position.'},
+{q:'Herr Wagner sagt am Ende: „Dein Vorschlag hat gute Ansätze. Wir können das ausprobieren.“ Das zeigt …',o:['Intoleranz','Akzeptanz','Gleichgültigkeit','Respektlosigkeit'],a:1,e:'Er nimmt Tims Idee an und trägt die Entscheidung mit.'},
+{q:'Wo liegt die Grenze der Toleranz?',o:['Es gibt keine.','Wo die Würde oder die Rechte anderer verletzt werden','Bei anderen Meinungen','Bei Kollegen'],a:1,e:'Toleranz endet dort, wo Menschen herabgewürdigt oder ihre Rechte verletzt werden.'},
+{q:'Warum sind Respekt, Toleranz und Akzeptanz im Betrieb wichtig?',o:['Damit niemand arbeiten muss','Weil sich dann alle trauen, Ideen und Probleme anzusprechen','Weil es so im Vertrag steht','Damit Pausen länger werden'],a:1,e:'Wer sich respektiert fühlt, bringt sich ein. Dadurch werden Abläufe besser und Fehler früher erkannt.'}
+]};
+
+T.feedback={nr:3,title:'Kommunikations- und Feedbackregeln',area:'Fall: Tims Vorschlag im Betrieb',
+desc:'Ich-Botschaften, aktiv zuhören, Killerphrasen vermeiden und Feedback so geben, dass es weiterhilft.',
+komplett:`
+<h3>Fall: Tims Vorschlag</h3>
+<p>Tim (17) arbeitet seit wenigen Wochen in einem Metallbetrieb. Bei der Arbeitsbesprechung schlägt er vor, die Werkzeuge schon vor Arbeitsbeginn bereitzulegen, um Zeit zu sparen. Herr Wagner reagiert genervt: „Du bist erst seit ein paar Wochen hier. Wir machen das schon seit Jahren so.“ Tim wird still. Frau Schneider greift ein: „Lasst uns Tims Vorschlag anhören. Neue Ideen können hilfreich sein.“ Tim erklärt seine Idee, und die Vorbereitungszeit könnte tatsächlich kürzer werden. Herr Wagner: „Ich war zuerst skeptisch. Dein Vorschlag hat aber gute Ansätze. Wir können das ausprobieren.“ Die Gruppe testet die Idee einige Tage und wertet sie danach gemeinsam aus.</p>
+<table class="stack"><thead><tr><th>Person</th><th>Verhalten</th><th>Beurteilung</th></tr></thead><tbody>
+<tr><td>Herr Wagner (zuerst)</td><td>Killerphrase, wertet Tim wegen seiner kurzen Zeit im Betrieb ab</td><td>respektlos, intolerant, verletzt die Kommunikationsregeln. Folge: Tim zieht sich zurück.</td></tr>
+<tr><td>Frau Schneider</td><td>lädt ein, zuzuhören, und nimmt die Idee ernst</td><td>respektvoll und tolerant, hält die Regeln ein und rettet das Gespräch</td></tr>
+<tr><td>Herr Wagner (danach)</td><td>gibt seine Skepsis zu und erkennt die Idee an</td><td>Akzeptanz. Er ändert seine Meinung nach einem guten Argument.</td></tr>
+<tr><td>Die Gruppe</td><td>testet und wertet gemeinsam aus</td><td>fair: Entscheidung nach Fakten statt nach Rang</td></tr></tbody></table>
+<p><b>Wie hätte sich Tim gefühlt?</b> Wahrscheinlich gekränkt, nicht ernst genommen und unsicher. Viele würden danach keine Vorschläge mehr machen.</p>
+<h3>Kommunikationsregeln</h3>
+<ul>
+<li><b>Ausreden lassen</b> und <b>aktiv zuhören</b>: nachfragen, mit eigenen Worten zusammenfassen.</li>
+<li><b>Ich-Botschaften</b> statt Du-Vorwürfe: „Ich habe Bedenken, weil …“ statt „Du hast doch keine Ahnung.“</li>
+<li><b>Sachlich bleiben</b>: über die Sache reden, nicht über die Person.</li>
+<li><b>Keine Killerphrasen</b> wie „Das haben wir schon immer so gemacht“ oder „Du bist doch erst neu.“</li>
+<li><b>Freundlicher Ton</b> und Blickkontakt.</li>
+</ul>
+<h3>Feedbackregeln</h3>
+<table><tr><th>Wer Feedback gibt …</th><th>Wer Feedback bekommt …</th></tr>
+<tr><td>beginnt mit etwas Positivem</td><td>hört zu und lässt ausreden</td></tr>
+<tr><td>beschreibt konkret, was er beobachtet hat, statt zu bewerten</td><td>rechtfertigt sich nicht sofort</td></tr>
+<tr><td>spricht in Ich-Botschaften („Bei mir kam an …“)</td><td>fragt nach, wenn etwas unklar ist</td></tr>
+<tr><td>verallgemeinert nicht („immer“, „nie“)</td><td>bedankt sich</td></tr>
+<tr><td>macht einen Vorschlag für die Zukunft</td><td>entscheidet selbst, was er annimmt</td></tr>
+<tr><td>gibt das Feedback zeitnah und freundlich</td><td></td></tr></table>
+<h3>Musterfeedback an Tim</h3>
+<div class="box p">„Tim, ich finde gut, dass du dir Gedanken über unseren Ablauf machst. Die Idee, die Werkzeuge vorher bereitzulegen, spart wirklich Zeit. Mein Vorschlag: Mach eine kleine Liste, welche Werkzeuge für welchen Auftrag gebraucht werden. Dann klappt es auch, wenn jemand anderes vorbereitet.“</div>
+<h3>Musterfeedback an Herrn Wagner</h3>
+<div class="box p">„Herr Wagner, mir ist aufgefallen, dass Sie Tims Vorschlag zuerst mit ‚Wir machen das schon seit Jahren so‘ abgelehnt haben. Bei mir kam das so an, als wären neue Ideen nicht erwünscht, und Tim hat danach nichts mehr gesagt. Ich fände es gut, wenn wir Vorschläge zuerst anhören und dann gemeinsam entscheiden. Dass Sie die Idee danach ausprobieren wollten, fand ich stark.“</div>
+<h3>Wie lässt sich die Situation verbessern?</h3>
+<ul><li>Vorschläge in der Besprechung immer erst anhören, dann bewerten.</li><li>Neue Kollegen ausdrücklich nach Ideen fragen.</li><li>Ideen testen und nach Fakten entscheiden, wie die Gruppe am Ende.</li></ul>`,
+kompakt:`
+<ul>
+<li>Kommunikation: ausreden lassen, aktiv zuhören, Ich-Botschaften, sachlich bleiben, keine Killerphrasen.</li>
+<li>Killerphrase: „Das haben wir schon immer so gemacht.“ / „Du bist doch erst neu.“</li>
+<li>Feedback geben: positiv beginnen, konkret beschreiben, Ich-Botschaft, nicht verallgemeinern, Vorschlag machen, zeitnah.</li>
+<li>Feedback nehmen: zuhören, nicht rechtfertigen, nachfragen, bedanken, selbst entscheiden.</li>
+<li>Fall Tim: Wagner zuerst respektlos (Killerphrase), Schneider respektvoll, Wagner danach mit Akzeptanz.</li>
+</ul>`,
+quiz:[
+{q:'Welcher Satz ist eine Ich-Botschaft?',o:['„Du hast keine Ahnung.“','„Ich habe Bedenken, weil wir dann mehr Platz brauchen.“','„Das ist Quatsch.“','„Ihr macht immer alles falsch.“'],a:1,e:'Ich-Botschaften beschreiben die eigene Sicht und greifen niemanden an.'},
+{q:'„Wir machen das schon seit Jahren so.“ Was ist das?',o:['ein Feedback','eine Killerphrase','eine Ich-Botschaft','eine Begründung'],a:1,e:'Killerphrasen würgen Ideen ab, ohne auf die Sache einzugehen.'},
+{q:'Womit beginnt gutes Feedback?',o:['mit der Kritik','mit etwas Positivem','mit einem Vorwurf','mit „immer“'],a:1,e:'Positiv beginnen öffnet das Gespräch.'},
+{q:'Was solltest du tun, wenn du Feedback bekommst?',o:['dich sofort rechtfertigen','zuhören, nachfragen und dich bedanken','widersprechen','weggehen'],a:1,e:'Zuhören, nicht rechtfertigen, nachfragen, bedanken.'},
+{q:'Welche Formulierung verletzt eine Feedbackregel?',o:['„Mir ist aufgefallen, dass …“','„Du kommst immer zu spät.“','„Mein Vorschlag wäre …“','„Gut fand ich …“'],a:1,e:'„Immer“ verallgemeinert. Besser: konkret beschreiben, was passiert ist.'},
+{q:'Wie verhält sich Frau Schneider im Fall?',o:['respektlos','respektvoll und tolerant','gleichgültig','intolerant'],a:1,e:'Sie lädt ein, Tim zuzuhören, und nimmt neue Ideen ernst.'},
+{q:'Was bedeutet „aktiv zuhören“?',o:['laut sein','nachfragen und mit eigenen Worten zusammenfassen','nebenbei aufs Handy schauen','sofort antworten'],a:1,e:'Aktiv zuhören zeigt dem anderen, dass man ihn verstanden hat.'},
+{q:'Was gehört zu einem guten Feedback?',o:['ein Verbesserungsvorschlag für die Zukunft','eine Strafe','eine Verallgemeinerung','ein Vergleich mit anderen'],a:0,e:'Feedback soll weiterhelfen, deshalb gehört ein Vorschlag dazu.'}
+]};
+
+T.feste={nr:4,title:'Feste und Traditionen',area:'Handlungsauftrag Weihnachtsbrief',
+desc:'Weihnachtsbräuche in Bayern und Franken, Feste anderer Kulturen und wie du einen guten Weihnachtsbrief mit Quellen schreibst.',
+komplett:`
+<h3>Weihnachtsbräuche in Bayern und Franken</h3>
+<table class="stack"><thead><tr><th>Brauch</th><th>Was steckt dahinter?</th></tr></thead><tbody>
+<tr><td><b>Advent</b></td><td>die vier Wochen vor Weihnachten. Am Adventskranz wird jeden Sonntag eine Kerze mehr angezündet, im Adventskalender öffnet man jeden Tag ein Türchen.</td></tr>
+<tr><td><b>Nikolaus</b> (6. Dezember)</td><td>Kinder stellen am Vorabend Stiefel vor die Tür, die mit Süßigkeiten gefüllt werden.</td></tr>
+<tr><td><b>Weihnachtsmärkte</b></td><td>z. B. der Christkindlesmarkt in Nürnberg mit Lebkuchen, Bratwürsten und Weihnachtsschmuck</td></tr>
+<tr><td><b>Christkind</b></td><td>In Bayern und Franken bringt traditionell das Christkind die Geschenke, nicht der Weihnachtsmann.</td></tr>
+<tr><td><b>Heiligabend und Bescherung</b> (24. Dezember)</td><td>Am Abend gibt es unter dem Christbaum die Geschenke.</td></tr>
+<tr><td><b>Christmette</b></td><td>Gottesdienst am Heiligabend, oft spät am Abend</td></tr>
+<tr><td><b>Traditionelle Speisen</b></td><td>z. B. Würstchen mit Kartoffelsalat an Heiligabend, Gans oder Karpfen an den Feiertagen, Plätzchen und Lebkuchen</td></tr>
+<tr><td><b>Heilige Drei Könige</b> (6. Januar)</td><td>Sternsinger ziehen von Haus zu Haus, sammeln Spenden und schreiben den Segen an die Tür.</td></tr></tbody></table>
+<h3>Feste in anderen Kulturen und Religionen</h3>
+<p>Nicht alle feiern Weihnachten, und nicht alle gleich. Beispiele: Zuckerfest am Ende des Ramadan und Opferfest im Islam, Chanukka (Lichterfest) im Judentum, Diwali (Lichterfest) im Hinduismus, orthodoxes Weihnachten am 7. Januar in vielen osteuropäischen Ländern, Neujahr in fast allen Kulturen. Gemeinsam haben viele Feste: Familie und Freunde kommen zusammen, man isst gemeinsam, beschenkt sich oder denkt an andere.</p>
+<div class="box"><b>Fazit für eine vielfältige Gesellschaft:</b> Feste geben Halt und verbinden. Wer die Feste der anderen kennt und respektiert, versteht seine Mitmenschen besser. Das ist gelebte Toleranz und Akzeptanz.</div>
+<h3>So baust du den Weihnachtsbrief auf</h3>
+<ol>
+<li><b>Ort und Datum</b> oben rechts, dann die <b>Anrede</b>: „Liebe Oma,“ oder „Lieber Kai,“</li>
+<li><b>Einleitung</b>: begrüßen und sagen, worüber du schreibst: „Heute möchte ich dir erzählen, wie Weihnachten in Bayern gefeiert wird und welche Traditionen meine Familie hat.“</li>
+<li><b>Hauptteil, Abschnitt 1</b>: Bräuche in Bayern und Franken vorstellen.</li>
+<li><b>Hauptteil, Abschnitt 2</b>: wie du selbst feierst (wer feiert mit, welche Traditionen, Speisen, Musik, Rituale, was ist dir wichtig). Wenn Weihnachten bei dir keine Rolle spielt: deine eigenen Feste beschreiben.</li>
+<li><b>Schluss</b>: was die Zeit mit Familie und Freunden für dich bedeutet und was Feste für das Zusammenleben bedeuten. Freundlich verabschieden.</li>
+<li><b>Grußformel</b> und Name, darunter die <b>Quellenangaben</b>.</li>
+</ol>
+<h3>Recherche und Quellen</h3>
+<ul><li>Internetseiten, Online-Lexika, Zeitungen und auch KI wie ChatGPT oder Copilot dürfen für die Recherche genutzt werden.</li>
+<li>Aber: Nichts abschreiben oder kopieren. Alles in <b>eigenen Worten</b> formulieren, die Infos verstehen und passend auswählen.</li>
+<li><b>Quellen am Ende angeben</b>, z. B.: „Christkindlesmarkt Nürnberg, www.christkindlesmarkt.de, abgerufen am 10.12.2026“ oder „ChatGPT, Abfrage zu fränkischen Weihnachtsbräuchen, 10.12.2026“.</li></ul>
+<h3>Bewertung (40 Punkte)</h3>
+<table><tr><th>Kriterium</th><th>Punkte</th></tr>
+<tr><td>Inhaltliche Vollständigkeit</td><td>10</td></tr><tr><td>Bayerische und fränkische Weihnachtstraditionen</td><td>5</td></tr><tr><td>Eigene Traditionen und Kultur</td><td>5</td></tr>
+<tr><td>Vergleich und Reflexion</td><td>5</td></tr><tr><td>Sprache und Briefaufbau</td><td>5</td></tr><tr><td>Eigene Formulierungen</td><td>5</td></tr><tr><td>Vollständige Quellenangaben</td><td>5</td></tr></table>
+<p class="note">Notenschlüssel: 1 = 40–36 · 2 = 35–28 · 3 = 27–20 · 4 = 19–12 · 5 = 11–4 · 6 = 3–0 Punkte.</p>`,
+kompakt:`
+<ul>
+<li>Bayern/Franken: Advent (Kranz, Kalender), Nikolaus 6.12., Christkindlesmarkt Nürnberg, Christkind bringt Geschenke, Bescherung an Heiligabend, Christmette, Lebkuchen und Bratwürste, Sternsinger am 6.1.</li>
+<li>Andere Feste: Zuckerfest, Opferfest, Chanukka, Diwali, orthodoxes Weihnachten am 7.1.</li>
+<li>Brief: Ort/Datum → Anrede → Einleitung → Bräuche → eigene Feier → Schluss mit Fazit → Gruß → Quellen.</li>
+<li>KI und Internet erlaubt, aber nur in eigenen Worten. Quellen sind Pflicht.</li>
+<li>Bewertung: 40 Punkte, davon 5 nur für vollständige Quellen.</li>
+</ul>`,
+quiz:[
+{q:'Wer bringt in Bayern und Franken traditionell die Weihnachtsgeschenke?',o:['der Weihnachtsmann','das Christkind','der Nikolaus','die Sternsinger'],a:1,e:'In Bayern und Franken ist traditionell das Christkind der Gabenbringer.'},
+{q:'Wann ist Nikolaus?',o:['24. Dezember','6. Dezember','6. Januar','1. Advent'],a:1,e:'Der Nikolaustag ist am 6. Dezember.'},
+{q:'Was ist die Christmette?',o:['ein Weihnachtsmarkt','ein Gottesdienst an Heiligabend','ein Gebäck','ein Adventskalender'],a:1,e:'Die Christmette ist der Gottesdienst in der Heiligen Nacht.'},
+{q:'Was darfst du beim Weihnachtsbrief nicht?',o:['KI zur Recherche nutzen','Texte einfach abschreiben oder kopieren','Quellen angeben','eigene Erfahrungen beschreiben'],a:1,e:'Recherche ist erlaubt, aber alles muss in eigenen Worten formuliert sein.'},
+{q:'Wo stehen die Quellenangaben?',o:['gar nicht','am Anfang','am Ende des Briefes','in der Anrede'],a:2,e:'Die Quellen sind Pflicht und stehen am Ende des Briefes.'},
+{q:'Was gehört an den Anfang eines Briefes?',o:['die Grußformel','Ort, Datum und Anrede','die Quellen','das Fazit'],a:1,e:'Ort und Datum, dann die Anrede wie „Liebe Oma,“.'},
+{q:'Wer zieht am 6. Januar von Haus zu Haus?',o:['Nikoläuse','Sternsinger','Christkinder','Krampusse'],a:1,e:'Am Dreikönigstag ziehen Sternsinger umher und sammeln Spenden.'},
+{q:'Was bedeuten Feste für eine vielfältige Gesellschaft?',o:['nichts','Sie verbinden; wer die Feste anderer kennt und respektiert, versteht sie besser','Sie trennen Menschen','Nur eine Religion zählt'],a:1,e:'Feste geben Halt und verbinden. Respekt vor den Festen anderer ist gelebte Toleranz.'}
+]};
+
+/* ---------- Prüfung ---------- */
+const EXAM={min:60,A:[
+T.ethik.quiz[0],T.ethik.quiz[3],T.ethik.quiz[4],T.rta.quiz[1],T.rta.quiz[3],T.feedback.quiz[0],
+T.feedback.quiz[1],T.feedback.quiz[4],T.feste.quiz[0],T.feste.quiz[3]],
+B:[
+{q:'Definieren Sie in eigenen Worten die Begriffe Ethik, Moral, Wert und Norm.',p:4,
+ m:'<b>Ethik</b>: systematisches Nachdenken, was richtiges Handeln ist und warum. <b>Moral</b>: gewachsene Regeln und Gewohnheiten einer Gemeinschaft. <b>Wert</b>: Grundüberzeugung, die uns wichtig ist (z. B. Ehrlichkeit). <b>Norm</b>: konkrete Handlungsregel, die aus einem Wert entsteht (z. B. „Gefundenes wird abgegeben“). (je 1 Punkt)'},
+{q:'Sie finden ein Handy mit 50 Euro und Ausweis. Notieren Sie zwei Handlungsoptionen mit möglichen Folgen und den betroffenen Werten.',p:4,
+ m:'a) Abgeben im Fundbüro oder bei der Polizei: Besitzer bekommt alles zurück, evtl. Finderlohn, gutes Gewissen; Werte: Ehrlichkeit, Gerechtigkeit (2 Punkte). b) Geld behalten: Besitzer hat Schaden, strafbar, schlechtes Gewissen; Ehrlichkeit und Gerechtigkeit werden verletzt (2 Punkte).'},
+{q:'Erklären Sie, warum Respekt, Toleranz und Akzeptanz für die Zusammenarbeit in einem Betrieb besonders wichtig sind.',p:4,
+ m:'Im Betrieb arbeiten Menschen mit unterschiedlicher Erfahrung und Meinung zusammen. <b>Wenn</b> sie sich respektieren, trauen sich alle, Ideen und Probleme anzusprechen. <b>Dadurch</b> werden Fehler früher erkannt und Abläufe besser. Wer abgewertet wird, zieht sich zurück, <b>deshalb</b> gehen gute Ideen verloren (Ursache und Folge in Sätzen).'},
+{q:'Formulieren Sie ein Feedback an Herrn Wagner zu seiner ersten Reaktion auf Tims Vorschlag („Du bist erst seit ein paar Wochen hier. Wir machen das schon seit Jahren so.“). Beachten Sie die Feedbackregeln.',p:4,
+ m:'Zum Beispiel: „Herr Wagner, mir ist aufgefallen, dass Sie Tims Vorschlag zuerst abgelehnt haben, ohne ihn anzuhören. Bei mir kam das so an, als wären neue Ideen nicht erwünscht, und Tim hat danach nichts mehr gesagt. Ich fände es gut, wenn wir Vorschläge zuerst anhören und dann gemeinsam entscheiden.“ Punkte für: konkrete Beobachtung, Ich-Botschaft, keine Verallgemeinerung, Vorschlag, freundlicher Ton.'},
+{q:'Beschreiben Sie den Aufbau eines Weihnachtsbriefes für den Handlungsauftrag und nennen Sie zwei Regeln zur Recherche.',p:4,
+ m:'Aufbau: Ort und Datum, Anrede, Einleitung (worüber du schreibst), Hauptteil mit Bräuchen in Bayern/Franken und eigener Feier, Schluss mit persönlichem Fazit, Grußformel, Quellen (2 Punkte). Regeln: nichts abschreiben, alles in eigenen Worten; Quellen verpflichtend am Ende angeben (2 Punkte).'}
+]};
+const GRADES=[[92,'1 · sehr gut'],[81,'2 · gut'],[67,'3 · befriedigend'],[50,'4 · ausreichend'],[30,'5 · mangelhaft'],[0,'6 · ungenügend']];
+
+/* ---------- Spiele ---------- */
+const BINS=[['E','Ethik','nachdenken, was richtig ist','#12505f'],['M','Moral','gewachsene Regeln','#7a5ea8'],['W','Wert','Grundüberzeugung','#1d7a46'],['N','Norm','konkrete Regel','#f26b1d']];
+const SORT=[
+[['Ehrlichkeit','W'],['„Gefundenes wird abgegeben.“','N'],['Gründlich abwägen, ob man das Handy abgibt, und warum','E'],['Die Regeln und Gewohnheiten, die in unserem Dorf gelten','M'],['Gerechtigkeit','W'],['„Man lässt andere ausreden.“','N']],
+[['Fürsorge','W'],['„Pünktlich zur Schicht erscheinen.“','N'],['In einer Gemeinschaft ist es üblich, sich zur Begrüßung die Hand zu geben.','M'],['Fragen, welche Folgen eine Entscheidung für alle Beteiligten hat','E'],['Sicherheit','W'],['„Persönliche Schutzausrüstung tragen.“','N']],
+[['Freundschaft','W'],['Begründen, warum Wahrheit wichtiger ist als Rücksicht','E'],['„Niemanden wegen seiner Herkunft beleidigen.“','N'],['Was eine Gesellschaft über Generationen für anständig hält','M'],['Respekt','W'],['„Werkzeug nach der Arbeit aufräumen.“','N'],['Systematisch prüfen, ob eine Regel gut begründet ist','E'],['Toleranz','W']]];
+const SORTCFG={title:'Begriffe-Sortierer',levels:['Level 1: Das Handy-Dilemma','Level 2: Im Betrieb','Level 3: Gemischt, mit Zeitdruck (8 Sekunden pro Karte)'],
+ how:'Eine Karte kommt auf dem Band. Ist das Ethik, Moral, ein Wert oder eine Norm?',lost:'Keine Leben mehr. Lies in Thema 1 nach, wie Ethik, Moral, Werte und Normen zusammenhängen.',topic:'ethik',topicName:'Thema 1'};
+
+const OILS=[{id:'ich',n:'Ich-Botschaft statt Du-Vorwurf',k:'Ich-Botschaft',c:'#12505f'},{id:'kon',n:'Konkret beschreiben statt verallgemeinern',k:'Konkret beschreiben',c:'#7a5ea8'},
+{id:'aus',n:'Ausreden lassen und zuhören',k:'Ausreden lassen',c:'#1d7a46'},{id:'kil',n:'Keine Killerphrasen',k:'Keine Killerphrasen',c:'#b3261e'},
+{id:'pos',n:'Mit etwas Positivem beginnen',k:'Positiv beginnen',c:'#c77d16'},{id:'vor',n:'Vorschlag für die Zukunft machen',k:'Vorschlag machen',c:'#f26b1d'},
+{id:'rec',n:'Als Empfänger nicht rechtfertigen, sondern nachfragen',k:'Nicht rechtfertigen',c:'#5d97a6'}];
+const OILTASKS=[
+{t:'„Du bist erst seit ein paar Wochen hier. Wir machen das schon seit Jahren so.“',d:'Welche Regel wird hier verletzt?',ok:k=>k==='Keine Killerphrasen',w:'Das ist eine typische Killerphrase: Sie würgt die Idee ab, ohne auf die Sache einzugehen.'},
+{t:'„Du kommst immer zu spät und machst nie mit.“',d:'Welche Regel wird verletzt?',ok:k=>k==='Konkret beschreiben',w:'„Immer“ und „nie“ verallgemeinern. Besser: konkret sagen, was wann passiert ist.'},
+{t:'Lea will gerade ihre Idee erklären, da fällt ihr Kollege ihr ins Wort.',d:'Welche Regel wird verletzt?',ok:k=>k==='Ausreden lassen',w:'Erst ausreden lassen und zuhören, dann antworten.'},
+{t:'„Du hast das Teil völlig falsch angerissen!“',d:'Welche Regel würde das Gespräch verbessern?',ok:k=>k==='Ich-Botschaft',w:'Mit einer Ich-Botschaft greift man nicht an: „Mir ist aufgefallen, dass das Maß nicht passt.“'},
+{t:'Feedback zur Präsentation: „Die Folien waren zu voll, die Schrift zu klein, und du hast zu leise gesprochen.“',d:'Was fehlt am Anfang?',ok:k=>k==='Positiv beginnen',w:'Gutes Feedback beginnt mit etwas Positivem, z. B. „Dein Thema war spannend gewählt.“'},
+{t:'„Deine Arbeitsweise passt mir nicht.“ – und dann nichts mehr.',d:'Was fehlt diesem Feedback vor allem?',ok:k=>k==='Vorschlag machen'||k==='Konkret beschreiben',w:'Es fehlt ein Vorschlag, was besser laufen könnte (und eine konkrete Beobachtung).'},
+{t:'Tim bekommt Feedback und sagt sofort: „Das stimmt doch gar nicht, das lag an den anderen!“',d:'Welche Regel für den Empfänger verletzt er?',ok:k=>k==='Nicht rechtfertigen',w:'Wer Feedback bekommt, hört zu, fragt nach und rechtfertigt sich nicht sofort.'}];
+const OILCFG={title:'Regel-Detektiv',lost:'Keine Leben mehr. Schau dir in Thema 3 die Kommunikations- und Feedbackregeln an.',topic:'feedback',topicName:'Thema 3'};
+const MARK=[];
+
+/* ---------- Abzeichen ---------- */
+const BADGES=[['quiz-ethik','Ethik und Moral','Ethik · Thema 1','#12505f'],['quiz-rta','Respekt & Toleranz','Ethik · Thema 2','#1d7a46'],
+['quiz-feedback','Feedback-Profi','Ethik · Thema 3','#7a5ea8'],['quiz-feste','Feste & Traditionen','Ethik · Thema 4','#b3261e'],
+['spiel-sortieren','Begriffe-Profi','Ethik · Spiel','#c77d16'],['spiel-oel','Regel-Detektiv','Ethik · Spiel','#3d8a4f'],['pruefung','Prüfung bestanden','Ethik · Prüfung','#f26b1d']];
+function medal(k){
+ const m=BADGES.find(x=>x[0]===k),b=store.info(k),on=!!b,c=on?m[3]:'#9aa9ae',nm=on?(b.n||store.name()):'';
+ const long=m[1].length>15;
+ return `<svg class="medal${on?'':' off'}" viewBox="0 0 220 290" role="img" aria-label="Abzeichen ${esc(m[1])}${on?(nm?' für '+esc(nm):'')+(b.d?' am '+esc(b.d):''):', noch offen'}">
+ <path d="M72 160 L48 278 L82 262 L100 290 L112 172Z" fill="${c}" opacity=".8"/><path d="M148 160 L172 278 L138 262 L120 290 L108 172Z" fill="${c}" opacity=".8"/>
+ <circle cx="110" cy="110" r="100" fill="${c}"/><circle cx="110" cy="110" r="86" fill="#fff"/><circle cx="110" cy="110" r="79" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 5"/>
+ <text x="110" y="62" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#53656c">${esc(m[2])}</text>
+ <text x="110" y="98" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${long?21:26}" fill="#14232a"${long?' textLength="150" lengthAdjust="spacingAndGlyphs"':''}>${esc(m[1])}</text>
+ ${on?`<line x1="60" y1="110" x2="160" y2="110" stroke="${c}" stroke-width="2"/>
+ <text x="110" y="134" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="${nm.length>16?13:16}" fill="#14232a">${esc(nm||'Name fehlt')}</text>
+ <text x="110" y="155" text-anchor="middle" font-family="Barlow,sans-serif" font-size="13" fill="#53656c">${b.d?'am '+esc(b.d):''}${b.g?' · Note '+esc(String(b.g).split(' ')[0]):''}</text>`
+ :`<text x="110" y="140" text-anchor="middle" font-family="Barlow,sans-serif" font-size="14" fill="#53656c">noch offen</text>`}
+ </svg>`;
+}
+const bslot=k=>`<div class="bslot" data-k="${k}"></div>`;
+function fillSlots(root){
+ root.querySelectorAll('.bslot').forEach(el=>{
+  if(!store.name()){el.innerHTML=`<p><b>Geschafft!</b> Wie heißt du? Dein Name kommt auf das Abzeichen.</p><form><input aria-label="Dein Name" placeholder="Vor- und Nachname" maxlength="30" required><button class="btn">Abzeichen ausstellen</button></form>`;
+   el.querySelector('form').onsubmit=e=>{e.preventDefault();const v=el.querySelector('input').value.trim();if(v){store.setName(v);fillSlots(root)}};}
+  else el.innerHTML=medal(el.dataset.k)+'<p class="note">Mach einen Screenshot, wenn du es deiner Lehrkraft zeigen willst.</p>';
+ });
+}
+function medalSection(){
+ const nm=store.name(),n=BADGES.filter(([k])=>store.info(k)).length;
+ return `<section class="sec" id="abz"><div class="wrap"><h2>Meine Abzeichen · ${n} von ${BADGES.length}</h2>
+ <p class="lead">Für jedes abgeschlossene Modul bekommst du ein Abzeichen mit deinem Namen und dem Datum. Ein Thema ist abgeschlossen, wenn du das Quiz mit mindestens 80 % schaffst.</p>
+ <form class="namebox" id="nf" style="justify-content:flex-start"><label for="nm">Name auf den Abzeichen:</label><input id="nm" value="${esc(nm)}" placeholder="Vor- und Nachname" maxlength="30"><button class="btn ghost">Speichern</button></form>
+ <div class="medals">${BADGES.map(([k])=>`<button data-m="${k}" aria-label="Abzeichen groß anzeigen">${medal(k)}</button>`).join('')}</div>
+ <p class="note">Die Abzeichen werden nur in diesem Browser auf diesem Gerät gespeichert.</p></div></section>
+ <dialog class="big" id="dlg"><div id="dlgc"></div><div class="row"><button class="btn" id="dlgx">Schließen</button></div></dialog>`;
+}
+function bindMedals(){
+ const f=document.getElementById('nf');if(!f)return;
+ f.onsubmit=e=>{e.preventDefault();const v=document.getElementById('nm').value.trim();if(v){store.setName(v);viewStart();document.getElementById('abz').scrollIntoView()}};
+ const d=document.getElementById('dlg');document.getElementById('dlgx').onclick=()=>d.close();
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.getElementById('dlgc').innerHTML=medal(b.dataset.m);try{d.showModal()}catch(e){d.setAttribute('open','')}});
+}
+
+/* ---------- Ansichten ---------- */
+const app=document.getElementById('app');
+const topics=Object.keys(T);
+
+function lathe(){
+ const hs=[['ethik',330,40,'Ethik und Moral'],['rta',330,118,'Respekt, Toleranz, Akzeptanz'],['feedback',330,196,'Kommunikation und Feedback'],['feste',330,274,'Feste und Traditionen']];
+ return `<svg class="lathe" viewBox="0 0 640 380" role="img" aria-label="Waage mit Werten und Folgen, darunter zwei Sprechblasen für Ich-Botschaft und Feedback">
+ <rect x="0" y="0" width="640" height="380" fill="#0d3f4b" rx="14"/>
+ <g stroke="#0a2e37" stroke-width="2">
+ <rect x="157" y="70" width="10" height="150" fill="#c9d8dc"/><rect x="117" y="214" width="90" height="14" rx="4" fill="#5d97a6"/>
+ <g transform="rotate(-8 162 74)"><rect x="52" y="70" width="220" height="8" rx="4" fill="#e3ecee"/>
+ <line x1="62" y1="78" x2="42" y2="138" stroke="#e3ecee"/><line x1="62" y1="78" x2="102" y2="138" stroke="#e3ecee"/><path d="M32 138 h80 a40 16 0 0 1 -80 0z" fill="#f26b1d"/>
+ <line x1="262" y1="78" x2="242" y2="138" stroke="#e3ecee"/><line x1="262" y1="78" x2="282" y2="138" stroke="#e3ecee"/><path d="M222 138 h80 a40 16 0 0 1 -80 0z" fill="#3d8a4f"/></g>
+ <circle cx="162" cy="66" r="9" fill="#f3c44b"/>
+ </g>
+ <g font-family="Barlow,sans-serif" font-weight="700" font-size="14" fill="#ffffff"><text x="48" y="168">Werte</text><text x="238" y="140">Folgen</text></g>
+ <g><path d="M40 250 h150 a12 12 0 0 1 12 12 v40 a12 12 0 0 1 -12 12 h-110 l-20 18 v-18 h-20 a12 12 0 0 1 -12 -12 v-40 a12 12 0 0 1 12 -12z" fill="#ffffff"/>
+ <text x="52" y="278" font-family="Barlow,sans-serif" font-size="14" fill="#14232a">„Ich habe Bedenken,</text><text x="52" y="298" font-family="Barlow,sans-serif" font-size="14" fill="#14232a">weil …“</text>
+ <path d="M188 286 h126 a12 12 0 0 1 12 12 v34 a12 12 0 0 1 -12 12 h-14 v16 l-18 -16 h-94 a12 12 0 0 1 -12 -12 v-34 a12 12 0 0 1 12 -12z" fill="#f3e04b"/>
+ <text x="200" y="312" font-family="Barlow,sans-serif" font-size="14" fill="#14232a">„Gute Idee!</text><text x="200" y="332" font-family="Barlow,sans-serif" font-size="14" fill="#14232a">Mein Vorschlag …“</text></g>
+ ${hs.map(([id,x,y,l])=>{const w=l.length*8.4+44;return `<a class="hot" href="#${id}" aria-label="Thema ${l} öffnen"><rect x="${x}" y="${y}" width="${w}" height="32" rx="16" fill="#ffffff"/><text x="${x+14}" y="${y+21}" font-size="15" font-weight="700" fill="#12505f">${T[id].nr} · ${l}</text></a>`}).join('')}
+ </svg>`;
+}
+function topicCard(id){
+ const t=T[id],b=store.get();
+ return `<div class="card"><span class="num">Thema ${t.nr}</span><span class="k">${t.area}</span><h3>${t.title}</h3><p>${t.desc}</p>
+ <div class="tags"><span class="tag">Komplett</span><span class="tag">Kompakt</span><span class="tag ${b['quiz-'+id]?'got':''}">Quiz${b['quiz-'+id]?' · Abzeichen':''}</span></div>
+ <a class="btn" href="#${id}">Thema öffnen</a></div>`;
+}
+const GAMES=[['spiel-sortieren','Begriffe-Sortierer','Thema 1','Karten rollen über das Band. Ist das Ethik, Moral, ein Wert oder eine Norm? 3 Level, 3 Leben.'],
+['spiel-oel','Regel-Detektiv','Thema 3','Lies, was gesagt wird, und finde die Kommunikations- oder Feedbackregel, die verletzt wird.']];
+function gameCard([id,t,a,d]){const b=store.get();return `<div class="card"><span class="k">${a}</span><h3>${t}</h3><p>${d}</p><div class="tags"><span class="tag ${b[id]?'got':''}">${b[id]?'Abzeichen erhalten':'Abzeichen'}</span></div><a class="btn" href="#${id}">Spiel starten</a></div>`}
+
+function viewStart(){
+ const b=store.get(),n=BADGES.filter(([k])=>store.info(k)).length;
+ app.innerHTML=`<section class="hero"><div class="wrap">
+ <div><h1>Ethik: Werte, Respekt und Kommunikation</h1>
+ <p>Ethik an der Berufsschule: Ethik und Moral, Respekt und Toleranz, Feedback im Betrieb und Feste in einer vielfältigen Gesellschaft. Wähle ein Thema oben oder unten in der Liste. Jedes Thema hat eine Komplett-Version, eine Kompakt-Version und ein Quiz.</p>
+ <div class="meta"><div><b>4</b><span>Themen</span></div><div><b>2</b><span>Spiele</span></div><div><b>${n}/7</b><span>Abzeichen</span></div></div></div>
+ <div>${lathe()}</div></div></section>
+ <section class="sec"><div class="wrap"><h2>Themen</h2><p class="lead">In der Reihenfolge des Unterrichts.</p><div class="grid">${topics.map(topicCard).join('')}</div></div></section>
+ <section class="sec" style="background:var(--pet2)"><div class="wrap"><h2>Prüfungssimulation</h2><p class="lead">60 Minuten, gebundene und ungebundene Aufgaben, Note nach IHK-Schlüssel.</p>
+ <div class="grid"><div class="card"><span class="k">Alle vier Themen</span><h3>Übung im Prüfungsformat</h3><p>Teil A: 10 Aufgaben mit einer richtigen Antwort (je 2 Punkte). Teil B: 5 Aufgaben mit eigener Antwort, die du danach mit der Musterlösung bewertest (je 4 Punkte).</p><div class="tags"><span class="tag">60 min</span><span class="tag">40 Punkte</span><span class="tag ${b.pruefung?'got':''}">${store.info('pruefung')?'Bestnote: '+esc(store.info('pruefung').g||''):'Note'}</span></div><a class="btn" href="#pruefung">Prüfung starten</a></div></div></div></section>
+ <section class="sec"><div class="wrap"><h2>Spiele</h2><p class="lead">Üben mit Tempo. Jedes Spiel gehört zu einem Thema.</p><div class="grid">${GAMES.map(gameCard).join('')}</div></div></section>`+medalSection();
+ bindMedals();
+}
+function viewSpiele(){app.innerHTML=`<section class="sec"><div class="wrap"><h2>Spiele</h2><p class="lead">Jedes Spiel gehört zu einem Thema.</p><div class="grid">${GAMES.map(gameCard).join('')}</div></div></section>`}
+
+function viewTopic(id){
+ const t=T[id];
+ app.innerHTML=`<div class="tbar"><div class="wrap"><div class="crumb"><a href="#start">Übersicht</a> · Thema ${t.nr}</div><h1>${t.title}</h1><div class="crumb">${t.area}</div>
+ <div class="tabs" role="tablist"><button data-tab="komplett" class="on">Komplett</button><button data-tab="kompakt">Kompakt</button><button data-tab="quiz">Quiz</button></div></div></div>
+ <div class="wrap"><div id="pane"></div></div>`;
+ const pane=document.getElementById('pane');
+ const show=tab=>{app.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  if(tab==='quiz')runQuiz(pane,t.quiz,'quiz-'+id,t.title);else pane.innerHTML=`<div class="doc">${t[tab]}${tab==='kompakt'?'<p><button class="btn" data-go="quiz">Jetzt das Quiz</button></p>':'<p><button class="btn" data-go="kompakt">Zur Kompakt-Version</button> <button class="btn ghost" data-go="quiz">Zum Quiz</button></p>'}</div>`;
+  pane.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);window.scrollTo(0,0)});};
+ app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+ show('komplett');
+}
+
+function runQuiz(el,qs,key,title){
+ qs=shuffle(qs);let i=0,score=0;
+ const step=()=>{
+  if(i>=qs.length){const p=Math.round(score/qs.length*100),pass=p>=80;if(pass)store.earn(key);
+   el.innerHTML=`<div class="quiz"><div class="result"><div class="big">${score} / ${qs.length}</div><p>${p} % richtig</p>${pass?`${bslot(key)}`:'<p>Für das Abzeichen brauchst du 80 %. Lies die Kompakt-Version und versuch es nochmal.</p>'}<div class="row"><button class="btn" id="again">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div></div>`;
+   fillSlots(el);el.querySelector('#again').onclick=()=>runQuiz(el,qs,key,title);return}
+  const q=qs[i];
+  el.innerHTML=`<div class="quiz"><div class="qhead"><span>Frage ${i+1} von ${qs.length}</span><span>${score} richtig</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+  <p class="qq">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${j+1} · ${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+   const j=+b.dataset.j,ok=j===q.a;if(ok)score++;
+   el.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('r')});if(!ok)b.classList.add('w');
+   el.querySelector('#fb').innerHTML=`<div class="expl"><b class="${ok?'r':'w'}">${ok?'Richtig.':'Nicht ganz.'}</b> ${esc(q.e)}</div><p><button class="btn" id="next">${i+1<qs.length?'Weiter':'Ergebnis'}</button></p>`;
+   const n=el.querySelector('#next');n.focus();n.onclick=()=>{i++;step()};});
+ };step();
+}
+
+/* ---------- Prüfung ---------- */
+let examTimer=null,blitzTimer=null;
+function viewExam(){
+ clearInterval(examTimer);
+ app.innerHTML=`<div class="wrap"><div class="exam"><div class="crumb"><a href="#start">Übersicht</a> · Prüfungssimulation</div><h1>Übung im Prüfungsformat · Ethik</h1>
+ <p>Fragen im Stil von Prüfungen im Betrieb. <b>Teil A</b>: Nur eine Antwort ist richtig (je 2 Punkte). <b>Teil B</b>: Antworte in den Feldern. Nach der Abgabe siehst du die Musterlösung und vergibst deine Punkte selbst. Hilfsmittel: keine. Zeit: ${EXAM.min} Minuten, gesamt 40 Punkte.</p>
+ <div class="box">Tipp: Markiere bei jeder Frage zuerst den Operator. Er sagt dir, was und wie viel du schreiben musst.</div>
+ <button class="btn" id="go">Prüfung starten</button></div></div>`;
+ document.getElementById('go').onclick=startExam;
+}
+function startExam(){
+ const A=EXAM.A,B=EXAM.B;let left=EXAM.min*60,done=false;
+ app.innerHTML=`<div class="wrap"><div class="exam"><div class="exhead"><b>Prüfung Ethik</b><span class="timer" id="tm"></span><button class="btn" id="sub">Abgeben</button></div>
+ <h2>Teil A · gebundene Aufgaben</h2>${A.map((q,i)=>`<div class="task" id="a${i}"><div class="tn">A${i+1} · 2 Punkte</div><div>${esc(q.q)}</div><ol>${q.o.map((o,j)=>`<li><label data-j="${j}"><input type="radio" name="a${i}" value="${j}">${j+1} · ${esc(o)}</label></li>`).join('')}</ol></div>`).join('')}
+ <h2>Teil B · ungebundene Aufgaben</h2>${B.map((q,i)=>`<div class="task" id="b${i}"><div class="tn">U${i+1} · ${q.p} Punkte</div><div>${esc(q.q)}</div><textarea aria-label="Antwort U${i+1}"></textarea><div class="mlw"></div></div>`).join('')}
+ <div id="res"></div></div></div>`;
+ const tm=document.getElementById('tm');
+ const tick=()=>{tm.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');tm.classList.toggle('low',left<300);if(left--<=0)finish()};
+ tick();examTimer=setInterval(tick,1000);
+ const bpts=B.map(()=>null);
+ const finish=()=>{if(done)return;done=true;clearInterval(examTimer);tm.textContent='abgegeben';document.getElementById('sub').remove();
+  let pa=0;A.forEach((q,i)=>{const t=document.getElementById('a'+i),s=t.querySelector('input:checked');t.classList.add('r');t.querySelectorAll('input').forEach(x=>x.disabled=true);
+   t.querySelectorAll('label').forEach(l=>{if(+l.dataset.j===q.a)l.classList.add('c');else if(s&&+s.value===+l.dataset.j)l.classList.add('x')});
+   if(s&&+s.value===q.a)pa+=2;t.insertAdjacentHTML('beforeend',`<div class="ml">${esc(q.e)}</div>`)});
+  B.forEach((q,i)=>{const t=document.getElementById('b'+i);t.querySelector('textarea').readOnly=true;
+   t.querySelector('.mlw').innerHTML=`<div class="ml"><b>Musterlösung:</b> ${q.m}</div><div class="pts">Deine Punkte: ${Array.from({length:q.p+1},(_,k)=>`<button data-k="${k}">${k}</button>`).join('')}</div>`;
+   t.querySelectorAll('.pts button').forEach(b=>b.onclick=()=>{bpts[i]=+b.dataset.k;t.querySelectorAll('.pts button').forEach(x=>x.classList.toggle('on',x===b));calc()})});
+  const res=document.getElementById('res');
+  const calc=()=>{const open=bpts.filter(x=>x===null).length,pb=bpts.reduce((s,x)=>s+(x||0),0),tot=pa+pb,pct=tot/40*100,g=GRADES.find(([m])=>pct>=m)[1];
+   const passed=!open&&pct>=50;if(passed){const prev=store.info('pruefung');if(!prev||!prev.g||+String(prev.g)[0]>+g[0])store.earn('pruefung',{g,better:true})}
+   res.innerHTML=`<div class="task" style="text-align:center"><h2>Ergebnis</h2><p>Teil A: <b>${pa} / 20</b> · Teil B: <b>${pb} / 20</b>${open?` (noch ${open} Aufgabe${open>1?'n':''} bewerten)`:''}</p><div class="result" style="padding:0"><div class="big">${tot} / 40</div><p>${de(pct,0)} % · Note <b>${g}</b></p></div>
+   ${passed?bslot('pruefung'):(!open?'<p>Ab Note 4 (50 %) gibt es das Abzeichen.</p>':'')}<table class="gradetbl"><tr><th>Punkte in %</th><th>Note</th></tr>${GRADES.map(([m,n],k)=>`<tr><td>${k?`${m} bis unter ${GRADES[k-1][0]}`:'100 bis 92'}</td><td>${n}</td></tr>`).join('')}</table>
+   <div class="row"><button class="btn" id="re">Neuer Versuch</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;
+   fillSlots(res);document.getElementById('re').onclick=viewExam};
+  calc();document.getElementById('a0').scrollIntoView({behavior:'smooth'});};
+ document.getElementById('sub').onclick=()=>{const miss=A.filter((_,i)=>!document.querySelector(`input[name=a${i}]:checked`)).length;
+  if(miss&&!document.getElementById('warn')){document.querySelector('.exhead').insertAdjacentHTML('afterend',`<div class="box" id="warn">Noch ${miss} Aufgabe${miss>1?'n':''} in Teil A offen. Nochmal auf „Abgeben“ tippen, um trotzdem abzugeben.</div>`);return}
+  finish()};
+}
+
+/* ---------- Spiel: Sortieren ---------- */
+function viewSort(){
+ let lvl=0,lives=3,pts=0,queue=[],cur=null,timer=null,left=0;
+ const hud=()=>`<div class="ghud"><span>Level <b>${lvl+1}</b>/3</span><span>Punkte <b>${pts}</b></span>${lvl===2?`<span>Zeit <b id="tl">${left}</b> s</span>`:''}<span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>`;
+ const intro=()=>{clearInterval(timer);const txt=SORTCFG.levels[lvl];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${SORTCFG.title}</h1>${hud()}<div class="station"><h3>${txt}</h3><p>${SORTCFG.how}</p><button class="btn" id="st">Los geht's</button></div></div></div>`;
+  document.getElementById('st').onclick=()=>{queue=shuffle(SORT[lvl]);next()}};
+ const next=()=>{clearInterval(timer);
+  if(lives<=0){app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div><p>${SORTCFG.lost}</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${SORTCFG.topic}">Zu ${SORTCFG.topicName}</a></div></div>`;document.getElementById('rs').onclick=viewSort;return}
+  if(!queue.length){lvl++;if(lvl>2){store.earn('spiel-sortieren');app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div>${bslot('spiel-sortieren')}<p>Alle drei Level geschafft.</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;fillSlots(app);document.getElementById('rs').onclick=viewSort;return}intro();return}
+  cur=queue.shift();left=8;
+  app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1>${hud()}<div class="belt run"><div class="part">${esc(cur[0])}</div></div><div class="bins">${BINS.map(([k,n,s,c])=>`<button data-k="${k}" style="--c:${c}">${n}<small>${s}</small></button>`).join('')}</div><div class="flash" id="fl" aria-live="polite"></div>`;
+  app.querySelectorAll('.bins button').forEach(b=>b.onclick=()=>answer(b.dataset.k));
+  if(lvl===2)timer=setInterval(()=>{left--;const e=document.getElementById('tl');if(e)e.textContent=left;if(left<=0)answer(null)},1000);
+ };
+ const answer=k=>{clearInterval(timer);const ok=k===cur[1],right=BINS.find(b=>b[0]===cur[1])[1];
+  if(ok)pts+=lvl===2?10+left:10;else lives--;
+  app.querySelectorAll('.bins button').forEach(b=>b.disabled=true);
+  const fl=document.getElementById('fl');fl.style.color=ok?'var(--ok)':'var(--bad)';fl.textContent=ok?'Richtig: '+right:(k?'Falsch. ':'Zu langsam. ')+'Richtig wäre: '+right;
+  setTimeout(next,ok?700:1800)};
+ intro();
+}
+
+/* ---------- Spiel: Ölregal ---------- */
+function viewOil(){
+ let i=0,lives=3,pts=0;const tasks=OILTASKS.slice(0,2).concat(shuffle(OILTASKS.slice(2)));
+ const draw=(msg='')=>{
+  if(lives<=0||i>=tasks.length){const win=lives>0;if(win)store.earn('spiel-oel');
+   app.innerHTML=`<div class="wrap"><div class="game"><h1>${OILCFG.title}</h1><div class="result"><div class="big">${pts} / ${tasks.length}</div>${win?bslot('spiel-oel'):`<p>${OILCFG.lost}</p>`}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${OILCFG.topic}">Zu ${OILCFG.topicName}</a></div></div></div></div>`;
+   fillSlots(app);document.getElementById('rs').onclick=viewOil;return}
+  const t=tasks[i];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${OILCFG.title}</h1>
+  <div class="ghud"><span>Auftrag <b>${i+1}</b>/${tasks.length}</span><span>Richtig <b>${pts}</b></span><span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>
+  <div class="station"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></div>
+  <div class="shelf">${OILS.map(o=>`<button class="can" data-id="${o.id}" style="--cc:${o.c}"><i></i><b>${esc(o.n)}</b><small>${esc(o.k)}</small></button>`).join('')}</div>
+  <div class="flash" id="fl" aria-live="polite">${msg}</div></div></div>`;
+  app.querySelectorAll('.can').forEach(b=>b.onclick=()=>{const o=OILS.find(x=>x.id===b.dataset.id);app.querySelectorAll('.can').forEach(x=>x.disabled=true);
+   const fl=document.getElementById('fl');
+   if(t.ok(o.k)){pts++;fl.style.color='var(--ok)';fl.textContent='Richtig: '+o.k+' passt.'}else{lives--;fl.style.color='var(--bad)';fl.textContent=o.k+' passt nicht. '+t.w}
+   i++;setTimeout(()=>draw(),t.ok(o.k)?900:2400)});
+ };draw();
+}
+
+/* ---------- Spiel: Markier-Profi ---------- */
+function viewMark(){
+ const norm=w=>w.replace(/[.,:;!?„“"()]/g,'');
+ let rounds=shuffle(MARK),i=0,lives=3,pts=0;
+ const draw=()=>{
+  if(lives<=0||i>=rounds.length){const win=lives>0;if(win)store.earn('spiel-markieren');
+   app.innerHTML=`<div class="wrap"><div class="game"><h1>Markier-Profi</h1><div class="result"><div class="big">${pts} / ${rounds.length}</div>${win?bslot('spiel-markieren'):'<p>Keine Leben mehr. Lies in Thema 2 die Markierungsregeln nach.</p>'}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#markieren">Zu Thema 2</a></div></div></div></div>`;
+   fillSlots(app);document.getElementById('rs').onclick=viewMark;return}
+  const r=rounds[i],words=r.s.split(' ');
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Markier-Profi</h1>
+  <div class="ghud"><span>Satz <b>${i+1}</b>/${rounds.length}</span><span>Richtig <b>${pts}</b></span><span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>
+  <div class="station"><h3>${esc(r.q)}</h3><p>Tippe die Schlüsselwörter an, die du gelb markieren würdest. Nur Einzelwörter, so wenige wie möglich.</p>
+  <p class="mk">${words.map((w,k)=>`<button data-k="${k}">${esc(w)}</button>`).join(' ')}</p>
+  <button class="btn" id="ck">Prüfen</button><div class="flash" id="fl" style="text-align:left" aria-live="polite"></div></div></div></div>`;
+  const sel=new Set();
+  app.querySelectorAll('.mk button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('on')});
+  document.getElementById('ck').onclick=()=>{
+   const picked=[...sel].map(k=>norm(words[k])),hit=r.t.filter(t=>picked.includes(t)).length,extra=picked.filter(p=>!r.t.includes(p)).length;
+   const ok=hit===r.t.length&&extra<=1,fl=document.getElementById('fl');
+   app.querySelectorAll('.mk button').forEach(b=>{b.disabled=true;if(r.t.includes(norm(words[+b.dataset.k])))b.classList.add('t')});
+   document.getElementById('ck').remove();
+   if(ok){pts++;fl.style.color='var(--ok)';fl.textContent=extra?'Richtig, nur ein Wort zu viel. Sparsam bleiben!':'Perfekt markiert!'}
+   else{lives--;fl.style.color='var(--bad)';fl.textContent=(hit<r.t.length?'Es fehlen Schlüsselwörter. ':'')+(extra>1?'Zu viel markiert. ':'')+'Richtig wären: '+r.t.join(', ')}
+   fl.insertAdjacentHTML('afterend','<p><button class="btn" id="nx">Weiter</button></p>');document.getElementById('nx').onclick=()=>{i++;draw()};document.getElementById('nx').focus()};
+ };
+ draw();
+}
+
+/* ---------- Router ---------- */
+const routes={abzeichen:()=>{viewStart();requestAnimationFrame(()=>document.getElementById('abz').scrollIntoView())},start:viewStart,spiele:viewSpiele,pruefung:viewExam,'spiel-sortieren':viewSort,'spiel-oel':viewOil};
+function route(){
+ clearInterval(examTimer);clearInterval(blitzTimer);
+ const h=location.hash.slice(1)||'start';
+ if(T[h])viewTopic(h);else(routes[h]||viewStart)();
+ document.querySelectorAll('#topnav a').forEach(a=>a.classList.toggle('on',a.dataset.r===h||(a.dataset.r==='spiele'&&h.startsWith('spiel'))));
+ if(h!=='abzeichen')window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

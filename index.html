@@ -72,7 +72,10 @@ const F=[
   topics:['Grundmaßnahmen nach DIN 31051','Schmierstoffe nach DIN 51502','Reibung','Verschleiß und Drehzahl'],extra:'Prüfungssimulation · 3 Spiele'},
  {id:'deutsch',href:'deutsch/',area:'Allgemeinbildung',title:'Deutsch',c:'#b3261e',key:'deutsch-badges',total:8,
   desc:'Lesen und Texte erschließen: markieren, Operatoren verstehen, zusammenfassen.',
-  topics:['Warum Deutsch an der Berufsschule?','Texte markieren','Operatoren','Fachtexte zusammenfassen'],extra:'Prüfungssimulation · 3 Spiele'}
+  topics:['Warum Deutsch an der Berufsschule?','Texte markieren','Operatoren','Fachtexte zusammenfassen'],extra:'Prüfungssimulation · 3 Spiele'},
+ {id:'ethik',href:'ethik/',area:'Allgemeinbildung',title:'Ethik',c:'#1d7a46',key:'ethik-badges',total:7,
+  desc:'Werte, Respekt und Kommunikation im Betrieb und in einer vielfältigen Gesellschaft.',
+  topics:['Ethik und Moral','Respekt, Toleranz und Akzeptanz','Kommunikations- und Feedbackregeln','Feste und Traditionen'],extra:'Prüfungssimulation · 2 Spiele'}
 ];
 const got=k=>{try{const b=JSON.parse(localStorage.getItem(k)||'{}');return Object.keys(b).filter(x=>b[x]).length}catch(e){return 0}};
 let sum=0;
