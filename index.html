@@ -84,7 +84,10 @@ const F=[
   topics:['Ethik und Moral','Respekt, Toleranz und Akzeptanz','Kommunikations- und Feedbackregeln','Feste und Traditionen'],extra:'Prüfungssimulation · 2 Spiele'},
  {id:'fachpraxis',href:'fachpraxis/',area:'Fachpraktischer Lernanteil',title:'Fachpraxis',c:'#c77d16',key:'fachpraxis-badges',total:7,
   desc:'Mit dem Messschieber prüfen, Zeichnungen lesen und die Modell-Dampflok bauen.',
-  topics:['Der Messschieber','Technische Zeichnungen lesen','Projekt Modell-Dampflok'],extra:'Prüfungssimulation · 3 Spiele mit Nonius-Trainer'}
+  topics:['Der Messschieber','Technische Zeichnungen lesen','Projekt Modell-Dampflok'],extra:'Prüfungssimulation · 3 Spiele mit Nonius-Trainer'},
+ {id:'pug',href:'pug/',area:'Allgemeinbildung',title:'Politik und Gesellschaft',c:'#3d8a4f',key:'pug-badges',total:8,
+  desc:'Duales System, Ausbildungsvertrag, Rechte und Pflichten und Jugendarbeitsschutz.',
+  topics:['Das duale Ausbildungssystem','Der Ausbildungsvertrag','Rechte und Pflichten (BBiG)','Jugendarbeitsschutzgesetz'],extra:'Prüfungssimulation · 3 Spiele'}
 ];
 const got=k=>{try{const b=JSON.parse(localStorage.getItem(k)||'{}');return Object.keys(b).filter(x=>b[x]).length}catch(e){return 0}};
 let sum=0;
