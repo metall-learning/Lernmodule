@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernmodule Deutsch</title>
+<meta name="claude:search" content="Interaktive Lernmodule für Deutsch an der Berufsschule: warum Deutsch, Texte markieren, Operatoren und Fachtexte zusammenfassen. Jedes Thema mit Komplett- und Kompakt-Version und Quiz, dazu Prüfungssimulation, drei Lernspiele und Abzeichen. Design mit einem markierten Arbeitsblatt und Textmarker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f4,#0e1a1e);--card:light-dark(#ffffff,#16262c);--ink:light-dark(#14232a,#e7eef0);--mute:light-dark(#53656c,#9db2b9);--line:light-dark(#d9dfdf,#2a3d44);--pet:#12505f;--pet2:light-dark(#e3eef0,#1b3a43);--acc:#f26b1d;--ok:light-dark(#1d7a46,#5fd18f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--pet);background:var(--pet);color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--pet);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+header.top .logo{font:700 22px "Barlow Condensed",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+header.top .logo i{display:inline-block;width:26px;height:26px;border-radius:6px;background:var(--acc)}
+header.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+header.top nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+header.top nav a:hover,header.top nav a.on{background:rgba(255,255,255,.14)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../"><i></i>Lernmodule</a>
+  <nav id="topnav">
+    <a href="../">Alle Fächer</a>
+    <a href="#start" data-r="start">Deutsch</a>
+    <a href="#pruefung" data-r="pruefung">Prüfung</a>
+    <a href="#spiele" data-r="spiele">Spiele</a>
+    <a href="#abzeichen" data-r="abzeichen">Abzeichen</a>
+  </nav>
+</div></header>
+
+<main id="app"></main>
+
+<style>
+.hero{background:var(--pet);color:#fff;padding:26px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:center}
+.hero p{font-size:18px;max-width:34em;color:#d8e8ec}
+.hero .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.hero .meta b{display:block;font:700 34px "Barlow Condensed",sans-serif;color:var(--acc)}
+.hero .meta span{font-size:14px;color:#cfe1e6}
+.lathe{width:100%;height:auto;display:block}
+.lathe .hot{cursor:pointer}
+.lathe .hot:hover rect,.lathe .hot:focus rect{fill:var(--acc)}
+.lathe text{font-family:Barlow,sans-serif}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.sec{padding:34px 0}
+.sec h2{margin-bottom:6px}.sec .lead{color:var(--mute);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .k{font-size:13px;color:var(--mute);font-weight:600}
+.card h3{margin:0}
+.card p{margin:0;color:var(--mute);flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--pet2);color:var(--ink)}
+.tag.got{background:var(--acc);color:#fff}
+.card .btn{align-self:flex-start;margin-top:6px}
+.num{font:700 15px "Barlow Condensed",sans-serif;color:#fff;background:var(--acc);border-radius:6px;padding:1px 8px;align-self:flex-start}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
+</style>
+
+<style>
+.tbar{background:var(--card);border-bottom:1px solid var(--line)}
+.tbar .wrap{padding-top:18px}
+.crumb{font-size:14px;color:var(--mute)}
+.crumb a{font-weight:600}
+.tabs{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 16px;min-height:44px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.doc{max-width:820px;padding:26px 0 50px}
+.doc h3{margin-top:28px;font-size:26px}
+.doc p,.doc li{max-width:68ch}
+.doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--pet2)}
+.box{border-left:5px solid var(--acc);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0}
+.box.p{border-color:var(--pet)}
+.formula{font:700 clamp(30px,5vw,44px) "Barlow Condensed",sans-serif;text-align:center;padding:18px;border:2px solid var(--ink);border-radius:12px;margin:14px 0;background:var(--card)}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.four div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,var(--pet));border-radius:10px;padding:12px}
+.four b{font:700 22px "Barlow Condensed",sans-serif;display:block}
+.four small{color:var(--mute);display:block}
+.scheme{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.scheme div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.scheme dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 8px;margin:6px 0 0;font-size:15px}
+.scheme dt{color:var(--mute)}.scheme dd{margin:0}
+.kz{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.kz span{font:700 30px "Barlow Condensed",sans-serif;min-width:52px;text-align:center;padding:6px 10px;border-radius:8px;color:#fff;background:var(--pet)}
+.kz span:nth-child(2),.kz span:nth-child(3){background:var(--acc)}
+.kz span:last-child{background:var(--ink);color:var(--bg)}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.doc table{font-size:14px}}
+</style>
+
+<style>
+.quiz{max-width:760px;padding:26px 0 50px}
+.qhead{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-weight:600;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:8px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qq{font-size:20px;font-weight:600;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px 14px;min-height:48px}
+.opts button:hover:not(:disabled){border-color:var(--pet)}
+.opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.expl{margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--pet2)}
+.expl b.r{color:var(--ok)}.expl b.w{color:var(--bad)}
+.result{text-align:center;padding:30px 0}
+.result .big{font:700 64px "Barlow Condensed",sans-serif;color:var(--acc)}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.medal{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.medal.off{opacity:.45}
+.bslot{margin:14px auto;max-width:320px;text-align:center}
+.bslot .medal{max-width:260px}
+.bslot form,.namebox{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:10px}
+.bslot input,.namebox input{font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:220px}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:16px}
+.medals button{border:0;background:none;padding:6px;border-radius:12px;color:var(--ink)}
+.medals button:hover{background:var(--card)}
+dialog.big{border:0;border-radius:16px;padding:22px;background:var(--card);color:var(--ink);max-width:min(92vw,380px)}
+dialog.big::backdrop{background:rgba(0,0,0,.55)}
+dialog.big .medal{max-width:300px}
+</style>
+
+<style>
+.exam{max-width:860px;padding:26px 0 60px}
+.exhead{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font:700 30px "Barlow Condensed",sans-serif}
+.timer.low{color:var(--bad)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.task .tn{font:700 18px "Barlow Condensed",sans-serif;color:var(--acc)}
+.task ol{margin:8px 0 0;padding-left:0;list-style:none;display:grid;gap:6px}
+.task label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.task label input{width:20px;height:20px;margin-top:2px;flex:none}
+.task textarea{width:100%;min-height:110px;font:16px/1.5 Barlow,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.ml{margin-top:10px;padding:12px;border-radius:8px;background:var(--pet2)}
+.pts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.pts button{min-width:44px;min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.pts button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.task.r label.c{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.task.r label.x{border-color:var(--bad)}
+.gradetbl td,.gradetbl th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+.gradetbl{border-collapse:collapse;margin:10px auto}
+</style>
+
+<style>
+.game{max-width:900px;padding:22px 0 60px}
+.ghud{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--pet);color:#fff;border-radius:12px;padding:10px 16px}
+.ghud b{font:700 24px "Barlow Condensed",sans-serif}
+.lives span{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--acc);margin-right:4px}
+.lives span.off{background:rgba(255,255,255,.25)}
+.belt{position:relative;margin:18px 0;height:120px;border-radius:12px;background:repeating-linear-gradient(90deg,var(--line) 0 22px,transparent 22px 44px),var(--card);border:2px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.belt.run{animation:belt 1s linear infinite}
+@keyframes belt{to{background-position:44px 0,0 0}}
+.part{background:var(--card);border:3px solid var(--ink);border-radius:10px;padding:12px 18px;font-weight:700;font-size:18px;max-width:90%;text-align:center;box-shadow:0 6px 0 var(--line);animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bins button{min-height:84px;border-radius:12px;border:3px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--ink);font:700 22px "Barlow Condensed",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bins button small{font:500 13px Barlow,sans-serif;color:var(--mute)}
+.flash{min-height:28px;margin-top:10px;font-weight:600;text-align:center}
+.mk{line-height:2.6;font-size:19px}.mk button{border:0;background:var(--pet2);color:var(--ink);border-radius:6px;padding:6px 6px;min-height:40px;font:inherit}.mk button.on{background:#f3e04b;color:#14232a}.mk button.t{outline:3px solid var(--ok)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.can{border:2px solid var(--line);border-radius:12px 12px 8px 8px;background:var(--card);color:var(--ink);padding:12px 8px;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.can i{display:block;width:46px;height:54px;border-radius:6px 6px 4px 4px;background:var(--cc);position:relative}
+.can i::before{content:"";position:absolute;top:-8px;left:12px;width:14px;height:8px;background:var(--cc);border-radius:2px}
+.can b{font-size:15px}.can small{color:var(--mute);font-size:13px}
+.station{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.station h3{margin:0 0 6px}
+.drive{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.ctrl{display:grid;gap:10px;margin-top:10px}
+.ctrl input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.ctrl input[type=number]{font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:160px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.readout div{background:var(--pet2);border-radius:10px;padding:10px}
+.readout b{display:block;font:700 26px "Barlow Condensed",sans-serif}
+.readout small{color:var(--mute)}
+.wheel{transform-origin:center;transform-box:fill-box}
+.spin .wheel{animation:spin 1.2s linear infinite}
+.slip .wheel.m{animation:spin .4s linear infinite}
+.slip .wheel.g,.spin .wheel.g{animation:spin .8s linear infinite}
+.slip .slide{animation:slide .7s ease-in infinite}
+@keyframes slide{to{transform:translateX(-60px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+
+<footer><div class="wrap">Lernmodule für die Berufsschule · Deutsch · erstellt aus Unterrichtsmaterial der Klasse MGF 10a. Firmen und Personen in den Aufgaben sind fiktiv.<br><small>Erstellt von Bastian Peuntinger mit Claude</small></div></footer>
+
+<script>
+{
+/* ---------- Speicher (Abzeichen) ---------- */
+const store={get(){try{return JSON.parse(localStorage.getItem('deutsch-badges')||'{}')}catch(e){return {}}},
+  set(k,v){try{const b=store.get();b[k]=v;localStorage.setItem('deutsch-badges',JSON.stringify(b))}catch(e){}},
+  name(){try{return localStorage.getItem('lf4-name')||''}catch(e){return ''}},
+  setName(n){try{localStorage.setItem('lf4-name',n);const b=store.get();for(const k in b)if(b[k]&&!b[k].n)b[k].n=n;localStorage.setItem('deutsch-badges',JSON.stringify(b))}catch(e){}},
+  info(k){const v=store.get()[k];if(!v)return null;if(v===true)return {d:''};if(typeof v==='string')return {d:'',g:v};return v},
+  earn(k,extra){const old=store.info(k);if(old&&!(extra&&extra.better))return;const n=store.name();store.set(k,Object.assign({d:today()},n?{n}:{},extra&&extra.g?{g:extra.g}:{}))}};
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const de=(n,d=0)=>n.toLocaleString('de-DE',{maximumFractionDigits:d,minimumFractionDigits:0});
+
+/* ---------- Themen ---------- */
+const T={};
+
+T.warum={nr:1,title:'Warum Deutsch an der Berufsschule?',area:'Einführung · Meinung begründen',
+desc:'Fünf gute Gründe für Deutschunterricht in der Ausbildung, und wie du deine Meinung in einem Satz begründest.',
+komplett:`
+<p>Viele fragen sich: Warum noch Deutsch? Wir können uns doch verständigen. Der Text „Warum Deutschunterricht an der Berufsschule?“ nennt fünf Gründe, gerade in der Ausbildung weiter an der Sprache zu arbeiten.</p>
+<table><tr><th>Grund</th><th>Kern in eigenen Worten</th></tr>
+<tr><td><b>1 Lernen</b></td><td>Neues Wissen, z. B. wie man ein Gerät bedient, bekommen wir meist als Text oder mündliche Erklärung. Wer sprachlich geübt ist, versteht schneller und lernt leichter.</td></tr>
+<tr><td><b>2 Gedächtnis</b></td><td>Regeln, Vorschriften, Normen und Fachbegriffe speichern wir meist in sprachlicher Form. Sprachübungen trainieren also auch das Gedächtnis.</td></tr>
+<tr><td><b>3 Ausgleich zum Beruf</b></td><td>Bei lauter, schneller oder streng angeleiteter Arbeit wird wenig gesprochen. Dann verkümmern sprachliche Fähigkeiten und damit ein Teil der Lernfähigkeit. Der Deutschunterricht hält dagegen.</td></tr>
+<tr><td><b>4 Demokratie</b></td><td>Wer mitreden will, muss Nachrichten, Interviews und Diskussionen verstehen und die eigene Meinung ausdrücken können.</td></tr>
+<tr><td><b>5 Privatleben</b></td><td>Werbung, Kleingedrucktes in Verträgen und Leute, die mit Worten „bluffen“: Wer Sprache durchschaut, fällt seltener herein und kann Beziehungen besser pflegen.</td></tr></table>
+<div class="box"><b>Merke:</b> Sprache ist das Werkzeug zum Lernen, Behalten, Mitreden und Sich-Wehren. In der Ausbildung brauchst du es jeden Tag.</div>
+<h3>Meinung in einem Satz begründen</h3>
+<p>Eine Begründung besteht aus <b>Aussage + Grund</b>. Der Grund kommt oft nach <b>weil</b>, <b>da</b> oder <b>denn</b>.</p>
+<div class="box p"><b>Beispiel:</b> „Ich finde eine Ausbildung wichtig, <b>weil</b> ich dadurch praktische Erfahrungen sammle, meine Fähigkeiten verbessere und mir eine sichere berufliche Zukunft aufbauen kann.“</div>
+<h3>Eine Karikatur in einem Satz beschreiben</h3>
+<p>Bei einer Karikatur sagst du zuerst, <b>wer</b> was <b>tut</b>, und dann, <b>was</b> damit gemeint ist. Beispiel: Ein Ausbilder späht mit dem Fernglas, ein anderer jagt mit dem Kescher einem Schulabgänger hinterher. In einem Satz: „Die Ausbildungsbetriebe versuchen, die wenigen Schulabgänger für ihre Ausbildung einzufangen.“</p>`,
+kompakt:`
+<ul>
+<li><b>Lernen</b>: Wissen kommt als Text. Geübte Leser lernen schneller.</li>
+<li><b>Gedächtnis</b>: Regeln, Normen und Fachbegriffe speichern wir sprachlich.</li>
+<li><b>Ausgleich</b>: Im lauten, schnellen Berufsalltag wird wenig gesprochen. Ohne Übung verkümmert die Sprache.</li>
+<li><b>Demokratie</b>: Nachrichten verstehen und die eigene Meinung sagen.</li>
+<li><b>Privatleben</b>: Werbung, Verträge und „Bluffer“ durchschauen.</li>
+<li>Begründen = Aussage + Grund (weil, da, denn).</li>
+</ul>`,
+quiz:[
+{q:'Warum hilft Deutsch beim Lernen im Beruf?',o:['Weil man im Beruf viel schreibt','Weil neues Wissen meist als Text oder Erklärung kommt','Weil die Prüfung auf Deutsch ist','Weil man Gedichte lernen muss'],a:1,e:'Grund 1: Neues Wissen bekommen wir meist in sprachlicher Form. Wer geübt ist, versteht es schneller.'},
+{q:'Was hat Sprache mit dem Gedächtnis zu tun?',o:['Nichts','Regeln, Normen und Fachbegriffe speichern wir meist sprachlich','Man vergisst dann weniger Telefonnummern','Sprache schwächt das Gedächtnis'],a:1,e:'Grund 2: Was wir behalten, liegt meist als Sprache vor. Sprachübungen sind „Grundtraining“ fürs Gedächtnis.'},
+{q:'Warum kann die Arbeit sprachliche Fähigkeiten schwächen?',o:['Weil man zu viel redet','Weil bei Lärm, Tempo und Anweisungen wenig gesprochen wird','Weil es keine Pausen gibt','Weil Kollegen Dialekt sprechen'],a:1,e:'Grund 3: Wo kaum gesprochen wird, verkümmert die Sprache und damit ein Teil der Lernfähigkeit.'},
+{q:'Woraus besteht eine Begründung?',o:['nur aus einer Aussage','aus Aussage und Grund','aus einer Aufzählung','aus einer Frage'],a:1,e:'Begründen heißt: Aussage + Grund, oft verbunden mit weil, da oder denn.'},
+{q:'Welcher Satz ist eine Begründung?',o:['Ausbildung, Geld, Zukunft.','Ich mache eine Ausbildung.','Ich mache eine Ausbildung, weil ich praktisch arbeiten will.','Was ist eine Ausbildung?'],a:2,e:'Nur dieser Satz hat Aussage und Grund (nach „weil“).'},
+{q:'Welcher Grund für Deutsch betrifft das Privatleben?',o:['Werbung und Kleingedrucktes durchschauen','Normen lernen','Maschinen bedienen','Nachrichten verfolgen'],a:0,e:'Grund 5: Werbesprüche, Verträge und „Bluffer“ – Sprachverständnis schützt auch privat.'}
+]};
+
+T.markieren={nr:2,title:'Texte markieren',area:'Lesen und Texte erschließen',
+desc:'Sparsam und gezielt markieren: erst die Frage lesen, dann nur die Schlüsselbegriffe gelb, Nebeninfos dünn rot.',
+komplett:`
+<h3>Warum markieren?</h3>
+<p>Einen Text kann sich niemand vollständig merken. Markierte Wörter wirken wie <b>Schlüssel</b>: Sie öffnen die „Schubladen“ im Gedächtnis, in denen die Einzelheiten liegen. Beim Wiederholen liest du nur noch die markierten Stellen. Das klappt aber nur, wenn <b>wenig</b> markiert ist. Ist alles gelb, weiß das Auge nicht, wohin.</p>
+<h3>Die Markierungsregeln</h3>
+<p>Du brauchst Bleistift, gelben Textmarker und einen dünnen roten Stift.</p>
+<ol>
+<li><b>Überfliegen</b>: Text grob lesen, Überschrift ansehen. Worum geht es?</li>
+<li><b>Vormarkieren</b>: wichtige Stellen mit Bleistift dünn unterstreichen. Zu viel ist hier noch erlaubt.</li>
+<li><b>Schlüsselbegriffe</b>: nur die wichtigsten <b>Einzelwörter</b> gelb markieren.</li>
+<li><b>Nebeninformationen</b>: Zahlen, Beispiele oder Gründe dünn <b>rot</b> unterstreichen.</li>
+<li><b>Prüfen</b>: Nur die gelben Wörter lesen. Fällt dir der Inhalt wieder ein? Wenn nicht: nachbessern.</li>
+</ol>
+<div class="box"><b>Merke:</b> Sparsam markieren: nur Einzelwörter, keine ganzen Sätze, höchstens etwa jedes zehnte Wort. Nur eine Markerfarbe (gelb). Nebeninformationen dünn rot unterstreichen.</div>
+<p>Beispiel: „Sport stärkt das Herz, weil der Herzmuskel trainiert wird.“ Gelb: <mark>Sport</mark>, <mark>Herz</mark>. Rot unterstrichen: <u style="text-decoration-color:#b3261e">Herzmuskel trainiert</u> (der Grund).</p>
+<h3>Erst die Frage, dann der Text</h3>
+<p>Lies zuerst die Frage. Das Verb am Anfang heißt <b>Operator</b>. Es zeigt, wonach du im Text suchst.</p>
+<table><tr><th>Operator</th><th>Was wird verlangt?</th><th>Was markiere ich gelb?</th></tr>
+<tr><td>nennen</td><td>Begriffe ohne Erklärung aufzählen</td><td>nur die einzelnen Begriffe</td></tr>
+<tr><td>begründen</td><td>Gründe angeben, warum etwas so ist</td><td>den Grund, oft nach weil, da, denn</td></tr>
+<tr><td>erklären</td><td>verständlich machen, wie oder warum etwas passiert</td><td>Ursache und Folge, oft bei dadurch, deshalb, so</td></tr></table>
+<h3>Beispiel: Infowand „Energydrinks“</h3>
+<table class="stack"><thead><tr><th>Frage</th><th>Gelb markieren</th><th>Antwort für die Infowand</th></tr></thead><tbody>
+<tr><td>F1 Nennen Sie vier Nebenwirkungen von Energydrinks.</td><td>Herzrasen, Nervosität, Kopfschmerzen, Schlafstörungen</td><td>Herzrasen, Nervosität, Kopfschmerzen, Schlafstörungen</td></tr>
+<tr><td>F2 Begründen Sie, warum man Energydrinks nicht beim Sport oder mit Alkohol trinken sollte.</td><td>Sport, Alkohol, Herzrhythmusstörungen, Müdigkeit überdeckt</td><td>Man sollte sie nicht beim Sport oder mit Alkohol trinken, <b>weil</b> dann Herzrhythmusstörungen auftreten können. Außerdem unterschätzt man den Alkohol, <b>weil</b> das Koffein die Müdigkeit überdeckt.</td></tr>
+<tr><td>F3 Erklären Sie, warum für 60 kg schon zwei Dosen fast zu viel sind.</td><td>Jugendliche, 3 mg pro Kilogramm, 180 mg, zwei Dosen 160 mg</td><td>Jugendliche sollen höchstens 3 mg Koffein pro kg Körpergewicht aufnehmen, bei 60 kg also 180 mg. Zwei Dosen liefern schon 160 mg. <b>Dadurch</b> ist die Grenze mit einem Kaffee oder einer Cola dazu überschritten.</td></tr></tbody></table>
+<p><b>Leas oder Tims Markierung?</b> Besser ist die Markierung mit wenigen Einzelwörtern. Erstens findet das Auge die Schlüssel sofort. Zweitens zeigt eine sparsame Markierung, dass der Inhalt verstanden und das Wichtige ausgewählt wurde. Drittens kann man mit Einzelwörtern schneller wiederholen. Ganze gelbe Sätze helfen beim Wiederholen kaum.</p>
+<p><b>Kevin hat 80 von 320 Wörtern markiert</b>, also jedes vierte Wort. Die Regel sagt höchstens jedes zehnte, das wären etwa 32 Wörter. Seine Markierung ist zu viel und hilft beim Wiederholen kaum.</p>`,
+kompakt:`
+<ul>
+<li>Überfliegen → mit Bleistift vormarkieren → Schlüsselbegriffe gelb → Nebeninfos dünn rot → prüfen.</li>
+<li>Nur Einzelwörter, keine Sätze. Höchstens jedes zehnte Wort.</li>
+<li>Nur eine Markerfarbe: gelb. Zahlen, Beispiele, Gründe dünn rot unterstreichen.</li>
+<li>Erst die Frage lesen. Der Operator zeigt, was du suchst.</li>
+<li><b>nennen</b> → einzelne Begriffe · <b>begründen</b> → Grund nach weil, da, denn · <b>erklären</b> → Ursache und Folge (dadurch, deshalb)</li>
+<li>Test: Nur die gelben Wörter lesen. Fällt dir alles wieder ein?</li>
+</ul>`,
+quiz:[
+{q:'Wie viel solltest du höchstens markieren?',o:['ganze Absätze','etwa jedes zweite Wort','höchstens etwa jedes zehnte Wort','alles Wichtige, egal wie viel'],a:2,e:'Sparsam markieren: höchstens etwa jedes zehnte Wort, nur Einzelwörter.'},
+{q:'Was wird dünn rot unterstrichen?',o:['die Überschrift','Nebeninformationen wie Zahlen, Beispiele, Gründe','alle Verben','Fehler im Text'],a:1,e:'Schlüsselbegriffe gelb, Nebeninformationen dünn rot.'},
+{q:'Was machst du zuerst?',o:['alles gelb markieren','die Frage lesen und den Operator suchen','den Text abschreiben','die Nebeninfos rot unterstreichen'],a:1,e:'Erst die Frage, dann der Text. Der Operator zeigt, wonach du suchst.'},
+{q:'Frage: „Begründen Sie, warum ein Fahrradhelm wichtig ist.“ Was markierst du?',o:['einzelne Begriffe','Gründe nach weil, da, denn','Ursache und Folge'],a:1,e:'Begründen → nach dem Grund suchen, oft nach weil, da oder denn.'},
+{q:'Frage: „Erklären Sie, wie Karies entsteht.“ Was markierst du?',o:['einzelne Begriffe','Gründe nach weil','Ursache und Folge'],a:2,e:'Erklären → wie oder warum etwas passiert: Ursache und Folge (dadurch, deshalb, so).'},
+{q:'Frage: „Nennen Sie vier Nebenwirkungen von Energydrinks.“ Was ist richtig markiert?',o:['der ganze Absatz','Herzrasen, Nervosität, Kopfschmerzen, Schlafstörungen','Energydrinks','mehrere Dosen am Tag'],a:1,e:'Nennen → nur die vier einzelnen Begriffe.'},
+{q:'Kevin markiert 80 von 320 Wörtern. Wie beurteilst du das?',o:['genau richtig','zu wenig','zu viel, das ist jedes vierte Wort statt jedes zehnte','egal, Hauptsache gelb'],a:2,e:'320 : 80 = 4. Die Regel erlaubt etwa jedes zehnte Wort, also rund 32 Wörter.'},
+{q:'Warum funktioniert Markieren beim Wiederholen?',o:['Gelb ist eine schöne Farbe','Markierte Wörter sind Schlüssel, die die Einzelheiten im Gedächtnis öffnen','Weil man den Text dann nicht mehr lesen muss','Weil Lehrer das sehen wollen'],a:1,e:'Die Schlüsselwörter öffnen die „Schubladen“ im Gedächtnis – aber nur, wenn wenig markiert ist.'}
+]};
+
+T.operatoren={nr:3,title:'Operatoren',area:'Freigabetest Säulenbohrmaschine BM04',
+desc:'Der Operator bestimmt, was und wie viel du schreibst. Mit fünf Schritten zur Antwort, die volle Punkte bringt.',
+komplett:`
+<p>Im Betrieb und in Prüfungen bekommst du schriftliche Fragen. Das Verb, das sagt, was du tun sollst, heißt <b>Operator</b>. Er steht meist am Anfang: „Nennen Sie …“, „Beschreiben Sie …“. Wer ihn überliest, verliert Punkte, auch wenn er fachlich alles weiß. Manche Fragen enthalten zwei Operatoren – dann musst du beide Aufträge erledigen.</p>
+<h3>In fünf Schritten zur passenden Antwort</h3>
+<ol><li><b>Kern unterstreichen</b>: Worum geht es?</li><li><b>Operator gelb markieren</b>: Was soll ich tun?</li><li><b>Inhalt zuordnen</b>: Was genau und wie viel? Achte auf Zahlwörter wie „drei“ oder „in zwei Sätzen“.</li><li><b>Vergewissern</b>: Was verlangt der Operator? (Tabelle unten)</li><li><b>Antwort formulieren</b> mit den passenden Satzanfängen.</li></ol>
+<div class="box p"><b>Beispiel:</b> „Nennen Sie zwei Werkzeuge, die Sie zum Anreißen brauchen.“ → Kern: Werkzeuge zum Anreißen · Operator: nennen · Menge: zwei · nur Begriffe · Antwort: Reißnadel, Körner</div>
+<h3>Die sechs wichtigsten Operatoren</h3>
+<table class="stack"><thead><tr><th>Operator</th><th>Was wird verlangt?</th><th>Satzanfänge</th></tr></thead><tbody>
+<tr><td><b>nennen</b></td><td>Begriffe oder Fakten aufzählen, ohne Erklärung. Stichpunkte genügen.</td><td>Aufzählung mit Komma oder Spiegelstrich</td></tr>
+<tr><td><b>beschreiben</b></td><td>Gegenstand oder Ablauf genau und geordnet darstellen: wie, nicht warum. Ganze Sätze in der richtigen Reihenfolge.</td><td>Zuerst … · Dann … · Danach … · Zum Schluss …</td></tr>
+<tr><td><b>erklären</b></td><td>Verständlich machen, wie oder warum etwas passiert: Ursache und Folge.</td><td>Wenn …, dann … · Dadurch … · Deshalb …</td></tr>
+<tr><td><b>begründen</b></td><td>Den Grund für eine Aussage, Regel oder Entscheidung angeben: Aussage und Grund.</td><td>…, weil … · …, denn … · Der Grund dafür ist …</td></tr>
+<tr><td><b>vergleichen</b></td><td>Gemeinsamkeiten und Unterschiede nach Merkmalen. Eine Tabelle hilft.</td><td>Beide … · Im Gegensatz zu … · Während …, …</td></tr>
+<tr><td><b>zusammenfassen</b></td><td>Das Wichtigste kurz in eigenen Worten. Keine Nebensachen.</td><td>Insgesamt … · Kurz gesagt …</td></tr></tbody></table>
+<div class="box"><b>Merke:</b> Der Operator bestimmt Inhalt und Länge der Antwort. Auch die Punktzahl hilft: Für 4 Punkte reicht ein Wort nicht. Schreib in ganzen Sätzen, außer bei „nennen“.</div>
+<h3>Weitere Operatoren</h3>
+<table><tr><th>Operator</th><th>funktioniert wie</th></tr>
+<tr><td>angeben, aufzählen</td><td>nennen</td></tr><tr><td>darstellen</td><td>beschreiben</td></tr><tr><td>erläutern</td><td>erklären, zusätzlich mit Beispielen</td></tr>
+<tr><td>beurteilen, bewerten</td><td>eigene Meinung bilden und mit Gründen belegen</td></tr><tr><td>prüfen</td><td>mit Regeln oder Vorgaben vergleichen und feststellen, ob alles stimmt</td></tr></table>
+<h3>Fall: Tims Freigabetest an der BM04</h3>
+<p>Tim hat nur 13 von 28 Punkten, bestanden ist ab 19. „Fachlich hätte ich alles gewusst.“ Meister Brandls Randnotizen zeigen das Problem:</p>
+<table class="stack"><thead><tr><th>Operator</th><th>Tims Fehler</th><th>So passt es</th></tr></thead><tbody>
+<tr><td>beschreiben (Spannen im Schraubstock)</td><td>„Wie? Ablauf fehlt!“ Nur Stichwörter, keine Reihenfolge.</td><td>Zuerst lege ich das Werkstück in den Maschinenschraubstock. Dann ziehe ich es fest. Danach sichere ich den Schraubstock auf dem Bohrtisch. Zum Schluss ziehe ich den Schlüssel ab.</td></tr>
+<tr><td>begründen (Späne)</td><td>„Das ist keine Begründung!“ Nur eine Regel, kein Grund.</td><td>Ich darf Späne nicht mit der Hand entfernen, weil sie scharfkantig und heiß sind und ich mich schneiden kann. (Satzbau: „Ich darf …, weil …“)</td></tr>
+<tr><td>vergleichen (Schraubstock und Hand)</td><td>„Gemeinsamkeiten? Unterschiede?“ Nur eine Seite beschrieben.</td><td>Beide sollen das Werkstück in Position halten. Im Gegensatz zur Hand hält der Schraubstock das Werkstück fest und sicher, die Hände bleiben weit weg vom Bohrer, und wenn der Bohrer hakt, reißt es das Werkstück nicht mit.</td></tr>
+<tr><td>zusammenfassen und melden (Video, zwei Sätze)</td><td>Tim: „Bohrer klemmt, Maschine aus.“ Lea: eine halbe Seite mit Nebensachen.</td><td>Der Bohrer hat sich im Werkstück verklemmt und ist abgebrochen, die Maschine läuft weiter. Ich drücke sofort den NOT-HALT, sichere den Hauptschalter und melde den Vorfall Meister Brandl.</td></tr>
+<tr><td>nennen + begründen (stumpfer Bohrer)</td><td>„…, weil er stumpf ist“ ist kein echter Grund.</td><td>Drei Merkmale nennen, dann zum Beispiel: Ein stumpfer Bohrer muss getauscht werden, weil er mehr Kraft braucht, heiß wird und dadurch leichter verklemmt oder abbricht.</td></tr></tbody></table>
+<p class="note">Die Musterantworten habe ich aus der Situation und den Hilfen im Arbeitsblatt formuliert. Gleiche sie mit der Betriebsanweisung der BM04 ab.</p>
+<h3>Unklare Fragen eindeutig machen</h3>
+<p>„Was ist mit langen Haaren?“ → <b>Begründen</b> Sie, warum Sie an der Säulenbohrmaschine lange Haare zusammenbinden und eine Mütze oder ein Haarnetz tragen müssen. (4 Punkte: Regel + Grund, z. B. Haare können von der drehenden Spindel erfasst werden.)</p>
+<p>„Sicherung Schraubstock auf Bohrtisch?“ → <b>Beschreiben</b> Sie, wie Sie den Maschinenschraubstock auf dem Bohrtisch sichern. (4 Punkte: Ablauf in ganzen Sätzen und richtiger Reihenfolge.)</p>`,
+kompakt:`
+<ul>
+<li>Operator = das Verb, das sagt, was du tun sollst. Er bestimmt Inhalt und Länge.</li>
+<li>5 Schritte: Kern unterstreichen → Operator markieren → was und wie viel? → vergewissern → formulieren.</li>
+<li><b>nennen</b>: Stichpunkte, keine Erklärung.</li>
+<li><b>beschreiben</b>: wie, in Sätzen, richtige Reihenfolge (Zuerst … Dann … Zum Schluss …).</li>
+<li><b>erklären</b>: Ursache und Folge (Wenn …, dann … Dadurch …).</li>
+<li><b>begründen</b>: Aussage + Grund (…, weil …).</li>
+<li><b>vergleichen</b>: Gemeinsamkeiten und Unterschiede (Beide … Im Gegensatz zu …).</li>
+<li><b>zusammenfassen</b>: das Wichtigste kurz, eigene Worte (Insgesamt … Kurz gesagt …).</li>
+<li>Zwei Operatoren in einer Frage → beide erledigen. Zahlwörter beachten.</li>
+</ul>`,
+quiz:[
+{q:'Was ist ein Operator?',o:['der Prüfer','das Verb, das sagt, was du tun sollst','die Punktzahl','die Überschrift'],a:1,e:'Der Operator ist das Verb im Arbeitsauftrag: nennen, beschreiben, erklären …'},
+{q:'„Nennen Sie zwei Werkzeuge zum Anreißen.“ Welche Antwort passt?',o:['Reißnadel, Körner','Zuerst nehme ich die Reißnadel, dann …','Man braucht sie, weil man genau arbeiten muss.','Anreißen ist wichtig.'],a:0,e:'Nennen → nur Begriffe, keine Erklärung.'},
+{q:'Welche Satzanfänge passen zu „beschreiben“?',o:['…, weil …','Zuerst … Dann … Zum Schluss …','Beide … Im Gegensatz zu …','Insgesamt …'],a:1,e:'Beschreiben heißt Ablauf in der richtigen Reihenfolge.'},
+{q:'Welche Satzanfänge passen zu „erklären“?',o:['Wenn …, dann … Dadurch …','Erstens, zweitens …','Beide …','Kurz gesagt …'],a:0,e:'Erklären → Ursache und Folge.'},
+{q:'„Das ist keine Begründung!“ Was fehlt?',o:['die Reihenfolge','der Grund (…, weil …)','die Gemeinsamkeiten','eine Zeichnung'],a:1,e:'Begründen = Aussage + Grund.'},
+{q:'Was verlangt „vergleichen“?',o:['nur Unterschiede','Gemeinsamkeiten und Unterschiede nach Merkmalen','eine eigene Meinung','eine Aufzählung'],a:1,e:'Vergleichen: beides, am besten in einer Tabelle.'},
+{q:'Wie funktioniert „erläutern“?',o:['wie nennen','wie erklären, zusätzlich mit Beispielen','wie zusammenfassen','wie vergleichen'],a:1,e:'Erläutern = erklären plus Beispiele.'},
+{q:'Eine Frage hat zwei Operatoren. Was tust du?',o:['den ersten erledigen','den leichteren erledigen','beide Aufträge erledigen','nur den letzten'],a:2,e:'Zwei Operatoren = zwei Aufträge, beide bringen Punkte.'},
+{q:'Was verlangt „beurteilen“?',o:['eine eigene Meinung mit Gründen','eine Liste','einen Ablauf','eine Zusammenfassung'],a:0,e:'Beurteilen/bewerten: Meinung bilden und mit Gründen belegen.'}
+]};
+
+T.zusammenfassen={nr:4,title:'Fachtexte zusammenfassen',area:'Mitschrift, Lernzettel, Ausbildungsnachweis',
+desc:'Aus der Unterweisung einen guten Eintrag im Ausbildungsnachweis machen: Merkmale einer guten Zusammenfassung.',
+komplett:`
+<h3>Merkmale einer guten Zusammenfassung</h3>
+<table><tr><th>Merkmal</th><th>Was heißt das?</th></tr>
+<tr><td>Einleitungssatz mit Thema und Quelle</td><td>Worum geht es, und woher kommt es? (z. B. Unterweisung von Meister Brandl am 07.12.)</td></tr>
+<tr><td>Fachbegriffe richtig verwendet</td><td>Formschluss, Kraftschluss, Stoffschluss … und zwar richtig zugeordnet.</td></tr>
+<tr><td>in eigenen Worten</td><td>Nicht aus dem Fachbuch abschreiben, sondern selbst formulieren.</td></tr>
+<tr><td>sachlich, ohne Meinung</td><td>Keine Wertung wie „war langweilig“ oder „fand ich toll“.</td></tr>
+<tr><td>nur Kernaussagen, keine Beispiele</td><td>Das Wichtigste, ohne Nebensachen und Beispiele.</td></tr>
+<tr><td>höchstens 100 Wörter</td><td>kurz und knapp</td></tr></table>
+<h3>Von der Mitschrift zum Lernzettel</h3>
+<p>Tims Mitschrift von der Unterweisung „Fügeverfahren“ ist ein Wort-Durcheinander. Darin stehen wichtige Begriffe, aber auch Nebensachen und ein Fehler:</p>
+<ul>
+<li><b>Nebensachen, die nicht auf den Lernzettel gehören:</b> „Kaffeepause 9:30“, „Prüfung Teil 1 im Frühjahr“, „Kreissäge nur mit Schutzbrille!“ (wichtig, aber ein anderes Thema).</li>
+<li><b>Fehler:</b> „Kleben = kraftschlüssig“ ist falsch. Beim Kleben halten Adhäsion und Kohäsion: Das ist <b>stoffschlüssig</b>.</li>
+<li><b>Ordnung:</b> Eine Mindmap mit „Fügen = Teile verbinden, überträgt Kräfte und Drehmomente“ in der Mitte und den Ästen Formschluss (Passfeder, Bolzen, Stift, Keilwelle), Kraftschluss (Klemm- und Kegelverbindung, raue Flächen = mehr Reibung), Stoffschluss (Schweißen, Löten, Kleben), dazu fest/beweglich und lösbar/unlösbar.</li>
+</ul>
+<h3>Prüfung von Tims Eintrag im Ausbildungsnachweis</h3>
+<table><tr><th>Merkmal</th><th>erfüllt?</th><th>Begründung</th></tr>
+<tr><td>Fachbegriffe richtig verwendet</td><td>ja</td><td>Formschluss, Kraftschluss, Stoffschluss sind richtig erklärt.</td></tr>
+<tr><td>in eigenen Worten</td><td>nein</td><td>Der Text klingt wie aus dem Fachbuch abgeschrieben („Das Verbinden von Einzelteilen zu Funktionseinheiten …“).</td></tr>
+<tr><td>Einleitungssatz mit Thema und Quelle</td><td>nein</td><td>Es fehlt, wer die Unterweisung wann gehalten hat.</td></tr>
+<tr><td>sachlich, ohne Meinung</td><td>ja</td><td>keine Wertung</td></tr>
+<tr><td>nur Kernaussagen, keine Beispiele</td><td>nein</td><td>Kreissägewelle, Passfeder und Lagergehäuse sind Beispiele.</td></tr>
+<tr><td>höchstens 100 Wörter</td><td>nein</td><td>etwa 110 Wörter</td></tr></table>
+<h3>So könnte der Eintrag aussehen</h3>
+<div class="box p">In der Unterweisung von Meister Brandl am 07.12. ging es um das Fügen, also das Verbinden von Einzelteilen. Fügeverbindungen übertragen Kräfte und Drehmomente. Nach dem Wirkprinzip unterscheidet man Formschluss, bei dem Formen ineinandergreifen, Kraftschluss, bei dem Reibung die Kraft überträgt, und Stoffschluss, bei dem der Werkstoff selbst die Teile zusammenhält. Außerdem gibt es feste und bewegliche Verbindungen.</div>
+<p class="note">Etwa 60 Wörter: Einleitungssatz, eigene Worte, nur Kernaussagen.</p>`,
+kompakt:`
+<ul>
+<li>Einleitungssatz: Thema + Quelle (wer, wann, was).</li>
+<li>Fachbegriffe richtig, aber in eigenen Worten.</li>
+<li>Sachlich, keine Meinung.</li>
+<li>Nur Kernaussagen, keine Beispiele und Nebensachen.</li>
+<li>Höchstens 100 Wörter.</li>
+<li>Mitschrift → Lernzettel: Nebensachen streichen, Fehler korrigieren, ordnen (z. B. Mindmap).</li>
+<li>Kleben, Schweißen, Löten = stoffschlüssig.</li>
+</ul>`,
+quiz:[
+{q:'Was gehört in den Einleitungssatz einer Zusammenfassung?',o:['eine Meinung','Thema und Quelle','ein Beispiel','alle Fachbegriffe'],a:1,e:'Der Einleitungssatz sagt, worum es geht und woher es kommt.'},
+{q:'Wie lang sollte die Zusammenfassung höchstens sein?',o:['50 Wörter','100 Wörter','eine Seite','so lang wie der Text'],a:1,e:'Die Checkliste nennt höchstens 100 Wörter.'},
+{q:'Gehören Beispiele in eine Zusammenfassung?',o:['ja, möglichst viele','nein, nur Kernaussagen','nur lustige','nur am Ende'],a:1,e:'Nur Kernaussagen, keine Beispiele.'},
+{q:'In Tims Mitschrift steht „Kleben = kraftschlüssig“. Stimmt das?',o:['ja','nein, Kleben ist stoffschlüssig','nein, Kleben ist formschlüssig'],a:1,e:'Beim Kleben halten Adhäsion und Kohäsion die Teile: stoffschlüssig.'},
+{q:'Welche Notiz gehört nicht auf den Lernzettel „Fügen“?',o:['Passfeder → formschlüssig','Kaffeepause 9:30','raue Flächen → mehr Reibung','Lagergehäuse geschweißt'],a:1,e:'Die Kaffeepause ist eine Nebensache und hat mit dem Thema nichts zu tun.'},
+{q:'Tims Eintrag beginnt mit „Das Verbinden von Einzelteilen zu Funktionseinheiten wird als Fügen bezeichnet.“ Welches Merkmal fehlt hier?',o:['sachlich','in eigenen Worten','Fachbegriffe','kurz'],a:1,e:'Der Satz ist aus dem Fachbuch übernommen, nicht selbst formuliert.'},
+{q:'Welcher Satz ist sachlich?',o:['Die Unterweisung war super langweilig.','Formschluss entsteht durch ineinandergreifende Formen.','Ich finde Schweißen am coolsten.','Meister Brandl redet zu schnell.'],a:1,e:'Sachlich = ohne Meinung und Wertung.'}
+]};
+
+/* ---------- Prüfung ---------- */
+const EXAM={min:60,A:[
+T.warum.quiz[3],T.warum.quiz[0],T.markieren.quiz[0],T.markieren.quiz[4],T.operatoren.quiz[2],T.operatoren.quiz[4],
+T.operatoren.quiz[5],T.operatoren.quiz[7],T.zusammenfassen.quiz[0],T.zusammenfassen.quiz[3]],
+B:[
+{q:'Nennen Sie vier Nebenwirkungen von Energydrinks, die im Artikel „Wachmacher mit Nebenwirkungen“ stehen.',p:4,
+ m:'Herzrasen, Nervosität, Kopfschmerzen, Schlafstörungen (je 1 Punkt). Stichpunkte genügen, denn der Operator ist „nennen“.'},
+{q:'Begründen Sie, warum man Energydrinks nicht beim Sport oder zusammen mit Alkohol trinken sollte.',p:4,
+ m:'Man sollte das nicht tun, <b>weil</b> dann Herzrhythmusstörungen auftreten können (2 Punkte). Außerdem unterschätzt man den Alkohol, <b>weil</b> das Koffein die Müdigkeit überdeckt (2 Punkte).'},
+{q:'Erklären Sie, warum für einen 60 kg schweren Auszubildenden schon zwei Dosen am Tag fast zu viel sind. (Eine Dose: 80 mg Koffein. Grenze für Jugendliche: 3 mg Koffein pro kg Körpergewicht und Tag.)',p:4,
+ m:'Bei 60 kg liegt die Grenze bei 3 mg · 60 = 180 mg (1 Punkt). Zwei Dosen liefern schon 160 mg (1 Punkt). <b>Dadurch</b> ist die Grenze überschritten, sobald noch ein Kaffee oder eine Cola dazukommt (2 Punkte: Ursache und Folge in Sätzen).'},
+{q:'Vergleichen Sie das Spannen im Maschinenschraubstock mit dem Festhalten des Werkstücks mit der Hand beim Bohren.',p:4,
+ m:'Gemeinsamkeit: <b>Beide</b> sollen das Werkstück beim Bohren in Position halten (1 Punkt). Unterschiede: <b>Im Gegensatz zur</b> Hand hält der Schraubstock das Werkstück fest und sicher; die Hände sind weit vom Bohrer entfernt; wenn der Bohrer hakt, dreht sich das Werkstück nicht mit (3 Punkte).'},
+{q:'Prüfen Sie Tims Eintrag im Ausbildungsnachweis (Unterweisung Fügeverfahren) mit den Merkmalen einer guten Zusammenfassung. Nennen Sie drei Merkmale, die nicht erfüllt sind, und begründen Sie je kurz.',p:4,
+ m:'Zum Beispiel: <b>nicht in eigenen Worten</b>, weil der Text wie aus dem Fachbuch abgeschrieben klingt; <b>kein Einleitungssatz</b> mit Thema und Quelle, weil Meister Brandl und das Datum fehlen; <b>enthält Beispiele</b> (Kreissägewelle, Lagergehäuse); <b>über 100 Wörter</b> (etwa 110). Drei davon mit Begründung = 4 Punkte.'}
+]};
+const GRADES=[[92,'1 · sehr gut'],[81,'2 · gut'],[67,'3 · befriedigend'],[50,'4 · ausreichend'],[30,'5 · mangelhaft'],[0,'6 · ungenügend']];
+
+/* ---------- Spiele ---------- */
+const BINS=[['N','nennen','Stichpunkte','#1d7a46'],['B','beschreiben','Ablauf','#12505f'],['E','erklären','Ursache/Folge','#7a5ea8'],['G','begründen','Aussage + Grund','#f26b1d'],['V','vergleichen','gleich/anders','#c77d16'],['Z','zusammenfassen','das Wichtigste','#b3261e']];
+const SORT=[
+[['„Reißnadel, Körner, Stahlmaßstab“','N'],['„Zuerst lege ich das Werkstück ein. Dann ziehe ich es fest.“','B'],['„Wenn der Bohrer stumpf ist, wird er heiß. Dadurch kann er abbrechen.“','E'],['„Ich trage eine Schutzbrille, weil Späne ins Auge fliegen können.“','G'],['„Beide halten das Werkstück. Im Gegensatz zur Hand …“','V'],['„Kurz gesagt: Der Bohrer ist abgebrochen, ich habe es gemeldet.“','Z']],
+[['„Herzrasen, Nervosität, Kopfschmerzen“','N'],['„Danach sichere ich den Schraubstock. Zum Schluss ziehe ich den Schlüssel ab.“','B'],['„Das Öl macht die Reibungszahl kleiner. Deshalb rutscht der Tisch.“','E'],['„Der Grund dafür ist, dass die Spindel lange Haare erfassen kann.“','G'],['„Während der Formschluss durch Formen hält, hält der Kraftschluss durch Reibung.“','V'],['„Insgesamt ging es in der Unterweisung um das Fügen.“','Z']],
+[['„Formschluss, Kraftschluss, Stoffschluss“','N'],['„Zuerst schalte ich die Maschine aus, dann schließe ich den Hauptschalter ab.“','B'],['„Wenn zu viel markiert ist, findet das Auge die Schlüssel nicht.“','E'],['„Ich darf Späne nicht mit der Hand entfernen, denn sie sind scharf.“','G'],['„Beide Markierungen sind gelb, aber Lea markiert nur Einzelwörter.“','V'],['„Kurz gesagt nennt der Text fünf Gründe für Deutsch.“','Z'],['„Schutzbrille, Haarnetz, enge Kleidung“','N'],['„Weil Koffein die Müdigkeit überdeckt, unterschätzt man den Alkohol.“','G']]];
+const SORTCFG={title:'Operator-Sortierer',levels:['Level 1: Freigabetest','Level 2: Werkstatt und Infowand','Level 3: Gemischt, mit Zeitdruck (8 Sekunden pro Antwort)'],
+ how:'Eine Antwort kommt auf dem Band. Zu welchem Operator passt sie? Achte auf die Satzanfänge.',lost:'Keine Leben mehr. Schau dir in Thema 3 die Satzanfänge der sechs Operatoren an.',topic:'operatoren',topicName:'Thema 3'};
+
+const OILS=[{id:'A',n:'A · Gemeinsamkeiten und Unterschiede gegenüberstellen',k:'Antwortform A',c:'#c77d16'},{id:'B',n:'B · Ursache und Folge in Sätzen',k:'Antwortform B',c:'#7a5ea8'},
+{id:'C',n:'C · Stichpunkte ohne Erklärung',k:'Antwortform C',c:'#1d7a46'},{id:'D',n:'D · das Wichtigste kurz in wenigen Sätzen',k:'Antwortform D',c:'#b3261e'},
+{id:'E',n:'E · Aussage mit Grund',k:'Antwortform E',c:'#f26b1d'},{id:'F',n:'F · Ablauf in Sätzen in der richtigen Reihenfolge',k:'Antwortform F',c:'#12505f'}];
+const OILTASKS=[
+{t:'„Nennen Sie drei Teile der persönlichen Schutzausrüstung an der Säulenbohrmaschine.“',d:'Welche Antwortform passt?',ok:k=>k==='Antwortform C',w:'Nennen → Stichpunkte ohne Erklärung (C).'},
+{t:'„Beschreiben Sie, wie Sie ein Werkstück im Maschinenschraubstock spannen.“',d:'Welche Antwortform passt?',ok:k=>k==='Antwortform F',w:'Beschreiben → Ablauf in Sätzen und richtiger Reihenfolge (F).'},
+{t:'„Erklären Sie, warum ein stumpfer Bohrer leichter abbricht.“',d:'Welche Antwortform passt?',ok:k=>k==='Antwortform B',w:'Erklären → Ursache und Folge in Sätzen (B).'},
+{t:'„Begründen Sie, warum Sie Späne nicht mit der Hand entfernen dürfen.“',d:'Welche Antwortform passt?',ok:k=>k==='Antwortform E',w:'Begründen → Aussage mit Grund (E).'},
+{t:'„Vergleichen Sie Haftreibung und Gleitreibung.“',d:'Welche Antwortform passt?',ok:k=>k==='Antwortform A',w:'Vergleichen → Gemeinsamkeiten und Unterschiede (A).'},
+{t:'„Fassen Sie zusammen, was im Video passiert.“',d:'Welche Antwortform passt?',ok:k=>k==='Antwortform D',w:'Zusammenfassen → das Wichtigste kurz in wenigen Sätzen (D).'},
+{t:'„Erläutern Sie, wie die Tischklemmung wirkt.“',d:'Erläutern funktioniert wie ein anderer Operator. Welche Antwortform?',ok:k=>k==='Antwortform B',w:'Erläutern = erklären mit Beispielen → Ursache und Folge (B).'},
+{t:'„Geben Sie zwei Werkstoffe für Steckbolzen an.“',d:'Angeben funktioniert wie ein anderer Operator. Welche Antwortform?',ok:k=>k==='Antwortform C',w:'Angeben = nennen → Stichpunkte (C).'}];
+const OILCFG={title:'Antwortform-Theke',lost:'Keine Leben mehr. Schau dir in Thema 3 an, was jeder Operator verlangt.',topic:'operatoren',topicName:'Thema 3'};
+
+/* ---------- Markier-Spiel ---------- */
+const MARK=[
+{q:'Nennen Sie vier Nebenwirkungen von Energydrinks.',s:'Wer jedoch mehrere Dosen am Tag trinkt, riskiert Nebenwirkungen: Herzrasen, Nervosität, Kopfschmerzen und Schlafstörungen sind typisch.',t:['Herzrasen','Nervosität','Kopfschmerzen','Schlafstörungen']},
+{q:'Begründen Sie, warum Energydrinks beim Sport gefährlich sind.',s:'Gefährlich wird es beim Sport oder zusammen mit Alkohol, denn dann können Herzrhythmusstörungen auftreten.',t:['Herzrhythmusstörungen']},
+{q:'Nennen Sie die zwei Hauptwirkstoffe von Energydrinks.',s:'Ihre Wirkung beruht vor allem auf Koffein und Zucker.',t:['Koffein','Zucker']},
+{q:'Begründen Sie, warum man den Alkohol leicht unterschätzt.',s:'Den Alkohol unterschätzt man dabei leicht, weil das Koffein die Müdigkeit überdeckt.',t:['Koffein','Müdigkeit','überdeckt']},
+{q:'Nennen Sie, was laut Text besser gegen Müdigkeit hilft als Energydrinks.',s:'Besser helfen jedoch ausreichend Schlaf, Wasser und kurze Pausen.',t:['Schlaf','Wasser','Pausen']},
+{q:'Erklären Sie, wie Zucker auf Dauer schadet.',s:'Der viele Zucker führt auf Dauer außerdem zu Übergewicht und Karies.',t:['Zucker','Übergewicht','Karies']},
+{q:'Nennen Sie drei Gründe für Deutsch an der Berufsschule.',s:'Sprache hilft beim Lernen, trainiert das Gedächtnis und macht uns fit für die Demokratie.',t:['Lernen','Gedächtnis','Demokratie']}];
+
+/* ---------- Abzeichen ---------- */
+const BADGES=[['quiz-warum','Warum Deutsch?','Deutsch · Thema 1','#12505f'],['quiz-markieren','Markieren','Deutsch · Thema 2','#c9a400'],
+['quiz-operatoren','Operatoren','Deutsch · Thema 3','#7a5ea8'],['quiz-zusammenfassen','Zusammenfassen','Deutsch · Thema 4','#1d7a46'],
+['spiel-sortieren','Operator-Profi','Deutsch · Spiel','#f26b1d'],['spiel-oel','Antwortform-Profi','Deutsch · Spiel','#c77d16'],
+['spiel-markieren','Markier-Profi','Deutsch · Spiel','#b3261e'],['pruefung','Prüfung bestanden','Deutsch · Prüfung','#f26b1d']];
+function medal(k){
+ const m=BADGES.find(x=>x[0]===k),b=store.info(k),on=!!b,c=on?m[3]:'#9aa9ae',nm=on?(b.n||store.name()):'';
+ const long=m[1].length>15;
+ return `<svg class="medal${on?'':' off'}" viewBox="0 0 220 290" role="img" aria-label="Abzeichen ${esc(m[1])}${on?(nm?' für '+esc(nm):'')+(b.d?' am '+esc(b.d):''):', noch offen'}">
+ <path d="M72 160 L48 278 L82 262 L100 290 L112 172Z" fill="${c}" opacity=".8"/><path d="M148 160 L172 278 L138 262 L120 290 L108 172Z" fill="${c}" opacity=".8"/>
+ <circle cx="110" cy="110" r="100" fill="${c}"/><circle cx="110" cy="110" r="86" fill="#fff"/><circle cx="110" cy="110" r="79" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 5"/>
+ <text x="110" y="62" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#53656c">${esc(m[2])}</text>
+ <text x="110" y="98" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${long?21:26}" fill="#14232a"${long?' textLength="150" lengthAdjust="spacingAndGlyphs"':''}>${esc(m[1])}</text>
+ ${on?`<line x1="60" y1="110" x2="160" y2="110" stroke="${c}" stroke-width="2"/>
+ <text x="110" y="134" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="${nm.length>16?13:16}" fill="#14232a">${esc(nm||'Name fehlt')}</text>
+ <text x="110" y="155" text-anchor="middle" font-family="Barlow,sans-serif" font-size="13" fill="#53656c">${b.d?'am '+esc(b.d):''}${b.g?' · Note '+esc(String(b.g).split(' ')[0]):''}</text>`
+ :`<text x="110" y="140" text-anchor="middle" font-family="Barlow,sans-serif" font-size="14" fill="#53656c">noch offen</text>`}
+ </svg>`;
+}
+const bslot=k=>`<div class="bslot" data-k="${k}"></div>`;
+function fillSlots(root){
+ root.querySelectorAll('.bslot').forEach(el=>{
+  if(!store.name()){el.innerHTML=`<p><b>Geschafft!</b> Wie heißt du? Dein Name kommt auf das Abzeichen.</p><form><input aria-label="Dein Name" placeholder="Vor- und Nachname" maxlength="30" required><button class="btn">Abzeichen ausstellen</button></form>`;
+   el.querySelector('form').onsubmit=e=>{e.preventDefault();const v=el.querySelector('input').value.trim();if(v){store.setName(v);fillSlots(root)}};}
+  else el.innerHTML=medal(el.dataset.k)+'<p class="note">Mach einen Screenshot, wenn du es deiner Lehrkraft zeigen willst.</p>';
+ });
+}
+function medalSection(){
+ const nm=store.name(),n=BADGES.filter(([k])=>store.info(k)).length;
+ return `<section class="sec" id="abz"><div class="wrap"><h2>Meine Abzeichen · ${n} von ${BADGES.length}</h2>
+ <p class="lead">Für jedes abgeschlossene Modul bekommst du ein Abzeichen mit deinem Namen und dem Datum. Ein Thema ist abgeschlossen, wenn du das Quiz mit mindestens 80 % schaffst.</p>
+ <form class="namebox" id="nf" style="justify-content:flex-start"><label for="nm">Name auf den Abzeichen:</label><input id="nm" value="${esc(nm)}" placeholder="Vor- und Nachname" maxlength="30"><button class="btn ghost">Speichern</button></form>
+ <div class="medals">${BADGES.map(([k])=>`<button data-m="${k}" aria-label="Abzeichen groß anzeigen">${medal(k)}</button>`).join('')}</div>
+ <p class="note">Die Abzeichen werden nur in diesem Browser auf diesem Gerät gespeichert.</p></div></section>
+ <dialog class="big" id="dlg"><div id="dlgc"></div><div class="row"><button class="btn" id="dlgx">Schließen</button></div></dialog>`;
+}
+function bindMedals(){
+ const f=document.getElementById('nf');if(!f)return;
+ f.onsubmit=e=>{e.preventDefault();const v=document.getElementById('nm').value.trim();if(v){store.setName(v);viewStart();document.getElementById('abz').scrollIntoView()}};
+ const d=document.getElementById('dlg');document.getElementById('dlgx').onclick=()=>d.close();
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.getElementById('dlgc').innerHTML=medal(b.dataset.m);try{d.showModal()}catch(e){d.setAttribute('open','')}});
+}
+
+/* ---------- Ansichten ---------- */
+const app=document.getElementById('app');
+const topics=Object.keys(T);
+
+function lathe(){
+ const hs=[['warum',300,40,'Warum Deutsch?'],['markieren',300,118,'Texte markieren'],['operatoren',300,196,'Operatoren'],['zusammenfassen',300,274,'Zusammenfassen']];
+ const L=(y,w,c)=>`<rect x="70" y="${y}" width="${w}" height="9" rx="4" fill="${c||'#cfdde1'}"/>`;
+ return `<svg class="lathe" viewBox="0 0 640 380" role="img" aria-label="Arbeitsblatt mit gelb markierten Schlüsselbegriffen, rot unterstrichenen Nebeninformationen und einem markierten Operator">
+ <rect x="0" y="0" width="640" height="380" fill="#0d3f4b" rx="14"/>
+ <g transform="rotate(-3 170 190)"><rect x="40" y="30" width="250" height="320" rx="8" fill="#ffffff"/>
+ <rect x="62" y="50" width="120" height="14" rx="3" fill="#12505f"/>
+ <rect x="62" y="80" width="64" height="16" rx="3" fill="#f3e04b"/><text x="66" y="93" font-family="Barlow,sans-serif" font-weight="700" font-size="13" fill="#14232a">Erklären</text><rect x="132" y="84" width="120" height="9" rx="4" fill="#cfdde1"/>
+ ${L(112,190)}${L(128,170)}<rect x="120" y="125" width="44" height="14" rx="3" fill="#f3e04b" opacity=".9"/>${L(144,185)}${L(160,120)}
+ <rect x="70" y="176" width="150" height="9" rx="4" fill="#cfdde1"/><line x1="150" y1="190" x2="220" y2="190" stroke="#b3261e" stroke-width="2"/>
+ ${L(200,180)}<rect x="96" y="197" width="52" height="14" rx="3" fill="#f3e04b" opacity=".9"/>${L(216,160)}${L(232,190)}<line x1="70" y1="246" x2="140" y2="246" stroke="#b3261e" stroke-width="2"/>${L(256,150)}<rect x="170" y="253" width="40" height="14" rx="3" fill="#f3e04b" opacity=".9"/>${L(272,175)}${L(288,110)}
+ </g>
+ <g transform="rotate(28 250 300)"><rect x="200" y="290" width="120" height="24" rx="6" fill="#f3e04b"/><rect x="320" y="294" width="30" height="16" rx="3" fill="#c9b53a"/><polygon points="200,290 182,302 200,314" fill="#c9b53a"/></g>
+ <g font-family="Barlow,sans-serif" font-size="13" fill="#cfe1e6"><text x="300" y="100">Satzanfänge: Wenn … dann …</text><text x="300" y="178">Nur Einzelwörter gelb</text><text x="300" y="256">Nebeninfos dünn rot</text><text x="300" y="334">Thema + Quelle, max. 100 Wörter</text></g>
+ ${hs.map(([id,x,y,l])=>{const w=l.length*8.4+44;return `<a class="hot" href="#${id}" aria-label="Thema ${l} öffnen"><rect x="${x}" y="${y}" width="${w}" height="32" rx="16" fill="#ffffff"/><text x="${x+14}" y="${y+21}" font-size="15" font-weight="700" fill="#12505f">${T[id].nr} · ${l}</text></a>`}).join('')}
+ </svg>`;
+}
+function topicCard(id){
+ const t=T[id],b=store.get();
+ return `<div class="card"><span class="num">Thema ${t.nr}</span><span class="k">${t.area}</span><h3>${t.title}</h3><p>${t.desc}</p>
+ <div class="tags"><span class="tag">Komplett</span><span class="tag">Kompakt</span><span class="tag ${b['quiz-'+id]?'got':''}">Quiz${b['quiz-'+id]?' · Abzeichen':''}</span></div>
+ <a class="btn" href="#${id}">Thema öffnen</a></div>`;
+}
+const GAMES=[['spiel-sortieren','Operator-Sortierer','Thema 3','Antworten rollen über das Band. Zu welchem Operator passen sie? Achte auf die Satzanfänge. 3 Level, 3 Leben.'],
+['spiel-oel','Antwortform-Theke','Thema 3','Lies die Prüfungsfrage und wähl die passende Antwortform A bis F.'],
+['spiel-markieren','Markier-Profi','Thema 2','Lies die Frage und tippe im Satz nur die Schlüsselwörter an. Sparsam markieren!']];
+function gameCard([id,t,a,d]){const b=store.get();return `<div class="card"><span class="k">${a}</span><h3>${t}</h3><p>${d}</p><div class="tags"><span class="tag ${b[id]?'got':''}">${b[id]?'Abzeichen erhalten':'Abzeichen'}</span></div><a class="btn" href="#${id}">Spiel starten</a></div>`}
+
+function viewStart(){
+ const b=store.get(),n=BADGES.filter(([k])=>store.info(k)).length;
+ app.innerHTML=`<section class="hero"><div class="wrap">
+ <div><h1>Deutsch: Lesen und Texte erschließen</h1>
+ <p>Deutsch an der Berufsschule: Texte markieren, Operatoren verstehen und Fachtexte zusammenfassen. Wähle ein Thema oben auf dem Blatt oder unten in der Liste. Jedes Thema hat eine Komplett-Version, eine Kompakt-Version und ein Quiz.</p>
+ <div class="meta"><div><b>4</b><span>Themen</span></div><div><b>3</b><span>Spiele</span></div><div><b>${n}/8</b><span>Abzeichen</span></div></div></div>
+ <div>${lathe()}</div></div></section>
+ <section class="sec"><div class="wrap"><h2>Themen</h2><p class="lead">In der Reihenfolge des Unterrichts.</p><div class="grid">${topics.map(topicCard).join('')}</div></div></section>
+ <section class="sec" style="background:var(--pet2)"><div class="wrap"><h2>Prüfungssimulation</h2><p class="lead">60 Minuten, gebundene und ungebundene Aufgaben, Note nach IHK-Schlüssel.</p>
+ <div class="grid"><div class="card"><span class="k">Alle vier Themen</span><h3>Übung im Prüfungsformat</h3><p>Teil A: 10 Aufgaben mit einer richtigen Antwort (je 2 Punkte). Teil B: 5 Aufgaben mit eigener Antwort, die du danach mit der Musterlösung bewertest (je 4 Punkte).</p><div class="tags"><span class="tag">60 min</span><span class="tag">40 Punkte</span><span class="tag ${b.pruefung?'got':''}">${store.info('pruefung')?'Bestnote: '+esc(store.info('pruefung').g||''):'Note'}</span></div><a class="btn" href="#pruefung">Prüfung starten</a></div></div></div></section>
+ <section class="sec"><div class="wrap"><h2>Spiele</h2><p class="lead">Üben mit Tempo. Jedes Spiel gehört zu einem Thema.</p><div class="grid">${GAMES.map(gameCard).join('')}</div></div></section>`+medalSection();
+ bindMedals();
+}
+function viewSpiele(){app.innerHTML=`<section class="sec"><div class="wrap"><h2>Spiele</h2><p class="lead">Jedes Spiel gehört zu einem Thema.</p><div class="grid">${GAMES.map(gameCard).join('')}</div></div></section>`}
+
+function viewTopic(id){
+ const t=T[id];
+ app.innerHTML=`<div class="tbar"><div class="wrap"><div class="crumb"><a href="#start">Übersicht</a> · Thema ${t.nr}</div><h1>${t.title}</h1><div class="crumb">${t.area}</div>
+ <div class="tabs" role="tablist"><button data-tab="komplett" class="on">Komplett</button><button data-tab="kompakt">Kompakt</button><button data-tab="quiz">Quiz</button></div></div></div>
+ <div class="wrap"><div id="pane"></div></div>`;
+ const pane=document.getElementById('pane');
+ const show=tab=>{app.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  if(tab==='quiz')runQuiz(pane,t.quiz,'quiz-'+id,t.title);else pane.innerHTML=`<div class="doc">${t[tab]}${tab==='kompakt'?'<p><button class="btn" data-go="quiz">Jetzt das Quiz</button></p>':'<p><button class="btn" data-go="kompakt">Zur Kompakt-Version</button> <button class="btn ghost" data-go="quiz">Zum Quiz</button></p>'}</div>`;
+  pane.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);window.scrollTo(0,0)});};
+ app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+ show('komplett');
+}
+
+function runQuiz(el,qs,key,title){
+ qs=shuffle(qs);let i=0,score=0;
+ const step=()=>{
+  if(i>=qs.length){const p=Math.round(score/qs.length*100),pass=p>=80;if(pass)store.earn(key);
+   el.innerHTML=`<div class="quiz"><div class="result"><div class="big">${score} / ${qs.length}</div><p>${p} % richtig</p>${pass?`${bslot(key)}`:'<p>Für das Abzeichen brauchst du 80 %. Lies die Kompakt-Version und versuch es nochmal.</p>'}<div class="row"><button class="btn" id="again">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div></div>`;
+   fillSlots(el);el.querySelector('#again').onclick=()=>runQuiz(el,qs,key,title);return}
+  const q=qs[i];
+  el.innerHTML=`<div class="quiz"><div class="qhead"><span>Frage ${i+1} von ${qs.length}</span><span>${score} richtig</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+  <p class="qq">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${j+1} · ${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+   const j=+b.dataset.j,ok=j===q.a;if(ok)score++;
+   el.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('r')});if(!ok)b.classList.add('w');
+   el.querySelector('#fb').innerHTML=`<div class="expl"><b class="${ok?'r':'w'}">${ok?'Richtig.':'Nicht ganz.'}</b> ${esc(q.e)}</div><p><button class="btn" id="next">${i+1<qs.length?'Weiter':'Ergebnis'}</button></p>`;
+   const n=el.querySelector('#next');n.focus();n.onclick=()=>{i++;step()};});
+ };step();
+}
+
+/* ---------- Prüfung ---------- */
+let examTimer=null,blitzTimer=null;
+function viewExam(){
+ clearInterval(examTimer);
+ app.innerHTML=`<div class="wrap"><div class="exam"><div class="crumb"><a href="#start">Übersicht</a> · Prüfungssimulation</div><h1>Übung im Prüfungsformat · Deutsch</h1>
+ <p>Fragen im Stil von Prüfungen im Betrieb. <b>Teil A</b>: Nur eine Antwort ist richtig (je 2 Punkte). <b>Teil B</b>: Antworte in den Feldern. Nach der Abgabe siehst du die Musterlösung und vergibst deine Punkte selbst. Hilfsmittel: keine. Zeit: ${EXAM.min} Minuten, gesamt 40 Punkte.</p>
+ <div class="box">Tipp: Markiere bei jeder Frage zuerst den Operator. Er sagt dir, was und wie viel du schreiben musst.</div>
+ <button class="btn" id="go">Prüfung starten</button></div></div>`;
+ document.getElementById('go').onclick=startExam;
+}
+function startExam(){
+ const A=EXAM.A,B=EXAM.B;let left=EXAM.min*60,done=false;
+ app.innerHTML=`<div class="wrap"><div class="exam"><div class="exhead"><b>Prüfung Deutsch</b><span class="timer" id="tm"></span><button class="btn" id="sub">Abgeben</button></div>
+ <h2>Teil A · gebundene Aufgaben</h2>${A.map((q,i)=>`<div class="task" id="a${i}"><div class="tn">A${i+1} · 2 Punkte</div><div>${esc(q.q)}</div><ol>${q.o.map((o,j)=>`<li><label data-j="${j}"><input type="radio" name="a${i}" value="${j}">${j+1} · ${esc(o)}</label></li>`).join('')}</ol></div>`).join('')}
+ <h2>Teil B · ungebundene Aufgaben</h2>${B.map((q,i)=>`<div class="task" id="b${i}"><div class="tn">U${i+1} · ${q.p} Punkte</div><div>${esc(q.q)}</div><textarea aria-label="Antwort U${i+1}"></textarea><div class="mlw"></div></div>`).join('')}
+ <div id="res"></div></div></div>`;
+ const tm=document.getElementById('tm');
+ const tick=()=>{tm.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');tm.classList.toggle('low',left<300);if(left--<=0)finish()};
+ tick();examTimer=setInterval(tick,1000);
+ const bpts=B.map(()=>null);
+ const finish=()=>{if(done)return;done=true;clearInterval(examTimer);tm.textContent='abgegeben';document.getElementById('sub').remove();
+  let pa=0;A.forEach((q,i)=>{const t=document.getElementById('a'+i),s=t.querySelector('input:checked');t.classList.add('r');t.querySelectorAll('input').forEach(x=>x.disabled=true);
+   t.querySelectorAll('label').forEach(l=>{if(+l.dataset.j===q.a)l.classList.add('c');else if(s&&+s.value===+l.dataset.j)l.classList.add('x')});
+   if(s&&+s.value===q.a)pa+=2;t.insertAdjacentHTML('beforeend',`<div class="ml">${esc(q.e)}</div>`)});
+  B.forEach((q,i)=>{const t=document.getElementById('b'+i);t.querySelector('textarea').readOnly=true;
+   t.querySelector('.mlw').innerHTML=`<div class="ml"><b>Musterlösung:</b> ${q.m}</div><div class="pts">Deine Punkte: ${Array.from({length:q.p+1},(_,k)=>`<button data-k="${k}">${k}</button>`).join('')}</div>`;
+   t.querySelectorAll('.pts button').forEach(b=>b.onclick=()=>{bpts[i]=+b.dataset.k;t.querySelectorAll('.pts button').forEach(x=>x.classList.toggle('on',x===b));calc()})});
+  const res=document.getElementById('res');
+  const calc=()=>{const open=bpts.filter(x=>x===null).length,pb=bpts.reduce((s,x)=>s+(x||0),0),tot=pa+pb,pct=tot/40*100,g=GRADES.find(([m])=>pct>=m)[1];
+   const passed=!open&&pct>=50;if(passed){const prev=store.info('pruefung');if(!prev||!prev.g||+String(prev.g)[0]>+g[0])store.earn('pruefung',{g,better:true})}
+   res.innerHTML=`<div class="task" style="text-align:center"><h2>Ergebnis</h2><p>Teil A: <b>${pa} / 20</b> · Teil B: <b>${pb} / 20</b>${open?` (noch ${open} Aufgabe${open>1?'n':''} bewerten)`:''}</p><div class="result" style="padding:0"><div class="big">${tot} / 40</div><p>${de(pct,0)} % · Note <b>${g}</b></p></div>
+   ${passed?bslot('pruefung'):(!open?'<p>Ab Note 4 (50 %) gibt es das Abzeichen.</p>':'')}<table class="gradetbl"><tr><th>Punkte in %</th><th>Note</th></tr>${GRADES.map(([m,n],k)=>`<tr><td>${k?`${m} bis unter ${GRADES[k-1][0]}`:'100 bis 92'}</td><td>${n}</td></tr>`).join('')}</table>
+   <div class="row"><button class="btn" id="re">Neuer Versuch</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;
+   fillSlots(res);document.getElementById('re').onclick=viewExam};
+  calc();document.getElementById('a0').scrollIntoView({behavior:'smooth'});};
+ document.getElementById('sub').onclick=()=>{const miss=A.filter((_,i)=>!document.querySelector(`input[name=a${i}]:checked`)).length;
+  if(miss&&!document.getElementById('warn')){document.querySelector('.exhead').insertAdjacentHTML('afterend',`<div class="box" id="warn">Noch ${miss} Aufgabe${miss>1?'n':''} in Teil A offen. Nochmal auf „Abgeben“ tippen, um trotzdem abzugeben.</div>`);return}
+  finish()};
+}
+
+/* ---------- Spiel: Sortieren ---------- */
+function viewSort(){
+ let lvl=0,lives=3,pts=0,queue=[],cur=null,timer=null,left=0;
+ const hud=()=>`<div class="ghud"><span>Level <b>${lvl+1}</b>/3</span><span>Punkte <b>${pts}</b></span>${lvl===2?`<span>Zeit <b id="tl">${left}</b> s</span>`:''}<span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>`;
+ const intro=()=>{clearInterval(timer);const txt=SORTCFG.levels[lvl];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${SORTCFG.title}</h1>${hud()}<div class="station"><h3>${txt}</h3><p>${SORTCFG.how}</p><button class="btn" id="st">Los geht's</button></div></div></div>`;
+  document.getElementById('st').onclick=()=>{queue=shuffle(SORT[lvl]);next()}};
+ const next=()=>{clearInterval(timer);
+  if(lives<=0){app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div><p>${SORTCFG.lost}</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${SORTCFG.topic}">Zu ${SORTCFG.topicName}</a></div></div>`;document.getElementById('rs').onclick=viewSort;return}
+  if(!queue.length){lvl++;if(lvl>2){store.earn('spiel-sortieren');app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div>${bslot('spiel-sortieren')}<p>Alle drei Level geschafft.</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;fillSlots(app);document.getElementById('rs').onclick=viewSort;return}intro();return}
+  cur=queue.shift();left=8;
+  app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1>${hud()}<div class="belt run"><div class="part">${esc(cur[0])}</div></div><div class="bins">${BINS.map(([k,n,s,c])=>`<button data-k="${k}" style="--c:${c}">${n}<small>${s}</small></button>`).join('')}</div><div class="flash" id="fl" aria-live="polite"></div>`;
+  app.querySelectorAll('.bins button').forEach(b=>b.onclick=()=>answer(b.dataset.k));
+  if(lvl===2)timer=setInterval(()=>{left--;const e=document.getElementById('tl');if(e)e.textContent=left;if(left<=0)answer(null)},1000);
+ };
+ const answer=k=>{clearInterval(timer);const ok=k===cur[1],right=BINS.find(b=>b[0]===cur[1])[1];
+  if(ok)pts+=lvl===2?10+left:10;else lives--;
+  app.querySelectorAll('.bins button').forEach(b=>b.disabled=true);
+  const fl=document.getElementById('fl');fl.style.color=ok?'var(--ok)':'var(--bad)';fl.textContent=ok?'Richtig: '+right:(k?'Falsch. ':'Zu langsam. ')+'Richtig wäre: '+right;
+  setTimeout(next,ok?700:1800)};
+ intro();
+}
+
+/* ---------- Spiel: Ölregal ---------- */
+function viewOil(){
+ let i=0,lives=3,pts=0;const tasks=OILTASKS.slice(0,2).concat(shuffle(OILTASKS.slice(2)));
+ const draw=(msg='')=>{
+  if(lives<=0||i>=tasks.length){const win=lives>0;if(win)store.earn('spiel-oel');
+   app.innerHTML=`<div class="wrap"><div class="game"><h1>${OILCFG.title}</h1><div class="result"><div class="big">${pts} / ${tasks.length}</div>${win?bslot('spiel-oel'):`<p>${OILCFG.lost}</p>`}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${OILCFG.topic}">Zu ${OILCFG.topicName}</a></div></div></div></div>`;
+   fillSlots(app);document.getElementById('rs').onclick=viewOil;return}
+  const t=tasks[i];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${OILCFG.title}</h1>
+  <div class="ghud"><span>Auftrag <b>${i+1}</b>/${tasks.length}</span><span>Richtig <b>${pts}</b></span><span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>
+  <div class="station"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></div>
+  <div class="shelf">${OILS.map(o=>`<button class="can" data-id="${o.id}" style="--cc:${o.c}"><i></i><b>${esc(o.n)}</b><small>${esc(o.k)}</small></button>`).join('')}</div>
+  <div class="flash" id="fl" aria-live="polite">${msg}</div></div></div>`;
+  app.querySelectorAll('.can').forEach(b=>b.onclick=()=>{const o=OILS.find(x=>x.id===b.dataset.id);app.querySelectorAll('.can').forEach(x=>x.disabled=true);
+   const fl=document.getElementById('fl');
+   if(t.ok(o.k)){pts++;fl.style.color='var(--ok)';fl.textContent='Richtig: '+o.k+' passt.'}else{lives--;fl.style.color='var(--bad)';fl.textContent=o.k+' passt nicht. '+t.w}
+   i++;setTimeout(()=>draw(),t.ok(o.k)?900:2400)});
+ };draw();
+}
+
+/* ---------- Spiel: Markier-Profi ---------- */
+function viewMark(){
+ const norm=w=>w.replace(/[.,:;!?„“"()]/g,'');
+ let rounds=shuffle(MARK),i=0,lives=3,pts=0;
+ const draw=()=>{
+  if(lives<=0||i>=rounds.length){const win=lives>0;if(win)store.earn('spiel-markieren');
+   app.innerHTML=`<div class="wrap"><div class="game"><h1>Markier-Profi</h1><div class="result"><div class="big">${pts} / ${rounds.length}</div>${win?bslot('spiel-markieren'):'<p>Keine Leben mehr. Lies in Thema 2 die Markierungsregeln nach.</p>'}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#markieren">Zu Thema 2</a></div></div></div></div>`;
+   fillSlots(app);document.getElementById('rs').onclick=viewMark;return}
+  const r=rounds[i],words=r.s.split(' ');
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Markier-Profi</h1>
+  <div class="ghud"><span>Satz <b>${i+1}</b>/${rounds.length}</span><span>Richtig <b>${pts}</b></span><span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>
+  <div class="station"><h3>${esc(r.q)}</h3><p>Tippe die Schlüsselwörter an, die du gelb markieren würdest. Nur Einzelwörter, so wenige wie möglich.</p>
+  <p class="mk">${words.map((w,k)=>`<button data-k="${k}">${esc(w)}</button>`).join(' ')}</p>
+  <button class="btn" id="ck">Prüfen</button><div class="flash" id="fl" style="text-align:left" aria-live="polite"></div></div></div></div>`;
+  const sel=new Set();
+  app.querySelectorAll('.mk button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('on')});
+  document.getElementById('ck').onclick=()=>{
+   const picked=[...sel].map(k=>norm(words[k])),hit=r.t.filter(t=>picked.includes(t)).length,extra=picked.filter(p=>!r.t.includes(p)).length;
+   const ok=hit===r.t.length&&extra<=1,fl=document.getElementById('fl');
+   app.querySelectorAll('.mk button').forEach(b=>{b.disabled=true;if(r.t.includes(norm(words[+b.dataset.k])))b.classList.add('t')});
+   document.getElementById('ck').remove();
+   if(ok){pts++;fl.style.color='var(--ok)';fl.textContent=extra?'Richtig, nur ein Wort zu viel. Sparsam bleiben!':'Perfekt markiert!'}
+   else{lives--;fl.style.color='var(--bad)';fl.textContent=(hit<r.t.length?'Es fehlen Schlüsselwörter. ':'')+(extra>1?'Zu viel markiert. ':'')+'Richtig wären: '+r.t.join(', ')}
+   fl.insertAdjacentHTML('afterend','<p><button class="btn" id="nx">Weiter</button></p>');document.getElementById('nx').onclick=()=>{i++;draw()};document.getElementById('nx').focus()};
+ };
+ draw();
+}
+
+/* ---------- Router ---------- */
+const routes={abzeichen:()=>{viewStart();requestAnimationFrame(()=>document.getElementById('abz').scrollIntoView())},start:viewStart,spiele:viewSpiele,pruefung:viewExam,'spiel-sortieren':viewSort,'spiel-oel':viewOil,'spiel-markieren':viewMark};
+function route(){
+ clearInterval(examTimer);clearInterval(blitzTimer);
+ const h=location.hash.slice(1)||'start';
+ if(T[h])viewTopic(h);else(routes[h]||viewStart)();
+ document.querySelectorAll('#topnav a').forEach(a=>a.classList.toggle('on',a.dataset.r===h||(a.dataset.r==='spiele'&&h.startsWith('spiel'))));
+ if(h!=='abzeichen')window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
