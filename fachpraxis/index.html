@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernmodule Fachpraxis</title>
+<meta name="claude:search" content="Interaktive Lernmodule für den fachpraktischen Lernanteil Metall: Messschieber mit Nonius ablesen, technische Zeichnungen lesen und die Bauteile einer Modell-Dampflok. Mit Nonius-Trainer, Sortier- und Auswahlspiel, Prüfungssimulation und Abzeichen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f4,#0e1a1e);--card:light-dark(#ffffff,#16262c);--ink:light-dark(#14232a,#e7eef0);--mute:light-dark(#53656c,#9db2b9);--line:light-dark(#d9dfdf,#2a3d44);--pet:#12505f;--pet2:light-dark(#e3eef0,#1b3a43);--acc:#f26b1d;--ok:light-dark(#1d7a46,#5fd18f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--pet);background:var(--pet);color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--pet);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+header.top .logo{font:700 22px "Barlow Condensed",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+header.top .logo i{display:inline-block;width:26px;height:26px;border-radius:6px;background:var(--acc)}
+header.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+header.top nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+header.top nav a:hover,header.top nav a.on{background:rgba(255,255,255,.14)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../"><i></i>Lernmodule</a>
+  <nav id="topnav">
+    <a href="../">Alle Fächer</a>
+    <a href="#start" data-r="start">Fachpraxis</a>
+    <a href="#pruefung" data-r="pruefung">Prüfung</a>
+    <a href="#spiele" data-r="spiele">Spiele</a>
+    <a href="#abzeichen" data-r="abzeichen">Abzeichen</a>
+  </nav>
+</div></header>
+
+<main id="app"></main>
+
+<style>
+.hero{background:var(--pet);color:#fff;padding:26px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:center}
+.hero p{font-size:18px;max-width:34em;color:#d8e8ec}
+.hero .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.hero .meta b{display:block;font:700 34px "Barlow Condensed",sans-serif;color:var(--acc)}
+.hero .meta span{font-size:14px;color:#cfe1e6}
+.lathe{width:100%;height:auto;display:block}
+.lathe .hot{cursor:pointer}
+.lathe .hot:hover rect,.lathe .hot:focus rect{fill:var(--acc)}
+.lathe text{font-family:Barlow,sans-serif}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.sec{padding:34px 0}
+.sec h2{margin-bottom:6px}.sec .lead{color:var(--mute);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .k{font-size:13px;color:var(--mute);font-weight:600}
+.card h3{margin:0}
+.card p{margin:0;color:var(--mute);flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--pet2);color:var(--ink)}
+.tag.got{background:var(--acc);color:#fff}
+.card .btn{align-self:flex-start;margin-top:6px}
+.num{font:700 15px "Barlow Condensed",sans-serif;color:#fff;background:var(--acc);border-radius:6px;padding:1px 8px;align-self:flex-start}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
+</style>
+
+<style>
+.tbar{background:var(--card);border-bottom:1px solid var(--line)}
+.tbar .wrap{padding-top:18px}
+.crumb{font-size:14px;color:var(--mute)}
+.crumb a{font-weight:600}
+.tabs{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 16px;min-height:44px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.doc{max-width:820px;padding:26px 0 50px}
+.doc h3{margin-top:28px;font-size:26px}
+.doc p,.doc li{max-width:68ch}
+.doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--pet2)}
+.box{border-left:5px solid var(--acc);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0}
+.box.p{border-color:var(--pet)}
+.formula{font:700 clamp(30px,5vw,44px) "Barlow Condensed",sans-serif;text-align:center;padding:18px;border:2px solid var(--ink);border-radius:12px;margin:14px 0;background:var(--card)}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.four div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,var(--pet));border-radius:10px;padding:12px}
+.four b{font:700 22px "Barlow Condensed",sans-serif;display:block}
+.four small{color:var(--mute);display:block}
+.scheme{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.scheme div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.scheme dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 8px;margin:6px 0 0;font-size:15px}
+.scheme dt{color:var(--mute)}.scheme dd{margin:0}
+.kz{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.kz span{font:700 30px "Barlow Condensed",sans-serif;min-width:52px;text-align:center;padding:6px 10px;border-radius:8px;color:#fff;background:var(--pet)}
+.kz span:nth-child(2),.kz span:nth-child(3){background:var(--acc)}
+.kz span:last-child{background:var(--ink);color:var(--bg)}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.doc table{font-size:14px}}
+</style>
+
+<style>
+.quiz{max-width:760px;padding:26px 0 50px}
+.qhead{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-weight:600;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:8px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qq{font-size:20px;font-weight:600;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px 14px;min-height:48px}
+.opts button:hover:not(:disabled){border-color:var(--pet)}
+.opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.expl{margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--pet2)}
+.expl b.r{color:var(--ok)}.expl b.w{color:var(--bad)}
+.result{text-align:center;padding:30px 0}
+.result .big{font:700 64px "Barlow Condensed",sans-serif;color:var(--acc)}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.medal{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.medal.off{opacity:.45}
+.bslot{margin:14px auto;max-width:320px;text-align:center}
+.bslot .medal{max-width:260px}
+.bslot form,.namebox{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:10px}
+.bslot input,.namebox input{font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:220px}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:16px}
+.medals button{border:0;background:none;padding:6px;border-radius:12px;color:var(--ink)}
+.medals button:hover{background:var(--card)}
+dialog.big{border:0;border-radius:16px;padding:22px;background:var(--card);color:var(--ink);max-width:min(92vw,380px)}
+dialog.big::backdrop{background:rgba(0,0,0,.55)}
+dialog.big .medal{max-width:300px}
+</style>
+
+<style>
+.exam{max-width:860px;padding:26px 0 60px}
+.exhead{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font:700 30px "Barlow Condensed",sans-serif}
+.timer.low{color:var(--bad)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.task .tn{font:700 18px "Barlow Condensed",sans-serif;color:var(--acc)}
+.task ol{margin:8px 0 0;padding-left:0;list-style:none;display:grid;gap:6px}
+.task label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.task label input{width:20px;height:20px;margin-top:2px;flex:none}
+.task textarea{width:100%;min-height:110px;font:16px/1.5 Barlow,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.ml{margin-top:10px;padding:12px;border-radius:8px;background:var(--pet2)}
+.pts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.pts button{min-width:44px;min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.pts button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.task.r label.c{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.task.r label.x{border-color:var(--bad)}
+.gradetbl td,.gradetbl th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+.gradetbl{border-collapse:collapse;margin:10px auto}
+</style>
+
+<style>
+.game{max-width:900px;padding:22px 0 60px}
+.ghud{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--pet);color:#fff;border-radius:12px;padding:10px 16px}
+.ghud b{font:700 24px "Barlow Condensed",sans-serif}
+.lives span{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--acc);margin-right:4px}
+.lives span.off{background:rgba(255,255,255,.25)}
+.belt{position:relative;margin:18px 0;height:120px;border-radius:12px;background:repeating-linear-gradient(90deg,var(--line) 0 22px,transparent 22px 44px),var(--card);border:2px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.belt.run{animation:belt 1s linear infinite}
+@keyframes belt{to{background-position:44px 0,0 0}}
+.part{background:var(--card);border:3px solid var(--ink);border-radius:10px;padding:12px 18px;font-weight:700;font-size:18px;max-width:90%;text-align:center;box-shadow:0 6px 0 var(--line);animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bins button{min-height:84px;border-radius:12px;border:3px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--ink);font:700 22px "Barlow Condensed",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bins button small{font:500 13px Barlow,sans-serif;color:var(--mute)}
+.flash{min-height:28px;margin-top:10px;font-weight:600;text-align:center}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.can{border:2px solid var(--line);border-radius:12px 12px 8px 8px;background:var(--card);color:var(--ink);padding:12px 8px;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.can i{display:block;width:46px;height:54px;border-radius:6px 6px 4px 4px;background:var(--cc);position:relative}
+.can i::before{content:"";position:absolute;top:-8px;left:12px;width:14px;height:8px;background:var(--cc);border-radius:2px}
+.can b{font-size:15px}.can small{color:var(--mute);font-size:13px}
+.station{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.station h3{margin:0 0 6px}
+.drive{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.ctrl{display:grid;gap:10px;margin-top:10px}
+.ctrl input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.ctrl input[type=number]{font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:160px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.readout div{background:var(--pet2);border-radius:10px;padding:10px}
+.readout b{display:block;font:700 26px "Barlow Condensed",sans-serif}
+.readout small{color:var(--mute)}
+.wheel{transform-origin:center;transform-box:fill-box}
+.spin .wheel{animation:spin 1.2s linear infinite}
+.slip .wheel.m{animation:spin .4s linear infinite}
+.slip .wheel.g,.spin .wheel.g{animation:spin .8s linear infinite}
+.slip .slide{animation:slide .7s ease-in infinite}
+@keyframes slide{to{transform:translateX(-60px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+
+<footer><div class="wrap">Lernmodule für die Berufsschule · Fachpraxis · erstellt aus Unterrichtsmaterial der Klasse MGF 10a. Hersteller, Maschinen und Firmen in den Aufgaben sind fiktiv. Tabellenbuch-Seiten beziehen sich auf das Tabellenbuch Metall.<br><small>Erstellt von Bastian Peuntinger mit Claude</small></div></footer>
+
+<script>
+{
+/* ---------- Speicher (Abzeichen) ---------- */
+const store={get(){try{return JSON.parse(localStorage.getItem('fachpraxis-badges')||'{}')}catch(e){return {}}},
+  set(k,v){try{const b=store.get();b[k]=v;localStorage.setItem('fachpraxis-badges',JSON.stringify(b))}catch(e){}},
+  name(){try{return localStorage.getItem('lf4-name')||''}catch(e){return ''}},
+  setName(n){try{localStorage.setItem('lf4-name',n);const b=store.get();for(const k in b)if(b[k]&&!b[k].n)b[k].n=n;localStorage.setItem('fachpraxis-badges',JSON.stringify(b))}catch(e){}},
+  info(k){const v=store.get()[k];if(!v)return null;if(v===true)return {d:''};if(typeof v==='string')return {d:'',g:v};return v},
+  earn(k,extra){const old=store.info(k);if(old&&!(extra&&extra.better))return;const n=store.name();store.set(k,Object.assign({d:today()},n?{n}:{},extra&&extra.g?{g:extra.g}:{}))}};
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const de=(n,d=0)=>n.toLocaleString('de-DE',{maximumFractionDigits:d,minimumFractionDigits:0});
+
+/* ---------- Themen ---------- */
+const T={};
+
+T.messschieber={nr:1,title:'Der Messschieber',area:'Prüfen: Messen · Form A 150 mm',
+desc:'Aufbau, die vier Messarten, Ablesen mit 1/10-, 1/20- und 1/50-Nonius und Zoll umrechnen.',
+komplett:`
+<h3>Aufbau</h3>
+<p>Der Werkstatt-Messschieber Form A mit 150 mm Messbereich und 1/20-Nonius hat diese Teile:</p>
+<table><tr><th>Teil</th><th>Aufgabe</th></tr>
+<tr><td>Schiene mit Hauptskala</td><td>trägt die Millimeter-Skala (oft unten zusätzlich Zoll)</td></tr>
+<tr><td>fester Messschenkel</td><td>sitzt fest an der Schiene</td></tr>
+<tr><td>Schieber mit beweglichem Messschenkel</td><td>wird über die Schiene geschoben</td></tr>
+<tr><td>Messflächen für Außenmessungen</td><td>die großen Schnäbel unten</td></tr>
+<tr><td>Schneiden für Innenmessungen</td><td>die kleinen Schnäbel oben (Kreuzspitzen)</td></tr>
+<tr><td>Nonius</td><td>Hilfsskala auf dem Schieber für die Bruchteile eines Millimeters</td></tr>
+<tr><td>Feststellschraube</td><td>klemmt den Schieber, damit sich der Messwert nicht verstellt</td></tr>
+<tr><td>Tiefenmessstange</td><td>kommt hinten aus der Schiene, für Tiefenmessungen</td></tr>
+<tr><td>Messflächen für Stufenmessungen</td><td>an der Stirnseite von Schiene und Schieber, für Absätze</td></tr></table>
+<h3>Die vier Messarten</h3>
+<div class="four">
+ <div style="--c:#12505f"><b>Außen</b>mit den großen Messschenkeln, z. B. Durchmesser des Kessels</div>
+ <div style="--c:#1d7a46"><b>Innen</b>mit den Schneiden oben, z. B. Bohrung Ø 10</div>
+ <div style="--c:#f26b1d"><b>Tiefe</b>mit der Tiefenmessstange, z. B. Tiefe einer Bohrung</div>
+ <div style="--c:#7a5ea8"><b>Absatz</b>mit den Stirnflächen, z. B. Höhe einer Stufe</div>
+</div>
+<div class="box"><b>Richtig messen:</b> Werkstück möglichst nah an der Schiene zwischen die Messflächen nehmen, nicht an den Spitzen. Messschieber gerade ansetzen, nicht verkanten. Bei Innenmessungen die Schneiden ganz in die Bohrung schieben. Messflächen vorher sauber wischen.</div>
+<h3>Ablesen in zwei Schritten</h3>
+<ol><li><b>Volle Millimeter</b>: Lies links vom Nullstrich des Nonius auf der Hauptskala ab.</li>
+<li><b>Bruchteile</b>: Suche auf dem Nonius den Teilstrich, der sich genau mit einem Strich der Hauptskala deckt. Beim 1/10-Nonius heißt der 7. Strich: 7 · 0,1 mm = 0,7 mm.</li></ol>
+<p><b>Beispiel:</b> Nullstrich steht zwischen 11 und 12 → 11 mm. Der 7. Noniusstrich deckt sich → 0,7 mm. Messwert: <b>11,7 mm</b>.</p>
+<h3>Die Nonius-Arten</h3>
+<table><tr><th></th><th>1/10-Nonius</th><th>1/20-Nonius</th><th>1/50-Nonius</th></tr>
+<tr><td>Länge des Nonius</td><td>9 mm (oder 19 mm)</td><td>19 mm oder 39 mm</td><td>49 mm</td></tr>
+<tr><td>Unterteilung</td><td>10 Teilstriche</td><td>20 Teilstriche</td><td>50 Teilstriche</td></tr>
+<tr><td>Teilstrichabstand</td><td>9 : 10 = 0,9 mm</td><td>39 : 20 = 1,95 mm</td><td>49 : 50 = 0,98 mm</td></tr>
+<tr><td><b>Ablesegenauigkeit</b></td><td><b>0,1 mm</b></td><td><b>0,05 mm</b></td><td><b>0,02 mm</b></td></tr></table>
+<p>Der Trick: Jeder Noniusstrich ist ein kleines Stück kürzer als der Abstand auf der Hauptskala. Dieser Unterschied ist genau die Ablesegenauigkeit. Beim 1/20-Nonius stehen deshalb oft die Zahlen 0, 25, 50, 75 auf dem Nonius: Ein deckungsgleicher Strich bei „5“ heißt 0,5 mm, der Strich danach 0,55 mm.</p>
+<h3>Zoll</h3>
+<p>Neben dem metrischen System (mm) gibt es das Zoll-System, z. B. bei Rohren. <b>1 Zoll (inch, ") = 25,4 mm</b>. Viele Messschieber haben unten eine Zollskala mit 1/128-Zoll-Nonius.</p>
+<table><tr><th>Zoll</th><th>Rechnung</th><th>mm</th></tr>
+<tr><td>¼"</td><td>0,25 · 25,4</td><td>6,35</td></tr><tr><td>⅝"</td><td>0,625 · 25,4</td><td>15,875 ≈ 15,88</td></tr>
+<tr><td>¾"</td><td>0,75 · 25,4</td><td>19,05</td></tr><tr><td>1"</td><td>1 · 25,4</td><td>25,4</td></tr></table>
+<p class="note">Achtung: Bei echten Rohrgewinden (z. B. G ¼) ist die Zollangabe eine Nenngröße. Der tatsächliche Außendurchmesser ist größer als die umgerechnete Zahl. Für die Umrechnungsübung gilt einfach 1" = 25,4 mm.</p>`,
+kompakt:`
+<ul>
+<li>Teile: Schiene mit Hauptskala, fester und beweglicher Messschenkel, Schneiden für innen, Nonius, Feststellschraube, Tiefenmessstange.</li>
+<li>Vier Messarten: außen, innen, Tiefe, Absatz (Stufe).</li>
+<li>Nah an der Schiene messen, gerade ansetzen, nicht verkanten, Messflächen sauber.</li>
+<li>Ablesen: volle mm links vom Nonius-Nullstrich, Bruchteil am deckungsgleichen Noniusstrich.</li>
+<li>1/10-Nonius = 0,1 mm · 1/20-Nonius = 0,05 mm · 1/50-Nonius = 0,02 mm</li>
+<li>1 Zoll = 25,4 mm. ¼" = 6,35 mm · ¾" = 19,05 mm</li>
+</ul>`,
+quiz:[
+{q:'Welche vier Messungen sind mit dem Messschieber möglich?',o:['Außen, innen, Tiefe, Absatz','Außen, Gewicht, Winkel, Tiefe','Nur außen und innen','Länge, Temperatur, Druck, Zeit'],a:0,e:'Außen mit den Schenkeln, innen mit den Schneiden, Tiefe mit der Stange, Absatz mit den Stirnflächen.'},
+{q:'Wo liest du die vollen Millimeter ab?',o:['am deckungsgleichen Noniusstrich','links vom Nullstrich des Nonius auf der Hauptskala','am Ende des Nonius','an der Feststellschraube'],a:1,e:'Die vollen Millimeter stehen links vom Nonius-Nullstrich.'},
+{q:'Welche Ablesegenauigkeit hat ein 1/20-Nonius?',o:['0,1 mm','0,05 mm','0,02 mm','0,5 mm'],a:1,e:'1 mm : 20 = 0,05 mm.'},
+{q:'Welche Ablesegenauigkeit hat ein 1/50-Nonius?',o:['0,02 mm','0,05 mm','0,1 mm','0,01 mm'],a:0,e:'1 mm : 50 = 0,02 mm.'},
+{q:'1/10-Nonius: Nullstrich zwischen 11 und 12, der 7. Strich deckt sich. Messwert?',o:['11,07 mm','11,7 mm','17,1 mm','12,7 mm'],a:1,e:'11 mm + 7 · 0,1 mm = 11,7 mm.'},
+{q:'Wie viele Millimeter sind 1 Zoll?',o:['10 mm','25,4 mm','2,54 mm','30,48 mm'],a:1,e:'1 inch = 25,4 mm.'},
+{q:'Wie lang ist ein 1/50-Nonius?',o:['9 mm','19 mm','39 mm','49 mm'],a:3,e:'49 mm auf 50 Teilstriche, also 0,98 mm Abstand.'},
+{q:'Womit misst du einen Bohrungsdurchmesser?',o:['mit den großen Messschenkeln','mit den Schneiden für Innenmessungen','mit der Tiefenmessstange','mit der Feststellschraube'],a:1,e:'Innenmaße misst du mit den kleinen Schneiden oben.'},
+{q:'Was ist beim Messen falsch?',o:['das Werkstück nah an der Schiene messen','den Messschieber gerade ansetzen','an den Spitzen der Messschenkel messen und verkanten','die Messflächen sauber wischen'],a:2,e:'An den Spitzen biegen die Schenkel leicht auf, und Verkanten verfälscht den Messwert.'}
+]};
+
+T.zeichnung={nr:2,title:'Technische Zeichnungen lesen',area:'Schriftfeld, Toleranzen, Bohrungen',
+desc:'Was steht im Schriftfeld, was bedeuten 40-1, 10+0,3, ISO 2768-m, Ra 6,3, M5 und Ø6H7?',
+komplett:`
+<h3>Das Schriftfeld</h3>
+<p>Unten rechts auf jeder Zeichnung steht das Schriftfeld. Dort findest du:</p>
+<ul><li><b>Benennung</b> und <b>Zeichnungsnummer</b>: z. B. „Grundplatte, Nr. 2“</li>
+<li><b>Werkstoff</b>: z. B. S235JRC+C oder DC01 verzinkt</li>
+<li><b>Allgemeintoleranz</b>: DIN ISO 2768-m (mittel) oder -c (grob)</li>
+<li><b>Oberfläche</b>: das Symbol mit Ra 6,3</li>
+<li>Name, Datum, Maßstab, Blattgröße (A4)</li></ul>
+<h3>Werkstoffe der Lok</h3>
+<table><tr><th>Bezeichnung</th><th>Bedeutung</th><th>Teile</th></tr>
+<tr><td>S235JRC+C</td><td>Baustahl, Streckgrenze 235 N/mm², kaltgezogen (blank)</td><td>Grundplatte, Führerhausdach, Kessel</td></tr>
+<tr><td>S235JR nach DIN 1026</td><td>Baustahl als U-Profil (DIN 1026 = U-Stahl)</td><td>Führerhaus</td></tr>
+<tr><td>DC01 verzinkt</td><td>kaltgewalztes Feinblech zum Kaltumformen, mit Zinkschicht gegen Rost</td><td>Kesselblech</td></tr></table>
+<h3>Toleranzen</h3>
+<p>Kein Teil wird genau auf das Nennmaß gefertigt. Die Toleranz sagt, wie weit du abweichen darfst.</p>
+<table><tr><th>Angabe</th><th>Höchstmaß</th><th>Mindestmaß</th><th>Toleranz</th></tr>
+<tr><td>40-1 (Führerhaus)</td><td>40 mm</td><td>39 mm</td><td>1 mm</td></tr>
+<tr><td>30-1</td><td>30 mm</td><td>29 mm</td><td>1 mm</td></tr>
+<tr><td>10+0,3</td><td>10,3 mm</td><td>10 mm</td><td>0,3 mm</td></tr>
+<tr><td>15+0,3</td><td>15,3 mm</td><td>15 mm</td><td>0,3 mm</td></tr></table>
+<p><b>Allgemeintoleranzen</b> gelten für alle Maße ohne eigene Toleranz. Nach DIN ISO 2768:</p>
+<table><tr><th>Nennmaß</th><th>über 3 bis 6</th><th>über 6 bis 30</th><th>über 30 bis 120</th></tr>
+<tr><td>m (mittel)</td><td>± 0,1</td><td>± 0,2</td><td>± 0,3</td></tr>
+<tr><td>c (grob)</td><td>± 0,3</td><td>± 0,5</td><td>± 0,8</td></tr></table>
+<p>Beispiel Grundplatte 100 mm mit „m“: 99,7 bis 100,3 mm. Beispiel Kesselblech 70 mm mit „c“: 69,2 bis 70,8 mm.</p>
+<p><b>Ø6H7</b> im Kessel ist eine <b>Passbohrung</b>: Das Kurzzeichen H7 steht für ein enges Toleranzfeld. Die Bohrung wird gebohrt und mit der Reibahle auf Maß gerieben. Die genauen Abmaße stehen im Tabellenbuch (ISO-Passungen).</p>
+<h3>Oberfläche und Kanten</h3>
+<ul><li><b>Ra 6,3</b>: Die gemittelte Rauheit darf höchstens 6,3 µm betragen. Das erreichst du z. B. durch sauberes Feilen, Fräsen oder Drehen.</li>
+<li>Hinweise an den Flächen sagen, wie gefertigt wird: <b>gefeilt</b>, <b>gefräst</b>, <b>gedreht</b>, <b>vorgeschnitten, ausgeklinkt und gefeilt</b>.</li>
+<li>Das Kantensymbol (+0,2 / −0,1 −0,3) legt fest: Außenkanten werden leicht gebrochen (entgratet), Innenkanten bekommen keinen Grat.</li>
+<li><b>Fase 2 × 45°</b>: Die Kante wird 2 mm breit unter 45° abgeschrägt.</li></ul>
+<h3>Bohrungen, Gewinde und Senkungen</h3>
+<table><tr><th>Angabe</th><th>Bedeutung</th><th>Bohrer</th></tr>
+<tr><td>M4</td><td>metrisches Gewinde 4 mm</td><td>Kernloch Ø 3,3 mm</td></tr>
+<tr><td>M5</td><td>metrisches Gewinde 5 mm</td><td>Kernloch Ø 4,2 mm</td></tr>
+<tr><td>M8</td><td>metrisches Gewinde 8 mm</td><td>Kernloch Ø 6,8 mm</td></tr>
+<tr><td>2 × Ø 5,5 mit 90°-Senkung</td><td>Durchgangsbohrung für eine Senkschraube M5</td><td>Ø 5,5, dann 90° senken</td></tr>
+<tr><td>2 × Ø 4,5 mit 90°-Senkung (Dach)</td><td>Durchgangsbohrung für eine Senkschraube M4</td><td>Ø 4,5, dann 90° senken</td></tr>
+<tr><td>4 × Ø 10</td><td>vier Bohrungen mit 10 mm Durchmesser</td><td>Ø 10</td></tr></table>
+<div class="box">Faustregel Kernloch: Gewinde-Nenndurchmesser minus Steigung. M5 hat 0,8 mm Steigung → 5 − 0,8 = 4,2 mm.</div>
+<h3>XXYY stempeln</h3>
+<p>Auf Dach, Grundplatte, Kessel und Kesselblech steht „XXYY“: Hier stempelst du mit 4-mm-Schlagbuchstaben deine Initialen. XX = 1. und 2. Buchstabe des Vornamens, YY = 1. und 2. Buchstabe des Nachnamens.</p>`,
+kompakt:`
+<ul>
+<li>Schriftfeld: Benennung, Nummer, Werkstoff, Allgemeintoleranz, Oberfläche, Maßstab.</li>
+<li>S235JRC+C = Baustahl kaltgezogen · DC01 = Feinblech zum Biegen · DIN 1026 = U-Profil</li>
+<li>40-1 → 39 bis 40 mm · 10+0,3 → 10 bis 10,3 mm</li>
+<li>ISO 2768-m: über 6–30 ± 0,2, über 30–120 ± 0,3 · -c: ± 0,5 und ± 0,8</li>
+<li>Ø6H7 = Passbohrung: bohren und reiben.</li>
+<li>Ra 6,3 = maximale gemittelte Rauheit 6,3 µm.</li>
+<li>Kernloch = Nenndurchmesser − Steigung: M4 → 3,3 · M5 → 4,2 · M8 → 6,8</li>
+<li>Senkschraube M5 → Durchgang Ø 5,5 mit 90°-Senkung.</li>
+</ul>`,
+quiz:[
+{q:'Was bedeutet das Maß 40-1?',o:['40 bis 41 mm','39 bis 40 mm','40 mm ± 1 mm','genau 39 mm'],a:1,e:'Oberes Abmaß 0, unteres −1: Höchstmaß 40, Mindestmaß 39 mm.'},
+{q:'Was bedeutet 10+0,3?',o:['9,7 bis 10,3 mm','10 bis 10,3 mm','10,3 mm genau','9,7 bis 10 mm'],a:1,e:'Mindestmaß 10 mm, Höchstmaß 10,3 mm.'},
+{q:'Welche Abweichung erlaubt ISO 2768-m bei 100 mm?',o:['± 0,1 mm','± 0,2 mm','± 0,3 mm','± 0,8 mm'],a:2,e:'Über 30 bis 120 mm gilt bei „mittel“ ± 0,3 mm.'},
+{q:'Welchen Kernlochbohrer brauchst du für M5?',o:['Ø 5,0','Ø 4,2','Ø 3,3','Ø 5,5'],a:1,e:'5 mm minus 0,8 mm Steigung = 4,2 mm.'},
+{q:'Welchen Kernlochbohrer brauchst du für M4?',o:['Ø 3,3','Ø 4,0','Ø 3,5','Ø 4,5'],a:0,e:'4 mm minus 0,7 mm Steigung = 3,3 mm.'},
+{q:'Was bedeutet S235JRC+C?',o:['Edelstahl','kaltgezogener Baustahl mit 235 N/mm² Streckgrenze','Aluminium','Gusseisen'],a:1,e:'S235 = Baustahl mit 235 N/mm² Streckgrenze, +C = kaltgezogen.'},
+{q:'Was bedeutet Ø6H7?',o:['ein Gewinde M6','eine Passbohrung mit engem Toleranzfeld','eine Senkung','eine Fase'],a:1,e:'H7 ist ein ISO-Toleranzfeld für Bohrungen. Gebohrt und gerieben.'},
+{q:'Wofür ist die Bohrung Ø 5,5 mit 90°-Senkung?',o:['für ein Gewinde M5','für eine Senkschraube M5','für einen Stift Ø 5,5','für die Reibahle'],a:1,e:'Durchgangsbohrung für M5, die Senkung nimmt den Kopf der Senkschraube auf.'},
+{q:'Was heißt „Fase 2 × 45°“?',o:['zwei Bohrungen im Winkel 45°','Kante 2 mm breit unter 45° abschrägen','45 mm lang, 2 mm tief','2 Grad Neigung'],a:1,e:'Die Kante wird 2 mm breit unter 45° gebrochen.'}
+]};
+
+T.lok={nr:3,title:'Projekt Modell-Dampflok',area:'Grundplatte, Führerhaus, Dach, Kessel, Kesselblech',
+desc:'Die fünf Bauteile, ihre Fertigung und die Rechnung zur gestreckten Länge des Kesselblechs.',
+komplett:`
+<h3>Die fünf Bauteile</h3>
+<table class="stack"><thead><tr><th>Nr.</th><th>Teil</th><th>Werkstoff</th><th>Hauptmaße</th><th>Fertigung</th></tr></thead><tbody>
+<tr><td>1</td><td>Führerhausdach</td><td>S235JRC+C</td><td>45 × 31 × 5, Ecken R4</td><td>gefeilt, 2 × Ø 4,5 mit 90°-Senkung (Abstand 33), Fasen, XXYY gestempelt</td></tr>
+<tr><td>2</td><td>Grundplatte</td><td>S235JRC+C</td><td>100 × 45 × 15</td><td>gefeilt, Gewinde M4 und M5, 2 × Ø 5,5 mit Senkung, Fasen</td></tr>
+<tr><td>3</td><td>Führerhaus</td><td>S235JR, U-Profil DIN 1026</td><td>40-1 × 30-1, Länge 46</td><td>4 × Ø 10, 2 × M4, Maße 10+0,3 und 15+0,3, Fasen 2 × 45° beidseitig</td></tr>
+<tr><td>4</td><td>Kessel</td><td>S235JRC+C, Rund Ø 35</td><td>Länge 64, eine Seite auf 32 gefräst</td><td>gedreht und gefräst, Fase 3 × 45°, M5, M8, Passbohrung Ø6H7</td></tr>
+<tr><td>5</td><td>Kesselblech</td><td>DC01 verzinkt, 1 mm</td><td>70 lang, U-förmig 39 × 15, R1</td><td>vorgeschnitten, ausgeklinkt, gefeilt, gebogen, 2 × Ø 5,5</td></tr></tbody></table>
+<h3>Eine sinnvolle Arbeitsfolge (Beispiel Grundplatte)</h3>
+<ol><li>Rohteil prüfen und auf Länge sägen</li><li>Bezugskanten winklig feilen, dann auf Maß feilen (100 × 45)</li><li>Anreißen und körnen (Bohrungsmitten)</li><li>Kernlöcher und Durchgangsbohrungen bohren, senken</li><li>Gewinde schneiden (M4, M5)</li><li>Fasen feilen, entgraten, XXYY stempeln</li><li>Mit dem Messschieber prüfen und im Prüfprotokoll eintragen</li></ol>
+<div class="box"><b>Prüfen statt raten:</b> Jedes Maß mit Toleranz misst du nach. Liegt es zwischen Mindest- und Höchstmaß, ist es in Ordnung. Sonst nacharbeiten, solange noch Material da ist.</div>
+<h3>Kesselblech: gestreckte Länge berechnen</h3>
+<p>Auf der Zeichnung steht: „Gestreckte Länge ca. 67 mm, vorab rechnerisch prüfen!“ Beim Biegen wird die Außenseite gestreckt und die Innenseite gestaucht. Nur die <b>neutrale Faser</b> in der Mitte des Blechs behält ihre Länge. Deshalb rechnet man mit ihr.</p>
+<p>Annahme: Die Maße 39 und 15 sind Außenmaße, Blechdicke s = 1 mm, Innenradius r = 1 mm.</p>
+<table><tr><th>Abschnitt</th><th>Rechnung</th><th>Länge</th></tr>
+<tr><td>2 gerade Schenkel</td><td>2 · (15 − r − s) = 2 · 13</td><td>26 mm</td></tr>
+<tr><td>gerader Steg</td><td>39 − 2 · (r + s) = 39 − 4</td><td>35 mm</td></tr>
+<tr><td>2 Biegungen (je 90°)</td><td>2 · (π/2 · (r + s/2)) = π · 1,5</td><td>≈ 4,7 mm</td></tr>
+<tr><td><b>gestreckte Länge</b></td><td>26 + 35 + 4,7</td><td><b>≈ 65,7 mm</b></td></tr></table>
+<p>Mit dem Ausgleichswert aus dem Tabellenbuch (90°, s = 1, r = 1: v ≈ 1,9 mm) kommst du auf 15 + 39 + 15 − 2 · 1,9 ≈ 65,2 mm. Die Angabe „ca. 67 mm“ auf der Zeichnung liegt also etwas darüber. Rechne nach, schneide lieber etwas länger zu und feile nach dem Biegen auf Maß.</p>
+<p class="note">Ob 39 und 15 Außen- oder Innenmaße sind, siehst du an den Maßlinien in der Zeichnung. Bei Innenmaßen wird die gestreckte Länge entsprechend größer. Frag im Zweifel deinen Ausbilder.</p>`,
+kompakt:`
+<ul>
+<li>1 Dach 45 × 31 × 5 · 2 Grundplatte 100 × 45 × 15 · 3 Führerhaus aus U-Profil · 4 Kessel Ø 35 × 64, gedreht · 5 Kesselblech DC01, gebogen</li>
+<li>Arbeitsfolge: sägen → feilen → anreißen und körnen → bohren und senken → Gewinde → Fasen, entgraten, stempeln → prüfen</li>
+<li>Gestreckte Länge mit der neutralen Faser (Blechmitte) berechnen.</li>
+<li>Kesselblech: 26 + 35 + 4,7 ≈ 65,7 mm (bei Außenmaßen). Zeichnung sagt ca. 67 mm, also vorher nachrechnen.</li>
+<li>Jedes tolerierte Maß mit dem Messschieber prüfen.</li>
+</ul>`,
+quiz:[
+{q:'Aus welchem Werkstoff ist das Kesselblech?',o:['S235JRC+C','DC01 verzinkt','Aluminium','Messing'],a:1,e:'DC01 ist Feinblech zum Kaltumformen, verzinkt gegen Rost.'},
+{q:'Wie wird der Kessel hauptsächlich gefertigt?',o:['gegossen','gedreht (und eine Fläche gefräst)','gebogen','geschweißt'],a:1,e:'Rundmaterial Ø 35 wird gedreht, eine Seite auf 32 gefräst.'},
+{q:'Welche Länge behält beim Biegen ihre Länge?',o:['die Außenseite','die Innenseite','die neutrale Faser in der Blechmitte','keine'],a:2,e:'Außen wird gestreckt, innen gestaucht. Nur die neutrale Faser bleibt gleich lang.'},
+{q:'Was kommt in der Arbeitsfolge vor dem Bohren?',o:['Gewinde schneiden','Anreißen und körnen','Stempeln','Prüfprotokoll'],a:1,e:'Bohrungsmitten werden angerissen und gekörnt, damit der Bohrer nicht verläuft.'},
+{q:'Was bedeutet „XXYY gestempelt“?',o:['Werkstoffnummer','deine Initialen mit 4-mm-Schlagbuchstaben','Prüfzeichen des Meisters','Zeichnungsnummer'],a:1,e:'XX = erste zwei Buchstaben des Vornamens, YY = des Nachnamens.'},
+{q:'Woraus wird das Führerhaus hergestellt?',o:['aus Blech','aus U-Profil (DIN 1026)','aus Rundmaterial','aus Guss'],a:1,e:'DIN 1026 ist die Norm für U-Stahl.'},
+{q:'Ein Maß 10+0,3 misst 10,4 mm. Was tust du?',o:['passt, weiter','Ausschuss oder nacharbeiten, es ist über dem Höchstmaß','Messschieber wegwerfen','Zeichnung ändern'],a:1,e:'Höchstmaß ist 10,3 mm. 10,4 ist zu groß: nacharbeiten, wenn möglich.'}
+]};
+
+/* ---------- Prüfung ---------- */
+const EXAM={min:45,A:[
+T.messschieber.quiz[0],T.messschieber.quiz[2],T.messschieber.quiz[4],T.messschieber.quiz[5],T.zeichnung.quiz[0],T.zeichnung.quiz[2],
+T.zeichnung.quiz[3],T.zeichnung.quiz[7],T.lok.quiz[2],T.lok.quiz[6]],
+B:[
+{q:'1/20-Nonius: Der Nullstrich des Nonius steht zwischen 81 und 82 mm. Der Noniusstrich für 0,55 deckt sich mit einem Strich der Hauptskala. Beschreiben Sie, wie Sie ablesen, und geben Sie den Messwert an.',p:4,
+ m:'Zuerst lese ich die vollen Millimeter links vom Nonius-Nullstrich ab: 81 mm. Dann suche ich den Noniusstrich, der sich mit der Hauptskala deckt: 0,55 mm. Messwert: <b>81,55 mm</b>.'},
+{q:'Geben Sie für die Maße 40-1 und 15+0,3 jeweils Höchstmaß, Mindestmaß und Toleranz an.',p:4,
+ m:'40-1: Höchstmaß 40 mm, Mindestmaß 39 mm, Toleranz 1 mm. 15+0,3: Höchstmaß 15,3 mm, Mindestmaß 15 mm, Toleranz 0,3 mm. (je 2 Punkte)'},
+{q:'Rechnen Sie in Millimeter um: ¼", ¾" und 1⅛". Schreiben Sie den Rechenweg auf.',p:4,
+ m:'1" = 25,4 mm. ¼" = 0,25 · 25,4 = <b>6,35 mm</b>; ¾" = 0,75 · 25,4 = <b>19,05 mm</b>; 1⅛" = 1,125 · 25,4 = <b>28,575 mm ≈ 28,58 mm</b>.'},
+{q:'Nennen Sie die Kernlochdurchmesser für M4, M5 und M8 und begründen Sie, warum man nicht mit dem Nenndurchmesser bohrt.',p:4,
+ m:'M4 → Ø 3,3 · M5 → Ø 4,2 · M8 → Ø 6,8 (3 Punkte). Man bohrt kleiner, <b>weil</b> der Gewindebohrer das Gewinde aus dem Material schneidet. Mit dem Nenndurchmesser wäre kein Material für die Gewindegänge übrig (1 Punkt).'},
+{q:'Berechnen Sie die gestreckte Länge des Kesselblechs (U-Form, Außenmaße 15 / 39 / 15 mm, Blechdicke 1 mm, Innenradius 1 mm) über die neutrale Faser.',p:4,
+ m:'Schenkel: 2 · (15 − 1 − 1) = 26 mm. Steg: 39 − 2 · 2 = 35 mm. Biegungen: 2 · π/2 · (1 + 0,5) ≈ 4,7 mm. Gestreckte Länge ≈ <b>65,7 mm</b>.'}
+]};
+const GRADES=[[92,'1 · sehr gut'],[81,'2 · gut'],[67,'3 · befriedigend'],[50,'4 · ausreichend'],[30,'5 · mangelhaft'],[0,'6 · ungenügend']];
+
+/* ---------- Spiele ---------- */
+const BINS=[['A','Außen','große Messschenkel','#12505f'],['I','Innen','Schneiden oben','#1d7a46'],['T','Tiefe','Tiefenmessstange','#f26b1d'],['S','Absatz','Stirnflächen','#7a5ea8']];
+const SORT=[
+[['Durchmesser des Kessels Ø 35','A'],['Bohrung Ø 10 im Führerhaus','I'],['Tiefe der Gewindebohrung im Kessel','T'],['Breite der Grundplatte 45 mm','A'],['Stufe 10+0,3 am Führerhaus','S'],['Bohrung Ø 5,5 im Kesselblech','I']],
+[['Dicke des Führerhausdachs 5 mm','A'],['Tiefe einer Sacklochbohrung','T'],['Innenbreite des U-Profils','I'],['Höhe eines Absatzes am Drehteil','S'],['Länge des Kessels 64 mm','A'],['Passbohrung Ø6H7','I']],
+[['Abstand vom Absatz zur Stirnfläche 15+0,3','S'],['Tiefe der Ausklinkung 8 mm','T'],['Außenbreite Kesselblech 39 mm','A'],['Nutbreite','I'],['Bohrungstiefe M8','T'],['Schenkelhöhe 15 mm am Kesselblech','A'],['Stufenhöhe an der Grundplatte','S'],['Durchmesser einer Senkung','I']]];
+const SORTCFG={title:'Messart-Sortierer',levels:['Level 1: Lok-Bauteile','Level 2: Mehr Maße','Level 3: Gemischt, mit Zeitdruck (8 Sekunden pro Maß)'],
+ how:'Ein Maß kommt auf dem Band. Mit welcher Messart misst du es: außen, innen, Tiefe oder Absatz?',lost:'Keine Leben mehr. Schau dir in Thema 1 die vier Messarten an.',topic:'messschieber',topicName:'Thema 1'};
+
+const OILS=[{id:'33',n:'Bohrer Ø 3,3',k:'Ø 3,3',c:'#12505f'},{id:'42',n:'Bohrer Ø 4,2',k:'Ø 4,2',c:'#1d7a46'},{id:'45',n:'Bohrer Ø 4,5',k:'Ø 4,5',c:'#7a5ea8'},
+{id:'55',n:'Bohrer Ø 5,5',k:'Ø 5,5',c:'#c77d16'},{id:'58',n:'Bohrer Ø 5,8 + Reibahle Ø6H7',k:'Ø 5,8 + Reibahle',c:'#b3261e'},{id:'68',n:'Bohrer Ø 6,8',k:'Ø 6,8',c:'#f26b1d'},{id:'10',n:'Bohrer Ø 10',k:'Ø 10',c:'#3d8a4f'}];
+const OILTASKS=[
+{t:'Gewinde M5 in der Grundplatte',d:'Welchen Bohrer nimmst du für das Kernloch?',ok:k=>k==='Ø 4,2',w:'M5: 5 − 0,8 = 4,2 mm.'},
+{t:'Gewinde M4 im Führerhaus',d:'Welcher Kernlochbohrer?',ok:k=>k==='Ø 3,3',w:'M4: 4 − 0,7 = 3,3 mm.'},
+{t:'Gewinde M8 im Kessel',d:'Welcher Kernlochbohrer?',ok:k=>k==='Ø 6,8',w:'M8: 8 − 1,25 ≈ 6,8 mm.'},
+{t:'Durchgangsbohrung mit Senkung in der Grundplatte',d:'Für eine Senkschraube M5. Welcher Bohrer?',ok:k=>k==='Ø 5,5',w:'Durchgangsbohrung für M5: Ø 5,5, danach 90° senken.'},
+{t:'Bohrungen im Führerhausdach',d:'Für Senkschrauben M4. Welcher Bohrer?',ok:k=>k==='Ø 4,5',w:'Durchgangsbohrung für M4: Ø 4,5.'},
+{t:'Passbohrung Ø6H7 im Kessel',d:'Wie stellst du sie her?',ok:k=>k==='Ø 5,8 + Reibahle',w:'Passbohrungen werden etwas kleiner gebohrt und dann auf Maß gerieben.'},
+{t:'4 × Ø 10 im Führerhaus',d:'Welcher Bohrer?',ok:k=>k==='Ø 10',w:'Hier ist kein Gewinde, einfach Ø 10 bohren (bei großen Bohrungen vorbohren).'}];
+const OILCFG={title:'Bohrer-Theke',lost:'Keine Leben mehr. Schau dir in Thema 2 die Tabelle zu Bohrungen und Gewinden an.',topic:'zeichnung',topicName:'Thema 2'};
+
+/* ---------- Abzeichen ---------- */
+const BADGES=[['quiz-messschieber','Messschieber','Fachpraxis · Thema 1','#12505f'],['quiz-zeichnung','Zeichnungsleser','Fachpraxis · Thema 2','#7a5ea8'],
+['quiz-lok','Lok-Bauer','Fachpraxis · Thema 3','#b3261e'],['spiel-nonius','Nonius-Profi','Fachpraxis · Spiel','#f26b1d'],
+['spiel-sortieren','Messart-Profi','Fachpraxis · Spiel','#1d7a46'],['spiel-oel','Bohrer-Profi','Fachpraxis · Spiel','#c77d16'],['pruefung','Prüfung bestanden','Fachpraxis · Prüfung','#f26b1d']];
+function medal(k){
+ const m=BADGES.find(x=>x[0]===k),b=store.info(k),on=!!b,c=on?m[3]:'#9aa9ae',nm=on?(b.n||store.name()):'';
+ const long=m[1].length>15;
+ return `<svg class="medal${on?'':' off'}" viewBox="0 0 220 290" role="img" aria-label="Abzeichen ${esc(m[1])}${on?(nm?' für '+esc(nm):'')+(b.d?' am '+esc(b.d):''):', noch offen'}">
+ <path d="M72 160 L48 278 L82 262 L100 290 L112 172Z" fill="${c}" opacity=".8"/><path d="M148 160 L172 278 L138 262 L120 290 L108 172Z" fill="${c}" opacity=".8"/>
+ <circle cx="110" cy="110" r="100" fill="${c}"/><circle cx="110" cy="110" r="86" fill="#fff"/><circle cx="110" cy="110" r="79" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 5"/>
+ <text x="110" y="62" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#53656c">${esc(m[2])}</text>
+ <text x="110" y="98" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${long?21:26}" fill="#14232a"${long?' textLength="150" lengthAdjust="spacingAndGlyphs"':''}>${esc(m[1])}</text>
+ ${on?`<line x1="60" y1="110" x2="160" y2="110" stroke="${c}" stroke-width="2"/>
+ <text x="110" y="134" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="${nm.length>16?13:16}" fill="#14232a">${esc(nm||'Name fehlt')}</text>
+ <text x="110" y="155" text-anchor="middle" font-family="Barlow,sans-serif" font-size="13" fill="#53656c">${b.d?'am '+esc(b.d):''}${b.g?' · Note '+esc(String(b.g).split(' ')[0]):''}</text>`
+ :`<text x="110" y="140" text-anchor="middle" font-family="Barlow,sans-serif" font-size="14" fill="#53656c">noch offen</text>`}
+ </svg>`;
+}
+const bslot=k=>`<div class="bslot" data-k="${k}"></div>`;
+function fillSlots(root){
+ root.querySelectorAll('.bslot').forEach(el=>{
+  if(!store.name()){el.innerHTML=`<p><b>Geschafft!</b> Wie heißt du? Dein Name kommt auf das Abzeichen.</p><form><input aria-label="Dein Name" placeholder="Vor- und Nachname" maxlength="30" required><button class="btn">Abzeichen ausstellen</button></form>`;
+   el.querySelector('form').onsubmit=e=>{e.preventDefault();const v=el.querySelector('input').value.trim();if(v){store.setName(v);fillSlots(root)}};}
+  else el.innerHTML=medal(el.dataset.k)+'<p class="note">Mach einen Screenshot, wenn du es deiner Lehrkraft zeigen willst.</p>';
+ });
+}
+function medalSection(){
+ const nm=store.name(),n=BADGES.filter(([k])=>store.info(k)).length;
+ return `<section class="sec" id="abz"><div class="wrap"><h2>Meine Abzeichen · ${n} von ${BADGES.length}</h2>
+ <p class="lead">Für jedes abgeschlossene Modul bekommst du ein Abzeichen mit deinem Namen und dem Datum. Ein Thema ist abgeschlossen, wenn du das Quiz mit mindestens 80 % schaffst.</p>
+ <form class="namebox" id="nf" style="justify-content:flex-start"><label for="nm">Name auf den Abzeichen:</label><input id="nm" value="${esc(nm)}" placeholder="Vor- und Nachname" maxlength="30"><button class="btn ghost">Speichern</button></form>
+ <div class="medals">${BADGES.map(([k])=>`<button data-m="${k}" aria-label="Abzeichen groß anzeigen">${medal(k)}</button>`).join('')}</div>
+ <p class="note">Die Abzeichen werden nur in diesem Browser auf diesem Gerät gespeichert.</p></div></section>
+ <dialog class="big" id="dlg"><div id="dlgc"></div><div class="row"><button class="btn" id="dlgx">Schließen</button></div></dialog>`;
+}
+function bindMedals(){
+ const f=document.getElementById('nf');if(!f)return;
+ f.onsubmit=e=>{e.preventDefault();const v=document.getElementById('nm').value.trim();if(v){store.setName(v);viewStart();document.getElementById('abz').scrollIntoView()}};
+ const d=document.getElementById('dlg');document.getElementById('dlgx').onclick=()=>d.close();
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.getElementById('dlgc').innerHTML=medal(b.dataset.m);try{d.showModal()}catch(e){d.setAttribute('open','')}});
+}
+
+/* ---------- Ansichten ---------- */
+const app=document.getElementById('app');
+const topics=Object.keys(T);
+
+function lathe(){
+ const hs=[['messschieber',20,300,'Messschieber'],['zeichnung',250,300,'Zeichnungen lesen'],['lok',440,40,'Modell-Dampflok']];
+ return `<svg class="lathe" viewBox="0 0 640 380" role="img" aria-label="Messschieber, der den Kessel einer Modell-Dampflok misst">
+ <rect x="0" y="0" width="640" height="380" fill="#0d3f4b" rx="14"/>
+ <g stroke="#0a2e37" stroke-width="2">
+ <rect x="330" y="200" width="270" height="24" fill="#5d97a6" rx="3"/>
+ <circle cx="370" cy="236" r="18" fill="#3b7383"/><circle cx="430" cy="236" r="18" fill="#3b7383"/><circle cx="560" cy="236" r="18" fill="#3b7383"/>
+ <rect x="350" y="130" width="160" height="70" fill="#8aa9b2" rx="35"/>
+ <rect x="500" y="110" width="80" height="90" fill="#a9c3ca"/><rect x="490" y="100" width="100" height="14" fill="#cfdde1"/>
+ <rect x="372" y="104" width="16" height="26" fill="#3b7383"/>
+ </g>
+ <g stroke="#0a2e37" stroke-width="2">
+ <rect x="40" y="200" width="420" height="34" fill="#e3ecee"/>
+ <rect x="40" y="110" width="20" height="90" fill="#e3ecee"/><rect x="40" y="160" width="20" height="40" fill="#e3ecee"/>
+ <rect x="230" y="120" width="40" height="114" fill="#cfdde1" rx="4"/><rect x="230" y="234" width="80" height="22" fill="#cfdde1"/>
+ </g>
+ <g stroke="#14232a" stroke-width="1.5">${Array.from({length:40},(_,i)=>`<line x1="${70+i*10}" y1="200" x2="${70+i*10}" y2="${i%5?208:214}"/>`).join('')}</g>
+ <g stroke="#12505f" stroke-width="1.5">${Array.from({length:11},(_,i)=>`<line x1="${234+i*7}" y1="234" x2="${234+i*7}" y2="${i%5?242:248}"/>`).join('')}</g>
+ <text x="350" y="92" font-family="Barlow,sans-serif" font-size="13" fill="#cfe1e6">Kessel Ø 35</text>
+ ${hs.map(([id,x,y,l])=>{const w=l.length*8.4+44;return `<a class="hot" href="#${id}" aria-label="Thema ${l} öffnen"><rect x="${x}" y="${y}" width="${w}" height="32" rx="16" fill="#ffffff"/><text x="${x+14}" y="${y+21}" font-size="15" font-weight="700" fill="#12505f">${T[id].nr} · ${l}</text></a>`}).join('')}
+ </svg>`;
+}
+function topicCard(id){
+ const t=T[id],b=store.get();
+ return `<div class="card"><span class="num">Thema ${t.nr}</span><span class="k">${t.area}</span><h3>${t.title}</h3><p>${t.desc}</p>
+ <div class="tags"><span class="tag">Komplett</span><span class="tag">Kompakt</span><span class="tag ${b['quiz-'+id]?'got':''}">Quiz${b['quiz-'+id]?' · Abzeichen':''}</span></div>
+ <a class="btn" href="#${id}">Thema öffnen</a></div>`;
+}
+const GAMES=[['spiel-nonius','Nonius-Trainer','Thema 1','Lies den Messwert wie am echten Messschieber ab: 1/10-, 1/20- und 1/50-Nonius. 3 Level, 3 Leben.'],
+['spiel-sortieren','Messart-Sortierer','Thema 1','Maße der Lok-Teile rollen über das Band. Außen, innen, Tiefe oder Absatz?'],
+['spiel-oel','Bohrer-Theke','Thema 2','Gewinde, Durchgangsbohrung oder Passbohrung: Wähl den richtigen Bohrer für jede Bohrung der Lok.']];
+function gameCard([id,t,a,d]){const b=store.get();return `<div class="card"><span class="k">${a}</span><h3>${t}</h3><p>${d}</p><div class="tags"><span class="tag ${b[id]?'got':''}">${b[id]?'Abzeichen erhalten':'Abzeichen'}</span></div><a class="btn" href="#${id}">Spiel starten</a></div>`}
+
+function viewStart(){
+ const b=store.get(),n=BADGES.filter(([k])=>store.info(k)).length;
+ app.innerHTML=`<section class="hero"><div class="wrap">
+ <div><h1>Fachpraxis: Messen und die Modell-Dampflok</h1>
+ <p>Fachpraktischer Lernanteil: mit dem Messschieber prüfen, technische Zeichnungen lesen und die Bauteile der Modell-Dampflok fertigen. Wähle ein Thema im Bild oder unten in der Liste. Jedes Thema hat eine Komplett-Version, eine Kompakt-Version und ein Quiz.</p>
+ <div class="meta"><div><b>3</b><span>Themen</span></div><div><b>3</b><span>Spiele</span></div><div><b>${n}/7</b><span>Abzeichen</span></div></div></div>
+ <div>${lathe()}</div></div></section>
+ <section class="sec"><div class="wrap"><h2>Themen</h2><p class="lead">In der Reihenfolge des Unterrichts.</p><div class="grid">${topics.map(topicCard).join('')}</div></div></section>
+ <section class="sec" style="background:var(--pet2)"><div class="wrap"><h2>Prüfungssimulation</h2><p class="lead">Block B im IHK/PAL-Format: 45 Minuten, gebundene und ungebundene Aufgaben, Note nach IHK-Schlüssel.</p>
+ <div class="grid"><div class="card"><span class="k">Alle drei Themen</span><h3>Übung im Prüfungsformat</h3><p>Teil A: 10 Aufgaben mit einer richtigen Antwort (je 2 Punkte). Teil B: 5 Aufgaben mit eigener Antwort, die du danach mit der Musterlösung bewertest (je 4 Punkte).</p><div class="tags"><span class="tag">45 min</span><span class="tag">40 Punkte</span><span class="tag ${b.pruefung?'got':''}">${store.info('pruefung')?'Bestnote: '+esc(store.info('pruefung').g||''):'Note'}</span></div><a class="btn" href="#pruefung">Prüfung starten</a></div></div></div></section>
+ <section class="sec"><div class="wrap"><h2>Spiele</h2><p class="lead">Üben mit Tempo. Jedes Spiel gehört zu einem Thema.</p><div class="grid">${GAMES.map(gameCard).join('')}</div></div></section>`+medalSection();
+ bindMedals();
+}
+function viewSpiele(){app.innerHTML=`<section class="sec"><div class="wrap"><h2>Spiele</h2><p class="lead">Jedes Spiel gehört zu einem Thema.</p><div class="grid">${GAMES.map(gameCard).join('')}</div></div></section>`}
+
+function viewTopic(id){
+ const t=T[id];
+ app.innerHTML=`<div class="tbar"><div class="wrap"><div class="crumb"><a href="#start">Übersicht</a> · Thema ${t.nr}</div><h1>${t.title}</h1><div class="crumb">${t.area}</div>
+ <div class="tabs" role="tablist"><button data-tab="komplett" class="on">Komplett</button><button data-tab="kompakt">Kompakt</button><button data-tab="quiz">Quiz</button></div></div></div>
+ <div class="wrap"><div id="pane"></div></div>`;
+ const pane=document.getElementById('pane');
+ const show=tab=>{app.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  if(tab==='quiz')runQuiz(pane,t.quiz,'quiz-'+id,t.title);else pane.innerHTML=`<div class="doc">${t[tab]}${tab==='kompakt'?'<p><button class="btn" data-go="quiz">Jetzt das Quiz</button></p>':'<p><button class="btn" data-go="kompakt">Zur Kompakt-Version</button> <button class="btn ghost" data-go="quiz">Zum Quiz</button></p>'}</div>`;
+  pane.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);window.scrollTo(0,0)});};
+ app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+ show('komplett');
+}
+
+function runQuiz(el,qs,key,title){
+ qs=shuffle(qs);let i=0,score=0;
+ const step=()=>{
+  if(i>=qs.length){const p=Math.round(score/qs.length*100),pass=p>=80;if(pass)store.earn(key);
+   el.innerHTML=`<div class="quiz"><div class="result"><div class="big">${score} / ${qs.length}</div><p>${p} % richtig</p>${pass?`${bslot(key)}`:'<p>Für das Abzeichen brauchst du 80 %. Lies die Kompakt-Version und versuch es nochmal.</p>'}<div class="row"><button class="btn" id="again">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div></div>`;
+   fillSlots(el);el.querySelector('#again').onclick=()=>runQuiz(el,qs,key,title);return}
+  const q=qs[i];
+  el.innerHTML=`<div class="quiz"><div class="qhead"><span>Frage ${i+1} von ${qs.length}</span><span>${score} richtig</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+  <p class="qq">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${j+1} · ${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+   const j=+b.dataset.j,ok=j===q.a;if(ok)score++;
+   el.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('r')});if(!ok)b.classList.add('w');
+   el.querySelector('#fb').innerHTML=`<div class="expl"><b class="${ok?'r':'w'}">${ok?'Richtig.':'Nicht ganz.'}</b> ${esc(q.e)}</div><p><button class="btn" id="next">${i+1<qs.length?'Weiter':'Ergebnis'}</button></p>`;
+   const n=el.querySelector('#next');n.focus();n.onclick=()=>{i++;step()};});
+ };step();
+}
+
+/* ---------- Prüfung ---------- */
+let examTimer=null,blitzTimer=null;
+function viewExam(){
+ clearInterval(examTimer);
+ app.innerHTML=`<div class="wrap"><div class="exam"><div class="crumb"><a href="#start">Übersicht</a> · Prüfungssimulation</div><h1>Übung im Prüfungsformat · Fachpraxis</h1>
+ <p>Block B wie in der IHK/PAL-Prüfung. <b>Teil A</b>: Nur eine Antwort ist richtig (je 2 Punkte). <b>Teil B</b>: Antworte in den Feldern. Nach der Abgabe siehst du die Musterlösung und vergibst deine Punkte selbst. Hilfsmittel: Tabellenbuch. Zeit: ${EXAM.min} Minuten, gesamt 40 Punkte.</p>
+ <div class="box">Tipp: Rechne bei Teil B auf Papier im Rechenschema (Gegeben, Gesucht, Formel, Einsetzen, Ergebnis) und schreib das Ergebnis hier hinein.</div>
+ <button class="btn" id="go">Prüfung starten</button></div></div>`;
+ document.getElementById('go').onclick=startExam;
+}
+function startExam(){
+ const A=EXAM.A,B=EXAM.B;let left=EXAM.min*60,done=false;
+ app.innerHTML=`<div class="wrap"><div class="exam"><div class="exhead"><b>Prüfung Fachpraxis</b><span class="timer" id="tm"></span><button class="btn" id="sub">Abgeben</button></div>
+ <h2>Teil A · gebundene Aufgaben</h2>${A.map((q,i)=>`<div class="task" id="a${i}"><div class="tn">A${i+1} · 2 Punkte</div><div>${esc(q.q)}</div><ol>${q.o.map((o,j)=>`<li><label data-j="${j}"><input type="radio" name="a${i}" value="${j}">${j+1} · ${esc(o)}</label></li>`).join('')}</ol></div>`).join('')}
+ <h2>Teil B · ungebundene Aufgaben</h2>${B.map((q,i)=>`<div class="task" id="b${i}"><div class="tn">U${i+1} · ${q.p} Punkte</div><div>${esc(q.q)}</div><textarea aria-label="Antwort U${i+1}"></textarea><div class="mlw"></div></div>`).join('')}
+ <div id="res"></div></div></div>`;
+ const tm=document.getElementById('tm');
+ const tick=()=>{tm.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');tm.classList.toggle('low',left<300);if(left--<=0)finish()};
+ tick();examTimer=setInterval(tick,1000);
+ const bpts=B.map(()=>null);
+ const finish=()=>{if(done)return;done=true;clearInterval(examTimer);tm.textContent='abgegeben';document.getElementById('sub').remove();
+  let pa=0;A.forEach((q,i)=>{const t=document.getElementById('a'+i),s=t.querySelector('input:checked');t.classList.add('r');t.querySelectorAll('input').forEach(x=>x.disabled=true);
+   t.querySelectorAll('label').forEach(l=>{if(+l.dataset.j===q.a)l.classList.add('c');else if(s&&+s.value===+l.dataset.j)l.classList.add('x')});
+   if(s&&+s.value===q.a)pa+=2;t.insertAdjacentHTML('beforeend',`<div class="ml">${esc(q.e)}</div>`)});
+  B.forEach((q,i)=>{const t=document.getElementById('b'+i);t.querySelector('textarea').readOnly=true;
+   t.querySelector('.mlw').innerHTML=`<div class="ml"><b>Musterlösung:</b> ${q.m}</div><div class="pts">Deine Punkte: ${Array.from({length:q.p+1},(_,k)=>`<button data-k="${k}">${k}</button>`).join('')}</div>`;
+   t.querySelectorAll('.pts button').forEach(b=>b.onclick=()=>{bpts[i]=+b.dataset.k;t.querySelectorAll('.pts button').forEach(x=>x.classList.toggle('on',x===b));calc()})});
+  const res=document.getElementById('res');
+  const calc=()=>{const open=bpts.filter(x=>x===null).length,pb=bpts.reduce((s,x)=>s+(x||0),0),tot=pa+pb,pct=tot/40*100,g=GRADES.find(([m])=>pct>=m)[1];
+   const passed=!open&&pct>=50;if(passed){const prev=store.info('pruefung');if(!prev||!prev.g||+String(prev.g)[0]>+g[0])store.earn('pruefung',{g,better:true})}
+   res.innerHTML=`<div class="task" style="text-align:center"><h2>Ergebnis</h2><p>Teil A: <b>${pa} / 20</b> · Teil B: <b>${pb} / 20</b>${open?` (noch ${open} Aufgabe${open>1?'n':''} bewerten)`:''}</p><div class="result" style="padding:0"><div class="big">${tot} / 40</div><p>${de(pct,0)} % · Note <b>${g}</b></p></div>
+   ${passed?bslot('pruefung'):(!open?'<p>Ab Note 4 (50 %) gibt es das Abzeichen.</p>':'')}<table class="gradetbl"><tr><th>Punkte in %</th><th>Note</th></tr>${GRADES.map(([m,n],k)=>`<tr><td>${k?`${m} bis unter ${GRADES[k-1][0]}`:'100 bis 92'}</td><td>${n}</td></tr>`).join('')}</table>
+   <div class="row"><button class="btn" id="re">Neuer Versuch</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;
+   fillSlots(res);document.getElementById('re').onclick=viewExam};
+  calc();document.getElementById('a0').scrollIntoView({behavior:'smooth'});};
+ document.getElementById('sub').onclick=()=>{const miss=A.filter((_,i)=>!document.querySelector(`input[name=a${i}]:checked`)).length;
+  if(miss&&!document.getElementById('warn')){document.querySelector('.exhead').insertAdjacentHTML('afterend',`<div class="box" id="warn">Noch ${miss} Aufgabe${miss>1?'n':''} in Teil A offen. Nochmal auf „Abgeben“ tippen, um trotzdem abzugeben.</div>`);return}
+  finish()};
+}
+
+/* ---------- Spiel: Sortieren ---------- */
+function viewSort(){
+ let lvl=0,lives=3,pts=0,queue=[],cur=null,timer=null,left=0;
+ const hud=()=>`<div class="ghud"><span>Level <b>${lvl+1}</b>/3</span><span>Punkte <b>${pts}</b></span>${lvl===2?`<span>Zeit <b id="tl">${left}</b> s</span>`:''}<span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>`;
+ const intro=()=>{clearInterval(timer);const txt=SORTCFG.levels[lvl];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${SORTCFG.title}</h1>${hud()}<div class="station"><h3>${txt}</h3><p>${SORTCFG.how}</p><button class="btn" id="st">Los geht's</button></div></div></div>`;
+  document.getElementById('st').onclick=()=>{queue=shuffle(SORT[lvl]);next()}};
+ const next=()=>{clearInterval(timer);
+  if(lives<=0){app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div><p>${SORTCFG.lost}</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${SORTCFG.topic}">Zu ${SORTCFG.topicName}</a></div></div>`;document.getElementById('rs').onclick=viewSort;return}
+  if(!queue.length){lvl++;if(lvl>2){store.earn('spiel-sortieren');app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div>${bslot('spiel-sortieren')}<p>Alle drei Level geschafft.</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;fillSlots(app);document.getElementById('rs').onclick=viewSort;return}intro();return}
+  cur=queue.shift();left=8;
+  app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1>${hud()}<div class="belt run"><div class="part">${esc(cur[0])}</div></div><div class="bins">${BINS.map(([k,n,s,c])=>`<button data-k="${k}" style="--c:${c}">${n}<small>${s}</small></button>`).join('')}</div><div class="flash" id="fl" aria-live="polite"></div>`;
+  app.querySelectorAll('.bins button').forEach(b=>b.onclick=()=>answer(b.dataset.k));
+  if(lvl===2)timer=setInterval(()=>{left--;const e=document.getElementById('tl');if(e)e.textContent=left;if(left<=0)answer(null)},1000);
+ };
+ const answer=k=>{clearInterval(timer);const ok=k===cur[1],right=BINS.find(b=>b[0]===cur[1])[1];
+  if(ok)pts+=lvl===2?10+left:10;else lives--;
+  app.querySelectorAll('.bins button').forEach(b=>b.disabled=true);
+  const fl=document.getElementById('fl');fl.style.color=ok?'var(--ok)':'var(--bad)';fl.textContent=ok?'Richtig: '+right:(k?'Falsch. ':'Zu langsam. ')+'Richtig wäre: '+right;
+  setTimeout(next,ok?700:1800)};
+ intro();
+}
+
+/* ---------- Spiel: Ölregal ---------- */
+function viewOil(){
+ let i=0,lives=3,pts=0;const tasks=OILTASKS.slice(0,2).concat(shuffle(OILTASKS.slice(2)));
+ const draw=(msg='')=>{
+  if(lives<=0||i>=tasks.length){const win=lives>0;if(win)store.earn('spiel-oel');
+   app.innerHTML=`<div class="wrap"><div class="game"><h1>${OILCFG.title}</h1><div class="result"><div class="big">${pts} / ${tasks.length}</div>${win?bslot('spiel-oel'):`<p>${OILCFG.lost}</p>`}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${OILCFG.topic}">Zu ${OILCFG.topicName}</a></div></div></div></div>`;
+   fillSlots(app);document.getElementById('rs').onclick=viewOil;return}
+  const t=tasks[i];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${OILCFG.title}</h1>
+  <div class="ghud"><span>Auftrag <b>${i+1}</b>/${tasks.length}</span><span>Richtig <b>${pts}</b></span><span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>
+  <div class="station"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></div>
+  <div class="shelf">${OILS.map(o=>`<button class="can" data-id="${o.id}" style="--cc:${o.c}"><i></i><b>${esc(o.n)}</b><small>${esc(o.k)}</small></button>`).join('')}</div>
+  <div class="flash" id="fl" aria-live="polite">${msg}</div></div></div>`;
+  app.querySelectorAll('.can').forEach(b=>b.onclick=()=>{const o=OILS.find(x=>x.id===b.dataset.id);app.querySelectorAll('.can').forEach(x=>x.disabled=true);
+   const fl=document.getElementById('fl');
+   if(t.ok(o.k)){pts++;fl.style.color='var(--ok)';fl.textContent='Richtig: '+o.k+' ist das passende Teil.'}else{lives--;fl.style.color='var(--bad)';fl.textContent=o.k+' passt nicht. '+t.w}
+   i++;setTimeout(()=>draw(),t.ok(o.k)?900:2400)});
+ };draw();
+}
+
+/* ---------- Spiel: Nonius-Trainer ---------- */
+function noniusSVG(v,m){
+ const len=m.len,div=m.div,start=Math.floor(v)-4,end=Math.ceil(v+len)+4,range=end-start,s=Math.max(12,760/range),W=range*s,H=150,y0=70;
+ const X=mm=>((mm-start)*s).toFixed(1);let g='';
+ for(let mm=Math.max(0,start);mm<=end;mm++){const h=mm%10===0?26:mm%5===0?18:11;g+=`<line x1="${X(mm)}" y1="${y0-h}" x2="${X(mm)}" y2="${y0}" stroke="#14232a" stroke-width="1.4"/>`;if(mm%10===0)g+=`<text x="${X(mm)}" y="${y0-32}" text-anchor="middle" font-size="15" font-family="Barlow,sans-serif" fill="#14232a">${mm/10}</text>`}
+ const step=len/div;
+ for(let i=0;i<=div;i++){const mm=v+i*step,lab=i%m.labEvery===0,h=lab?24:13;g+=`<line x1="${X(mm)}" y1="${y0}" x2="${X(mm)}" y2="${y0+h}" stroke="#12505f" stroke-width="1.4"/>`;if(lab)g+=`<text x="${X(mm)}" y="${y0+40}" text-anchor="middle" font-size="13" font-family="Barlow,sans-serif" fill="#12505f">${i/m.labEvery*m.labVal}</text>`}
+ return `<svg width="${W.toFixed(0)}" height="${H}" viewBox="0 0 ${W.toFixed(0)} ${H}" role="img" aria-label="Hauptskala in Zentimetern und Nonius">
+ <rect x="0" y="${y0-48}" width="${W}" height="48" fill="#e7eef0"/><rect x="${X(v)-14}" y="${y0}" width="${(len*s+28).toFixed(1)}" height="58" fill="#cfe1e6" rx="4"/>${g}
+ <text x="6" y="16" font-size="12" font-family="Barlow,sans-serif" fill="#53656c">Hauptskala (Zahlen = cm)</text><text x="${X(v)-10}" y="${H-4}" font-size="12" font-family="Barlow,sans-serif" fill="#12505f">Nonius ${m.name}</text></svg>`;
+}
+function viewNonius(){
+ const MODES=[{name:'1/10',div:10,len:9,acc:0.1,labEvery:5,labVal:5,dec:1},{name:'1/20',div:20,len:39,acc:0.05,labEvery:2,labVal:1,dec:2},{name:'1/50',div:50,len:49,acc:0.02,labEvery:5,labVal:1,dec:2}];
+ const PER=4;let lvl=0,n=0,lives=3,pts=0,v=0;
+ const R=x=>Math.floor(Math.random()*x);
+ const hud=()=>`<div class="ghud"><span>Level <b>${lvl+1}</b>/3 · Nonius ${MODES[lvl].name}</span><span>Richtig <b>${pts}</b></span><span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>`;
+ const done=win=>{if(win)store.earn('spiel-nonius');
+  app.querySelector('.game').innerHTML=`<h1>Nonius-Trainer</h1><div class="result"><div class="big">${pts} / ${PER*3}</div>${win?bslot('spiel-nonius'):'<p>Keine Leben mehr. Lies in Thema 1 nach, wie man den Nonius abliest.</p>'}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#messschieber">Zu Thema 1</a></div></div>`;
+  fillSlots(app);document.getElementById('rs').onclick=viewNonius};
+ const round=()=>{
+  if(lives<=0)return done(false);
+  if(n>=PER){lvl++;n=0;if(lvl>2)return done(true)}
+  const m=MODES[lvl],k=R(m.div);v=+(10+R(110)+k*m.acc).toFixed(2);
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Nonius-Trainer</h1>${hud()}
+  <div class="station"><h3>Aufgabe ${n+1} von ${PER}: Lies den Messwert ab</h3><p>Volle Millimeter links vom Nonius-Nullstrich, dann den deckungsgleichen Noniusstrich suchen. Genauigkeit ${de(m.acc,2)} mm. Auf dem Handy kannst du die Skala seitlich schieben.</p>
+  <div class="scroll" style="border:1px solid var(--line);border-radius:10px;background:#fff">${noniusSVG(v,m)}</div>
+  <form id="fm" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center"><input id="ans" inputmode="decimal" autocomplete="off" aria-label="Messwert in mm" placeholder="z. B. 23,45" style="font-size:20px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:170px"><span>mm</span><button class="btn">Prüfen</button></form>
+  <div class="flash" id="fl" style="text-align:left" aria-live="polite"></div></div></div></div>`;
+  const fm=document.getElementById('fm');document.getElementById('ans').focus();
+  fm.onsubmit=e=>{e.preventDefault();const a=parseFloat(document.getElementById('ans').value.replace(',','.'));if(isNaN(a))return;
+   const ok=Math.abs(a-v)<m.acc/2,fl=document.getElementById('fl');fm.querySelector('button').disabled=true;
+   if(ok){pts++;fl.style.color='var(--ok)';fl.textContent='Richtig: '+de(v,m.dec)+' mm'}else{lives--;fl.style.color='var(--bad)';fl.textContent='Leider nicht. Richtig: '+de(v,m.dec)+' mm ('+Math.floor(v)+' mm + '+de(v-Math.floor(v),2)+' mm)'}
+   n++;fl.insertAdjacentHTML('afterend','<p><button class="btn" id="nx">Weiter</button></p>');const nx=document.getElementById('nx');nx.focus();nx.onclick=round};
+ };
+ app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Nonius-Trainer</h1><div class="station"><h3>Ablesen wie am echten Messschieber</h3><p>Drei Level: 1/10-, 1/20- und 1/50-Nonius, je ${PER} Aufgaben, 3 Leben. Tippe den Messwert in mm ein, mit Komma.</p><button class="btn" id="go">Start</button></div></div></div>`;
+ document.getElementById('go').onclick=round;
+}
+
+/* ---------- Router ---------- */
+const routes={abzeichen:()=>{viewStart();requestAnimationFrame(()=>document.getElementById('abz').scrollIntoView())},start:viewStart,spiele:viewSpiele,pruefung:viewExam,'spiel-sortieren':viewSort,'spiel-oel':viewOil,'spiel-nonius':viewNonius};
+function route(){
+ clearInterval(examTimer);clearInterval(blitzTimer);
+ const h=location.hash.slice(1)||'start';
+ if(T[h])viewTopic(h);else(routes[h]||viewStart)();
+ document.querySelectorAll('#topnav a').forEach(a=>a.classList.toggle('on',a.dataset.r===h||(a.dataset.r==='spiele'&&h.startsWith('spiel'))));
+ if(h!=='abzeichen')window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

@@ -75,7 +75,10 @@ const F=[
   topics:['Warum Deutsch an der Berufsschule?','Texte markieren','Operatoren','Fachtexte zusammenfassen'],extra:'Prüfungssimulation · 3 Spiele'},
  {id:'ethik',href:'ethik/',area:'Allgemeinbildung',title:'Ethik',c:'#1d7a46',key:'ethik-badges',total:7,
   desc:'Werte, Respekt und Kommunikation im Betrieb und in einer vielfältigen Gesellschaft.',
-  topics:['Ethik und Moral','Respekt, Toleranz und Akzeptanz','Kommunikations- und Feedbackregeln','Feste und Traditionen'],extra:'Prüfungssimulation · 2 Spiele'}
+  topics:['Ethik und Moral','Respekt, Toleranz und Akzeptanz','Kommunikations- und Feedbackregeln','Feste und Traditionen'],extra:'Prüfungssimulation · 2 Spiele'},
+ {id:'fachpraxis',href:'fachpraxis/',area:'Fachpraktischer Lernanteil',title:'Fachpraxis',c:'#c77d16',key:'fachpraxis-badges',total:7,
+  desc:'Mit dem Messschieber prüfen, Zeichnungen lesen und die Modell-Dampflok bauen.',
+  topics:['Der Messschieber','Technische Zeichnungen lesen','Projekt Modell-Dampflok'],extra:'Prüfungssimulation · 3 Spiele mit Nonius-Trainer'}
 ];
 const got=k=>{try{const b=JSON.parse(localStorage.getItem(k)||'{}');return Object.keys(b).filter(x=>b[x]).length}catch(e){return 0}};
 let sum=0;
