@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernmodule LF 3 Fertigungsverfahren</title>
+<meta name="claude:search" content="Interaktive Lernmodule für die Berufsschule zum Lernfeld 3 Fertigungsverfahren: Mathe-Grundlagen, Fertigungsverfahren und Wirkprinzipien, Lösbarkeit von Verbindungen und Scherfestigkeit von Steckbolzen. Jedes Thema hat Komplett- und Kompakt-Version und Quiz, dazu Prüfungssimulation, drei Lernspiele und Abzeichen. Industrielles Design mit einer beschrifteten Säulenbohrmaschine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f4,#0e1a1e);--card:light-dark(#ffffff,#16262c);--ink:light-dark(#14232a,#e7eef0);--mute:light-dark(#53656c,#9db2b9);--line:light-dark(#d9dfdf,#2a3d44);--pet:#12505f;--pet2:light-dark(#e3eef0,#1b3a43);--acc:#f26b1d;--ok:light-dark(#1d7a46,#5fd18f);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--pet);background:var(--pet);color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--pet);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+header.top .logo{font:700 22px "Barlow Condensed",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+header.top .logo i{display:inline-block;width:26px;height:26px;border-radius:6px;background:var(--acc)}
+header.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+header.top nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+header.top nav a:hover,header.top nav a.on{background:rgba(255,255,255,.14)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../"><i></i>Lernmodule</a>
+  <nav id="topnav">
+    <a href="../">Alle Fächer</a>
+    <a href="#start" data-r="start">LF 3</a>
+    <a href="#pruefung" data-r="pruefung">Prüfung</a>
+    <a href="#spiele" data-r="spiele">Spiele</a>
+    <a href="#abzeichen" data-r="abzeichen">Abzeichen</a>
+  </nav>
+</div></header>
+
+<main id="app"></main>
+
+<style>
+.hero{background:var(--pet);color:#fff;padding:26px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;align-items:center}
+.hero p{font-size:18px;max-width:34em;color:#d8e8ec}
+.hero .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+.hero .meta b{display:block;font:700 34px "Barlow Condensed",sans-serif;color:var(--acc)}
+.hero .meta span{font-size:14px;color:#cfe1e6}
+.lathe{width:100%;height:auto;display:block}
+.lathe .hot{cursor:pointer}
+.lathe .hot:hover rect,.lathe .hot:focus rect{fill:var(--acc)}
+.lathe text{font-family:Barlow,sans-serif}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.sec{padding:34px 0}
+.sec h2{margin-bottom:6px}.sec .lead{color:var(--mute);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .k{font-size:13px;color:var(--mute);font-weight:600}
+.card h3{margin:0}
+.card p{margin:0;color:var(--mute);flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--pet2);color:var(--ink)}
+.tag.got{background:var(--acc);color:#fff}
+.card .btn{align-self:flex-start;margin-top:6px}
+.num{font:700 15px "Barlow Condensed",sans-serif;color:#fff;background:var(--acc);border-radius:6px;padding:1px 8px;align-self:flex-start}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
+</style>
+
+<style>
+.tbar{background:var(--card);border-bottom:1px solid var(--line)}
+.tbar .wrap{padding-top:18px}
+.crumb{font-size:14px;color:var(--mute)}
+.crumb a{font-weight:600}
+.tabs{display:flex;gap:4px;margin-top:10px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:12px 16px;min-height:44px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+.doc{max-width:820px;padding:26px 0 50px}
+.doc h3{margin-top:28px;font-size:26px}
+.doc p,.doc li{max-width:68ch}
+.doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+.doc th,.doc td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--pet2)}
+.box{border-left:5px solid var(--acc);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0}
+.box.p{border-color:var(--pet)}
+.formula{font:700 clamp(30px,5vw,44px) "Barlow Condensed",sans-serif;text-align:center;padding:18px;border:2px solid var(--ink);border-radius:12px;margin:14px 0;background:var(--card)}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.four div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,var(--pet));border-radius:10px;padding:12px}
+.four b{font:700 22px "Barlow Condensed",sans-serif;display:block}
+.four small{color:var(--mute);display:block}
+.scheme{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.scheme div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.scheme dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 8px;margin:6px 0 0;font-size:15px}
+.scheme dt{color:var(--mute)}.scheme dd{margin:0}
+.kz{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.kz span{font:700 30px "Barlow Condensed",sans-serif;min-width:52px;text-align:center;padding:6px 10px;border-radius:8px;color:#fff;background:var(--pet)}
+.kz span:nth-child(2),.kz span:nth-child(3){background:var(--acc)}
+.kz span:last-child{background:var(--ink);color:var(--bg)}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.doc table{font-size:14px}}
+</style>
+
+<style>
+.quiz{max-width:760px;padding:26px 0 50px}
+.qhead{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-weight:600;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:9px;margin:8px 0 18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qq{font-size:20px;font-weight:600;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px 14px;min-height:48px}
+.opts button:hover:not(:disabled){border-color:var(--pet)}
+.opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.expl{margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--pet2)}
+.expl b.r{color:var(--ok)}.expl b.w{color:var(--bad)}
+.result{text-align:center;padding:30px 0}
+.result .big{font:700 64px "Barlow Condensed",sans-serif;color:var(--acc)}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;background:var(--acc);color:#fff;font-weight:700;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.medal{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.medal.off{opacity:.45}
+.bslot{margin:14px auto;max-width:320px;text-align:center}
+.bslot .medal{max-width:260px}
+.bslot form,.namebox{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:10px}
+.bslot input,.namebox input{font-size:16px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:220px}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin-top:16px}
+.medals button{border:0;background:none;padding:6px;border-radius:12px;color:var(--ink)}
+.medals button:hover{background:var(--card)}
+dialog.big{border:0;border-radius:16px;padding:22px;background:var(--card);color:var(--ink);max-width:min(92vw,380px)}
+dialog.big::backdrop{background:rgba(0,0,0,.55)}
+dialog.big .medal{max-width:300px}
+</style>
+
+<style>
+.exam{max-width:860px;padding:26px 0 60px}
+.exhead{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.timer{font:700 30px "Barlow Condensed",sans-serif}
+.timer.low{color:var(--bad)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.task .tn{font:700 18px "Barlow Condensed",sans-serif;color:var(--acc)}
+.task ol{margin:8px 0 0;padding-left:0;list-style:none;display:grid;gap:6px}
+.task label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.task label input{width:20px;height:20px;margin-top:2px;flex:none}
+.task textarea{width:100%;min-height:110px;font:16px/1.5 Barlow,sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.ml{margin-top:10px;padding:12px;border-radius:8px;background:var(--pet2)}
+.pts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.pts button{min-width:44px;min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.pts button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.task.r label.c{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.task.r label.x{border-color:var(--bad)}
+.gradetbl td,.gradetbl th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+.gradetbl{border-collapse:collapse;margin:10px auto}
+</style>
+
+<style>
+.game{max-width:900px;padding:22px 0 60px}
+.ghud{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--pet);color:#fff;border-radius:12px;padding:10px 16px}
+.ghud b{font:700 24px "Barlow Condensed",sans-serif}
+.lives span{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--acc);margin-right:4px}
+.lives span.off{background:rgba(255,255,255,.25)}
+.belt{position:relative;margin:18px 0;height:120px;border-radius:12px;background:repeating-linear-gradient(90deg,var(--line) 0 22px,transparent 22px 44px),var(--card);border:2px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.belt.run{animation:belt 1s linear infinite}
+@keyframes belt{to{background-position:44px 0,0 0}}
+.part{background:var(--card);border:3px solid var(--ink);border-radius:10px;padding:12px 18px;font-weight:700;font-size:18px;max-width:90%;text-align:center;box-shadow:0 6px 0 var(--line);animation:drop .35s ease-out}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bins button{min-height:84px;border-radius:12px;border:3px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--ink);font:700 22px "Barlow Condensed",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bins button small{font:500 13px Barlow,sans-serif;color:var(--mute)}
+.flash{min-height:28px;margin-top:10px;font-weight:600;text-align:center}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.can{border:2px solid var(--line);border-radius:12px 12px 8px 8px;background:var(--card);color:var(--ink);padding:12px 8px;min-height:130px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.can i{display:block;width:46px;height:54px;border-radius:6px 6px 4px 4px;background:var(--cc);position:relative}
+.can i::before{content:"";position:absolute;top:-8px;left:12px;width:14px;height:8px;background:var(--cc);border-radius:2px}
+.can b{font-size:15px}.can small{color:var(--mute);font-size:13px}
+.station{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.station h3{margin:0 0 6px}
+.drive{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.ctrl{display:grid;gap:10px;margin-top:10px}
+.ctrl input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.ctrl input[type=number]{font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:160px}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.readout div{background:var(--pet2);border-radius:10px;padding:10px}
+.readout b{display:block;font:700 26px "Barlow Condensed",sans-serif}
+.readout small{color:var(--mute)}
+.wheel{transform-origin:center;transform-box:fill-box}
+.spin .wheel{animation:spin 1.2s linear infinite}
+.slip .wheel.m{animation:spin .4s linear infinite}
+.slip .wheel.g,.spin .wheel.g{animation:spin .8s linear infinite}
+.slip .slide{animation:slide .7s ease-in infinite}
+@keyframes slide{to{transform:translateX(-60px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+
+<footer><div class="wrap">Lernmodule für die Berufsschule · LF 3 Fertigungsverfahren · erstellt aus Unterrichtsmaterial der Klasse MGF 10a. Hersteller, Maschinen und Firmen in den Aufgaben sind fiktiv. Tabellenbuch-Seiten beziehen sich auf das Tabellenbuch Metall.<br><small>Erstellt von Bastian Peuntinger mit Claude</small></div></footer>
+
+<script>
+{
+/* ---------- Speicher (Abzeichen) ---------- */
+const store={get(){try{return JSON.parse(localStorage.getItem('lf3-badges')||'{}')}catch(e){return {}}},
+  set(k,v){try{const b=store.get();b[k]=v;localStorage.setItem('lf3-badges',JSON.stringify(b))}catch(e){}},
+  name(){try{return localStorage.getItem('lf4-name')||''}catch(e){return ''}},
+  setName(n){try{localStorage.setItem('lf4-name',n);const b=store.get();for(const k in b)if(b[k]&&!b[k].n)b[k].n=n;localStorage.setItem('lf3-badges',JSON.stringify(b))}catch(e){}},
+  info(k){const v=store.get()[k];if(!v)return null;if(v===true)return {d:''};if(typeof v==='string')return {d:'',g:v};return v},
+  earn(k,extra){const old=store.info(k);if(old&&!(extra&&extra.better))return;const n=store.name();store.set(k,Object.assign({d:today()},n?{n}:{},extra&&extra.g?{g:extra.g}:{}))}};
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const de=(n,d=0)=>n.toLocaleString('de-DE',{maximumFractionDigits:d,minimumFractionDigits:0});
+
+/* ---------- Themen ---------- */
+const T={};
+
+T.mathe1={nr:1,title:'Mathe: Rechnen und Brüche',area:'Grundlagen Mathematik · Lernfeld 1–4',
+desc:'Punkt vor Strich, Klammern und Bruchrechnen, so wie du es in der Werkstatt und im Lager brauchst.',
+komplett:`
+<p>In der Werkstatt rechnest du ständig: Gesamtlängen, Gewichte, Stückzahlen. Damit jeder auf dasselbe Ergebnis kommt, gelten feste Rechenregeln.</p>
+<h3>Punkt vor Strich</h3>
+<div class="box"><b>Erst multiplizieren und dividieren (Punktrechnung), dann addieren und subtrahieren (Strichrechnung).</b></div>
+<table><tr><th>Aufgabe</th><th>So rechnest du</th><th>Ergebnis</th></tr>
+<tr><td>8 + 6 · 4</td><td>erst 6 · 4 = 24, dann 8 + 24</td><td><b>32</b></td></tr>
+<tr><td>28 + 3 · 4 − 5</td><td>erst 3 · 4 = 12, dann 28 + 12 − 5</td><td><b>35</b></td></tr>
+<tr><td>32 : 2 + 8 · 3</td><td>16 + 24</td><td><b>40</b></td></tr></table>
+<p><b>Beispiel Werkstatt:</b> Drei Teile wiegen je 8 kg, drei weitere je 6 kg und eines 22 kg. Gesamtmasse: 3 · 8 kg + 3 · 6 kg + 22 kg = 24 kg + 18 kg + 22 kg = <b>64 kg</b>.</p>
+<h3>Klammern</h3>
+<div class="box"><b>Was in Klammern steht, wird zuerst gerechnet. Dann gilt wieder Punkt vor Strich.</b></div>
+<table><tr><th>Aufgabe</th><th>So rechnest du</th><th>Ergebnis</th></tr>
+<tr><td>(12 + 2) · 3</td><td>erst 12 + 2 = 14, dann 14 · 3</td><td><b>42</b></td></tr>
+<tr><td>4 · (8 − 3) + 6</td><td>4 · 5 + 6 = 20 + 6</td><td><b>26</b></td></tr></table>
+<p><b>Beispiel Werkstatt:</b> Drei Stücke von je 300 mm + 200 mm und zwei Stücke von je 400 mm + 150 mm werden aus Rundstahl gesägt. Benötigt: 3 · (300 mm + 200 mm) + 2 · (400 mm + 150 mm) = 1 500 mm + 1 100 mm = <b>2 600 mm = 2,6 m</b>.</p>
+<h3>Brüche: die Begriffe</h3>
+<p>Ein Bruch wie ¾ besteht aus dem <b>Zähler</b> (oben, 3) und dem <b>Nenner</b> (unten, 4). Der Nenner sagt, in wie viele gleiche Teile das Ganze geteilt wird. Der Zähler sagt, wie viele Teile du nimmst. Eine gemischte Zahl wie 2¼ heißt 2 Ganze und ¼, also 9/4.</p>
+<h3>Die Rechenregeln für Brüche</h3>
+<table class="stack"><thead><tr><th>Regel</th><th>So geht's</th><th>Beispiel</th></tr></thead><tbody>
+<tr><td>Kürzen</td><td>Zähler und Nenner durch die gleiche Zahl teilen</td><td>6/8 = 3/4 (beide durch 2)</td></tr>
+<tr><td>Erweitern</td><td>Zähler und Nenner mit der gleichen Zahl malnehmen</td><td>3/4 = 15/20 (beide mal 5)</td></tr>
+<tr><td>Addieren, Subtrahieren</td><td>erst gleichnamig machen (gleicher Nenner = Hauptnenner), dann die Zähler rechnen</td><td>1/4 + 1/8 = 2/8 + 1/8 = 3/8</td></tr>
+<tr><td>Multiplizieren</td><td>Zähler mal Zähler, Nenner mal Nenner</td><td>2/3 · 3/4 = 6/12 = 1/2</td></tr>
+<tr><td>Dividieren</td><td>mit dem Kehrwert des zweiten Bruchs malnehmen</td><td>1/2 : 1/4 = 1/2 · 4/1 = 2</td></tr>
+<tr><td>Bruch in Dezimalzahl</td><td>Zähler durch Nenner teilen</td><td>3/8 = 3 : 8 = 0,375</td></tr></tbody></table>
+<h3>Brüche im Alltag</h3>
+<table><tr><th>Bruch</th><th>in Gramm</th></tr>
+<tr><td>¼ kg</td><td>250 g</td></tr><tr><td>⅛ kg</td><td>125 g</td></tr><tr><td>⅜ kg</td><td>375 g</td></tr><tr><td>¾ kg</td><td>750 g</td></tr><tr><td>⅕ kg</td><td>200 g</td></tr><tr><td>2¼ kg</td><td>2 250 g</td></tr></table>
+<p><b>Beispiel Lager:</b> Aus einem Vorrat von 50 kg werden 300 g, 2,5 kg, ¼ kg, 700 g, 2¼ kg, ¾ kg und 10 kg entnommen. Alles in kg: 0,3 + 2,5 + 0,25 + 0,7 + 2,25 + 0,75 + 10 = 16,75 kg. Es bleiben 50 kg − 16,75 kg = <b>33,25 kg</b>.</p>
+<div class="box p"><b>Tipp:</b> Rechne vor dem Zusammenzählen alles in dieselbe Einheit um. Gramm und Kilogramm gemischt geben sonst falsche Ergebnisse.</div>`,
+kompakt:`
+<ul>
+<li><b>Klammern zuerst</b>, dann <b>Punkt vor Strich</b> (· und : vor + und −).</li>
+<li>Zähler oben, Nenner unten. 2¼ = 9/4.</li>
+<li><b>Kürzen</b>: oben und unten durch die gleiche Zahl. <b>Erweitern</b>: oben und unten mal die gleiche Zahl.</li>
+<li><b>Plus und Minus</b>: erst gleichnamig machen, dann Zähler rechnen.</li>
+<li><b>Mal</b>: Zähler · Zähler, Nenner · Nenner. <b>Geteilt</b>: mit dem Kehrwert malnehmen.</li>
+<li>Bruch → Dezimalzahl: Zähler : Nenner. ¼ = 0,25 · ⅛ = 0,125 · ¾ = 0,75</li>
+<li>Vor dem Zusammenzählen alles in dieselbe Einheit umrechnen.</li>
+</ul>`,
+quiz:[
+{q:'Was ergibt 8 + 6 · 4?',o:['56','32','24','18'],a:1,e:'Punkt vor Strich: 6 · 4 = 24, dann 8 + 24 = 32.'},
+{q:'Was ergibt (12 + 2) · 3?',o:['18','38','42','26'],a:2,e:'Klammer zuerst: 12 + 2 = 14, dann 14 · 3 = 42.'},
+{q:'Wie viel Gramm sind ⅜ kg?',o:['125 g','300 g','375 g','380 g'],a:2,e:'1 kg = 1 000 g. 1 000 g : 8 · 3 = 125 g · 3 = 375 g.'},
+{q:'Was ergibt 1/4 + 1/8?',o:['2/12','3/8','1/6','2/8'],a:1,e:'Gleichnamig machen: 1/4 = 2/8. Dann 2/8 + 1/8 = 3/8.'},
+{q:'Was ergibt 2/3 · 3/4?',o:['1/2','5/7','6/7','8/9'],a:0,e:'Zähler mal Zähler: 2 · 3 = 6. Nenner mal Nenner: 3 · 4 = 12. 6/12 gekürzt = 1/2.'},
+{q:'Wie dividierst du durch einen Bruch?',o:['Zähler durch Zähler, Nenner durch Nenner','Mit dem Kehrwert des zweiten Bruchs malnehmen','Erst gleichnamig machen','Gar nicht, das geht nicht'],a:1,e:'Durch einen Bruch teilen heißt, mit seinem Kehrwert malnehmen: 1/2 : 1/4 = 1/2 · 4 = 2.'},
+{q:'Kürze 12/16 so weit wie möglich.',o:['6/8','3/4','4/3','2/3'],a:1,e:'12 und 16 sind beide durch 4 teilbar: 12 : 4 = 3, 16 : 4 = 4. Also 3/4.'},
+{q:'Welche gemischte Zahl ist 9/4?',o:['2¼','4½','1¾','2½'],a:0,e:'9 : 4 = 2 Rest 1. Also 2 Ganze und 1/4.'},
+{q:'Du brauchst 3 · (300 mm + 200 mm). Wie viel ist das?',o:['1 100 mm','1 500 mm','900 mm','800 mm'],a:1,e:'Klammer zuerst: 500 mm. Dann 3 · 500 mm = 1 500 mm.'}
+]};
+
+T.mathe2={nr:2,title:'Mathe: Einheiten, Potenzen und Formeln',area:'Grundlagen Mathematik · Lernfeld 1–4',
+desc:'Einheiten umrechnen, Zehnerpotenzen, Gleichungen lösen, Formeln umstellen und der Satz des Pythagoras.',
+komplett:`
+<h3>Das internationale Einheitensystem (SI)</h3>
+<p>Seit der Meterkonvention von 1875 gelten einheitliche Maße. Heute verwenden wir das SI. Es hat sieben Basisgrößen. Für die Metalltechnik sind diese wichtig:</p>
+<table><tr><th>Basisgröße</th><th>Einheit</th><th>Zeichen</th></tr>
+<tr><td>Länge</td><td>Meter</td><td>m</td></tr><tr><td>Masse</td><td>Kilogramm</td><td>kg</td></tr><tr><td>Zeit</td><td>Sekunde</td><td>s</td></tr>
+<tr><td>Elektrische Stromstärke</td><td>Ampere</td><td>A</td></tr><tr><td>Temperatur</td><td>Kelvin</td><td>K</td></tr></table>
+<p>Daraus sind andere Einheiten <b>abgeleitet</b>: Kraft in Newton (N), Druck in Pascal (Pa) oder bar, Energie in Joule (J), Leistung in Watt (W), Spannung in Volt (V).</p>
+<h3>Vorsätze</h3>
+<table class="scroll"><tr><th>Vorsatz</th><th>Zeichen</th><th>Faktor</th><th>Beispiel</th></tr>
+<tr><td>Giga</td><td>G</td><td>10⁹ = 1 000 000 000</td><td>1 GW = 1 000 MW</td></tr>
+<tr><td>Mega</td><td>M</td><td>10⁶ = 1 000 000</td><td>1 MW = 1 000 000 W</td></tr>
+<tr><td>Kilo</td><td>k</td><td>10³ = 1 000</td><td>1 km = 1 000 m</td></tr>
+<tr><td>Hekto</td><td>h</td><td>10² = 100</td><td>1 hl = 100 l</td></tr>
+<tr><td>Deka</td><td>da</td><td>10¹ = 10</td><td>1 daN = 10 N</td></tr>
+<tr><td>Dezi</td><td>d</td><td>10⁻¹ = 0,1</td><td>1 dm = 0,1 m</td></tr>
+<tr><td>Zenti</td><td>c</td><td>10⁻² = 0,01</td><td>1 cm = 0,01 m</td></tr>
+<tr><td>Milli</td><td>m</td><td>10⁻³ = 0,001</td><td>1 mm = 0,001 m</td></tr>
+<tr><td>Mikro</td><td>µ</td><td>10⁻⁶</td><td>1 µm = 0,001 mm</td></tr>
+<tr><td>Nano</td><td>n</td><td>10⁻⁹</td><td>1 nm</td></tr></table>
+<h3>Wichtige Umrechnungen</h3>
+<ul>
+<li>1 m = 10 dm = 100 cm = 1 000 mm</li>
+<li>Flächen: 1 m² = 1 000 000 mm² (Faktor 1 000 zum Quadrat). 1 cm² = 100 mm².</li>
+<li>Volumen: 1 dm³ = 1 l = 1 000 000 mm³</li>
+<li>1 t = 1 000 kg · 1 kg = 1 000 g</li>
+<li>1 h = 60 min = 3 600 s</li>
+<li>Druck: 1 bar = 100 000 Pa = 10 N/cm². 1 N/mm² = 1 MPa</li>
+<li>Zoll: 1 inch = 25,4 mm</li>
+</ul>
+<div class="box"><b>Merke:</b> Von der großen zur kleinen Einheit wird die Zahl größer (mal). Von der kleinen zur großen Einheit wird die Zahl kleiner (geteilt).</div>
+<h3>Potenzen und Wurzeln</h3>
+<p>Eine Potenz ist eine Kurzschrift für ein Produkt aus gleichen Faktoren: 5² = 5 · 5 = 25. Die untere Zahl heißt <b>Basis</b>, die obere <b>Exponent</b>.</p>
+<ul>
+<li>Zehnerpotenzen: 10³ = 1 000 · 10⁶ = 1 000 000 · 10⁻³ = 1/1 000 = 0,001</li>
+<li>Große und kleine Zahlen kürzer schreiben: 12 000 000 W = 12 · 10⁶ W = 12 MW</li>
+<li>Gleiche Basis malnehmen: Exponenten addieren, z. B. 10² · 10³ = 10⁵</li>
+<li>Die <b>Quadratwurzel</b> ist die Umkehrung des Quadrierens: √25 = 5, denn 5² = 25.</li>
+</ul>
+<h3>Gleichungen lösen</h3>
+<div class="box"><b>Was du auf einer Seite machst, musst du auch auf der anderen Seite machen.</b> Ziel: x steht allein.</div>
+<table><tr><th>Gleichung</th><th>Schritt</th><th>Lösung</th></tr>
+<tr><td>x + 25 = 75</td><td>auf beiden Seiten − 25</td><td>x = 50</td></tr>
+<tr><td>3 · x = 36</td><td>beide Seiten : 3</td><td>x = 12</td></tr>
+<tr><td>x : 5 = 6</td><td>beide Seiten · 5</td><td>x = 30</td></tr>
+<tr><td>2 · x + 25 = 75</td><td>erst − 25, dann : 2</td><td>x = 25</td></tr></table>
+<h3>Formeln umstellen</h3>
+<p>Eine Formel stellst du genauso um wie eine Gleichung. Die gesuchte Größe soll allein auf einer Seite stehen. Du machst immer die <b>Umkehrrechnung</b>: Aus mal wird geteilt, aus plus wird minus, aus Quadrat wird Wurzel.</p>
+<table class="stack"><thead><tr><th>Formel</th><th>gesucht</th><th>umgestellt</th></tr></thead><tbody>
+<tr><td>F<sub>R</sub> = µ · F<sub>N</sub></td><td>F<sub>N</sub></td><td>F<sub>N</sub> = F<sub>R</sub> : µ</td></tr>
+<tr><td>τ = F : S</td><td>F</td><td>F = τ · S</td></tr>
+<tr><td>A = l · b</td><td>b</td><td>b = A : l</td></tr>
+<tr><td>A = π · d² : 4</td><td>d</td><td>d = √(4 · A : π)</td></tr></tbody></table>
+<h3>Der Satz des Pythagoras</h3>
+<div class="formula">a² + b² = c²</div>
+<p>Er gilt nur im <b>rechtwinkligen Dreieck</b>. c ist die längste Seite, die <b>Hypotenuse</b>. Sie liegt gegenüber dem rechten Winkel. a und b sind die <b>Katheten</b>, sie bilden den rechten Winkel.</p>
+<ul><li>Hypotenuse gesucht: c = √(a² + b²)</li><li>Kathete gesucht: a = √(c² − b²)</li></ul>
+<p><b>Beispiel Rampe:</b> Eine Rampe überwindet 2 000 mm Höhe auf 4 500 mm Länge. Wie lang ist die Schräge? c = √(2 000² + 4 500²) = √(4 000 000 + 20 250 000) = √24 250 000 ≈ <b>4 924 mm</b>.</p>
+<p><b>Beispiel Rundstahl:</b> Aus Rundstahl Ø 35 mm soll ein Rechteck mit einer Seite von 30 mm gefräst werden. Die Diagonale des Rechtecks ist der Durchmesser. Die andere Seite: b = √(35² − 30²) = √(1 225 − 900) = √325 ≈ <b>18,0 mm</b>.</p>`,
+kompakt:`
+<ul>
+<li>SI-Basisgrößen: Meter, Kilogramm, Sekunde, Ampere, Kelvin (und Mol, Candela).</li>
+<li>Vorsätze: G 10⁹ · M 10⁶ · k 10³ · h 10² · da 10 · d 0,1 · c 0,01 · m 0,001 · µ 10⁻⁶ · n 10⁻⁹</li>
+<li>Große → kleine Einheit: Zahl wird größer. 1 m = 1 000 mm, 1 m² = 1 000 000 mm².</li>
+<li>1 bar = 100 000 Pa · 1 N/mm² = 1 MPa · 1 h = 3 600 s · 1 inch = 25,4 mm</li>
+<li>Gleichung: auf beiden Seiten das Gleiche tun, bis x allein steht.</li>
+<li>Formel umstellen: Umkehrrechnung. mal ↔ geteilt, plus ↔ minus, Quadrat ↔ Wurzel.</li>
+</ul>
+<div class="formula">a² + b² = c²</div>
+<p>Nur im rechtwinkligen Dreieck. c = Hypotenuse, gegenüber dem rechten Winkel.</p>`,
+quiz:[
+{q:'Wie viele Millimeter sind 2,5 m?',o:['25 mm','250 mm','2 500 mm','25 000 mm'],a:2,e:'1 m = 1 000 mm. 2,5 · 1 000 = 2 500 mm.'},
+{q:'Was bedeutet der Vorsatz „Mega“?',o:['Tausend (10³)','Million (10⁶)','Milliarde (10⁹)','Tausendstel (10⁻³)'],a:1,e:'Mega = 10⁶ = 1 000 000. Beispiel: 1 MW = 1 000 000 W.'},
+{q:'Wie viele mm² sind 1 cm²?',o:['10 mm²','100 mm²','1 000 mm²','10 000 mm²'],a:1,e:'1 cm = 10 mm, also 1 cm² = 10 mm · 10 mm = 100 mm².'},
+{q:'Welche Größe ist eine SI-Basisgröße?',o:['Kraft','Druck','Masse','Leistung'],a:2,e:'Masse (kg) ist eine Basisgröße. Kraft, Druck und Leistung sind abgeleitet.'},
+{q:'Löse: 2 · x + 25 = 75',o:['x = 50','x = 25','x = 100','x = 37,5'],a:1,e:'Erst auf beiden Seiten − 25: 2 · x = 50. Dann : 2: x = 25.'},
+{q:'Stelle F_R = µ · F_N nach F_N um.',o:['F_N = µ · F_R','F_N = F_R − µ','F_N = F_R : µ','F_N = µ : F_R'],a:2,e:'µ steht mal bei F_N. Die Umkehrung ist geteilt: F_N = F_R : µ.'},
+{q:'Im rechtwinkligen Dreieck sind a = 30 mm und b = 40 mm. Wie lang ist c?',o:['70 mm','50 mm','35 mm','2 500 mm'],a:1,e:'c = √(30² + 40²) = √(900 + 1 600) = √2 500 = 50 mm.'},
+{q:'Welche Seite ist die Hypotenuse?',o:['die kürzeste Seite','die Seite gegenüber dem rechten Winkel','jede Seite am rechten Winkel','die Grundseite'],a:1,e:'Die Hypotenuse liegt gegenüber dem rechten Winkel und ist die längste Seite.'},
+{q:'Was ist 10² · 10³?',o:['10⁶','10⁵','100⁵','20⁵'],a:1,e:'Gleiche Basis: Exponenten addieren. 2 + 3 = 5, also 10⁵ = 100 000.'},
+{q:'Wie viel sind 1,26 GW in MW?',o:['126 MW','1 260 MW','12 600 MW','0,126 MW'],a:1,e:'1 GW = 1 000 MW. 1,26 · 1 000 = 1 260 MW.'}
+]};
+
+T.wirkprinzip={nr:3,title:'Fertigungsverfahren und Wirkprinzipien',area:'DIN 8580 · Form-, Kraft- und Stoffschluss',
+desc:'Wie wurde ein Teil hergestellt, wie hält eine Verbindung, und warum ist der Bohrtisch der BM 03 abgesackt?',
+komplett:`
+<h3>Die sechs Hauptgruppen der Fertigungsverfahren (DIN 8580)</h3>
+<table class="stack"><thead><tr><th>Hauptgruppe</th><th>Was passiert?</th><th>Typische Wörter in der Stückliste</th></tr></thead><tbody>
+<tr><td><b>1 Urformen</b></td><td>Aus formlosem Stoff (Schmelze, Pulver) entsteht ein fester Körper.</td><td>gegossen, gesintert</td></tr>
+<tr><td><b>2 Umformen</b></td><td>Die Form wird bleibend geändert, ohne Werkstoff wegzunehmen.</td><td>gebogen, abgekantet, geschmiedet, gewalzt, gewickelt (Feder)</td></tr>
+<tr><td><b>3 Trennen</b></td><td>Werkstoff wird abgetrennt, z. B. als Span.</td><td>gedreht, gefräst, gebohrt, gesägt, geschliffen</td></tr>
+<tr><td><b>4 Fügen</b></td><td>Teile werden miteinander verbunden.</td><td>geschraubt, genietet, angeschweißt, gelötet, geklebt</td></tr>
+<tr><td><b>5 Beschichten</b></td><td>Eine Schicht wird auf das Werkstück aufgetragen.</td><td>lackiert, pulverbeschichtet, verchromt, verzinkt</td></tr>
+<tr><td><b>6 Stoffeigenschaft ändern</b></td><td>Die Eigenschaften des Werkstoffs ändern sich, die Form bleibt.</td><td>gehärtet, vergütet, geglüht</td></tr></tbody></table>
+<p>Ein Bauteil durchläuft oft mehrere Gruppen. Beispiel Maschinenfuß der BM 03: <b>gegossen</b> (Urformen), Auflageflächen <b>bearbeitet</b> (Trennen), <b>lackiert</b> (Beschichten).</p>
+<h3>Die drei Wirkprinzipien von Verbindungen</h3>
+<div class="four">
+ <div style="--c:#12505f"><b>Formschluss</b><small>Formen greifen ineinander</small>Passfeder, Keilwelle, Bolzen, Stift, Zahnrad und Zahnstange. Hält auch geölt.</div>
+ <div style="--c:#f26b1d"><b>Kraftschluss</b><small>hält durch Reibung</small>Klemmung, Kegelsitz, Pressverband, Klemmschraube. Braucht Normalkraft und Reibung.</div>
+ <div style="--c:#b3261e"><b>Stoffschluss</b><small>Werkstoff verbindet</small>Schweißen, Löten, Kleben. Meist unlösbar.</div>
+</div>
+<p>Beim Kraftschluss gilt <b>F<sub>R</sub> = µ · F<sub>N</sub></b>. Die Reibungskraft hängt also von der Normalkraft <i>und</i> von der Reibungszahl ab. Öl auf einer Klemmfläche macht µ kleiner. Dann hält die Verbindung weniger, obwohl genauso fest geklemmt wird.</p>
+<h3>Fall: Bohrtisch an der BM 03 abgesackt</h3>
+<p>Dienstag, 09:40 Uhr. Lea bohrt Durchgangsbohrungen Ø 14 mm in einen Flansch. Beim dritten Bohrvorgang rutscht der Bohrtisch plötzlich etwa 3 cm nach unten, der Schraubstock verkantet und die Bohrerspitze bricht ab. Der Klemmhebel war fest angezogen. Vor Ort: <b>Säule und Klemmstelle sind ölig</b>. Laut Wartungsliste wurde die Säule am Vortag mit Korrosionsschutzöl eingesprüht.</p>
+<table><tr><th>Frage</th><th>Musterlösung</th></tr>
+<tr><td>Warum ist der Tisch gerutscht?</td><td>Die Tischklemmung ist <b>kraftschlüssig</b>: Sie hält nur durch Reibung zwischen Klemmung und Säule. Das Öl auf der Säule hat die Reibungszahl verkleinert. Bei gleicher Klemmkraft war die Reibungskraft zu klein, und die Bohrkraft hat den Tisch nach unten geschoben.</td></tr>
+<tr><td>Was wird künftig geölt?</td><td><b>Klemmflächen nie ölen</b> (Säule), sondern sauber und trocken halten. <b>Lackierte Flächen</b> (Maschinenfuß) nur trocken abwischen, der Lack schützt schon vor Rost. <b>Blanke Gleitflächen</b>, die sich bewegen (Pinole), leicht ölen.</td></tr>
+<tr><td>Wie sichert man den Tisch auch bei Öl?</td><td>Zusätzlich <b>formschlüssig</b>, z. B. mit dem Nachrüstsatz Höhenverstellung: Ein Ritzel greift in eine Zahnstange an der Säule. Formschluss hängt nicht von der Reibung ab und hält auch, wenn die Säule ölig ist.</td></tr></table>
+<p class="note">Die genaue Wartung jeder Fläche steht in der Betriebsanleitung (Kapitel 5.2 und 5.3). Gleiche die Musterlösung damit ab.</p>
+<div class="box"><b>Merksatz:</b> Ob ein Teil geölt wird, hängt davon ab, wie es hergestellt wurde (blank oder beschichtet) und wie es wirkt (Gleitfläche oder Klemmfläche).</div>`,
+kompakt:`
+<ul>
+<li><b>DIN 8580</b>: Urformen (gegossen) · Umformen (gebogen, abgekantet) · Trennen (gedreht, gefräst) · Fügen (geschweißt, geschraubt) · Beschichten (lackiert, verchromt) · Stoffeigenschaft ändern (gehärtet).</li>
+<li><b>Formschluss</b>: Formen greifen ineinander (Passfeder, Keilwelle, Bolzen, Zahnstange).</li>
+<li><b>Kraftschluss</b>: Reibung durch Normalkraft (Klemmung, Kegel, Pressverband). F<sub>R</sub> = µ · F<sub>N</sub>.</li>
+<li><b>Stoffschluss</b>: Werkstoff verbindet (Schweißen, Löten, Kleben).</li>
+<li>Öl auf einer Klemmfläche → µ kleiner → Reibungskraft kleiner → Teil rutscht.</li>
+<li>Klemmflächen nicht ölen, lackierte Flächen trocken abwischen, blanke Gleitflächen leicht ölen.</li>
+<li>Sicherung gegen Absacken: zusätzlich formschlüssig (Zahnstange mit Ritzel).</li>
+</ul>`,
+quiz:[
+{q:'Ein Maschinenfuß ist „gegossen“. Zu welcher Hauptgruppe gehört das?',o:['Umformen','Urformen','Trennen','Fügen'],a:1,e:'Gießen macht aus flüssigem, formlosem Stoff einen festen Körper. Das ist Urformen.'},
+{q:'Eine Riemenschutzhaube wurde aus Blech „abgekantet“. Welche Hauptgruppe?',o:['Urformen','Umformen','Trennen','Beschichten'],a:1,e:'Abkanten biegt das Blech bleibend um, ohne Werkstoff wegzunehmen. Das ist Umformen.'},
+{q:'„Verchromt“ und „pulverbeschichtet“ gehören zu …',o:['Fügen','Stoffeigenschaft ändern','Beschichten','Trennen'],a:2,e:'Eine Schicht wird aufgetragen. Das ist Beschichten.'},
+{q:'Eine Pinole wird „gehärtet“. Welche Hauptgruppe?',o:['Stoffeigenschaft ändern','Umformen','Beschichten','Urformen'],a:0,e:'Härten ändert die Werkstoffeigenschaft, die Form bleibt gleich.'},
+{q:'Wie hält eine Riemenscheibe mit Passfeder auf der Welle?',o:['Formschluss','Kraftschluss','Stoffschluss'],a:0,e:'Die Passfeder greift in die Nuten von Welle und Nabe. Formen greifen ineinander: Formschluss.'},
+{q:'Wie hält der Bohrtisch mit Klemmhebel an der Säule?',o:['Formschluss','Kraftschluss','Stoffschluss'],a:1,e:'Die Klemmung drückt auf die Säule und hält durch Reibung. Das ist Kraftschluss.'},
+{q:'Warum ist der Bohrtisch trotz fest angezogenem Klemmhebel gerutscht?',o:['Der Klemmhebel war kaputt.','Öl auf der Säule hat die Reibungszahl verkleinert, die Reibungskraft war zu klein.','Der Bohrer war zu groß.','Die Säule war zu rau.'],a:1,e:'Kraftschluss hängt von µ ab. Öl macht µ kleiner, also wird F_R = µ · F_N kleiner, auch bei gleicher Klemmkraft.'},
+{q:'Wie sichert man den Tisch so, dass Öl keine Rolle spielt?',o:['Klemmhebel fester anziehen','Zusätzlich formschlüssig, z. B. Zahnstange mit Ritzel','Säule mit mehr Öl einsprühen','Tisch festkleben'],a:1,e:'Formschluss hält durch die Form und hängt nicht von der Reibung ab.'},
+{q:'Ein Halter ist an die Haube angeschweißt. Wirkprinzip?',o:['Formschluss','Kraftschluss','Stoffschluss'],a:2,e:'Beim Schweißen verbindet der Werkstoff selbst die Teile: Stoffschluss.'}
+]};
+
+T.loesbarkeit={nr:4,title:'Lösbarkeit und Beweglichkeit',area:'Verbindungen · Instandsetzung der BM 03',
+desc:'Fest oder beweglich, lösbar oder unlösbar: Was heißt das für Ersatzteile und Reparatur an der Säulenbohrmaschine?',
+komplett:`
+<h3>Fest oder beweglich?</h3>
+<ul><li><b>Feste Verbindung</b>: Die Teile haben im Betrieb immer die gleiche Lage zueinander. Beispiele: Zahnrad auf einer Getriebewelle, angeschraubter Gehäusedeckel.</li>
+<li><b>Bewegliche Verbindung</b>: Die Lage der Teile ändert sich im Betrieb, die Verbindung führt die Bewegung. Beispiele: Schieberad auf einer Keilwelle, Zahnrad und Zahnstange, Scharnier.</li></ul>
+<p>Teile, die man verstellt und danach festklemmt (z. B. ein Anschlag oder der Bohrtisch), sind <b>im Betrieb fest</b> verbunden.</p>
+<h3>Lösbar oder unlösbar?</h3>
+<ul><li><b>Lösbar</b>: Die Teile lassen sich ohne Zerstörung zerlegen und wieder verwenden. Beispiele: Schrauben, Passfedern, Stifte, Keilwellen, Klemm- und Kegelverbindungen.</li>
+<li><b>Unlösbar</b>: Zum Zerlegen muss die Verbindungsstelle oder ein Bauteil zerstört werden (Aufbohren, Trennschleifen, Absägen). Beispiele: Schweiß-, Löt- und Klebeverbindungen, Niete.</li></ul>
+<div class="box"><b>Merke:</b> Jede Verbindung hat zwei Merkmale: Sie ist fest oder beweglich <i>und</i> lösbar oder unlösbar.</div>
+<table><tr><th></th><th>lösbar</th><th>unlösbar</th></tr>
+<tr><th>fest</th><td>Gehäusedeckel mit Schrauben, Zahnrad mit Passfeder</td><td>Schweißnaht, Niet, Klebung</td></tr>
+<tr><th>beweglich</th><td>Schieberad auf Keilwelle, Zahnrad und Zahnstange</td><td>vernietetes Gelenk (z. B. Zange)</td></tr></table>
+<h3>Lösbarkeit und Instandsetzung</h3>
+<ul><li><b>lösbar</b>: Verbindung lösen → Teil tauschen → wieder montieren. Verschlissene Verbindungselemente (z. B. Schraube mit beschädigtem Gewinde) werden dabei erneuert.</li>
+<li><b>unlösbar</b>: Verbindungselement zerstören (z. B. Niet aufbohren) und neu fügen oder die ganze Baugruppe tauschen.</li></ul>
+<div class="box p">Hinweise wie „verschweißt“, „genietet“ oder „nur komplett lieferbar“ in Betriebsanleitung und Ersatzteilkatalog zeigen unlösbare Verbindungen.</div>
+<h3>Die Verbindungen der BM 03</h3>
+<table class="stack"><thead><tr><th>Verbindung</th><th>fest / beweglich</th><th>lösbar / unlösbar</th></tr></thead><tbody>
+<tr><td>Motorriemenscheibe auf der Motorwelle (Passfeder, Gewindestift)</td><td>fest</td><td>lösbar</td></tr>
+<tr><td>Halter an der Riemenschutzhaube</td><td>fest</td><td>unlösbar (verschweißt)</td></tr>
+<tr><td>Riemenschutzhaube am Bohrkopf (3 Schrauben M6)</td><td>fest</td><td>lösbar</td></tr>
+<tr><td>Bohrspindel in der Keilnabe</td><td>beweglich (Spindel fährt beim Bohren hoch und runter)</td><td>lösbar</td></tr>
+<tr><td>Typenschild am Bohrkopf (2 Blindniete)</td><td>fest</td><td>unlösbar</td></tr>
+<tr><td>Bohrtisch an der Säule beim Bohren (geklemmt)</td><td>fest</td><td>lösbar</td></tr>
+<tr><td>Pinole und Ritzel der Vorschubwelle</td><td>beweglich</td><td>lösbar</td></tr></tbody></table>
+<h3>Fall: Mängel an der BM 03 beseitigen</h3>
+<p>Nach dem Beinahe-Unfall hat Sandra Keller (befähigte Person) die BM 03 geprüft. Drei Mängel stehen im Prüfprotokoll, die Maschine bleibt gesperrt. So sieht die Planung aus:</p>
+<table class="stack"><thead><tr><th>Mangel</th><th>lösbar?</th><th>Vorgehen</th><th>Ersatzteil</th></tr></thead><tbody>
+<tr><td>4 · Passfeder der Motorriemenscheibe eingelaufen</td><td>lösbar</td><td>Gewindestift lösen, Riemenscheibe abziehen, alte Passfeder raus, neue einsetzen, Scheibe aufschieben, Gewindestift anziehen</td><td>32S-07-110 Passfeder (10 Stück, 6,90 €)</td></tr>
+<tr><td>3 · Riss im Halter der Riemenschutzhaube</td><td>unlösbar (Halter mit Haube verschweißt)</td><td>Haube abschrauben (3 × M6), neue Haube mit Halter anschrauben. Danach prüft eine befähigte Person die Schutzeinrichtung.</td><td>32S-11-200 Haube mit Halter, nur komplett (142,00 €)</td></tr>
+<tr><td>8 · Typenschild lose, ein Blindniet fehlt</td><td>unlösbar (Blindniet)</td><td>restlichen Blindniet aufbohren, Typenschild mit 2 neuen Blindnieten befestigen (Bohrung Ø 3,3 mm)</td><td>32S-17-310 Blindniet Alu 3,2 × 8 (50 Stück, 5,40 €)</td></tr></tbody></table>
+<p><b>Warum die ganze Haube für 142 €?</b> Der Halter ist mit der Haube verschweißt, also unlösbar verbunden. Deshalb kann man den Halter nicht allein tauschen, und der Hersteller liefert ihn nur komplett mit Haube.</p>
+<h3>Nachrüstsatz Höhenverstellung (189 €)</h3>
+<table><tr><th>Merkmal</th><th>Einordnung</th><th>Begründung</th></tr>
+<tr><td>Wirkprinzip</td><td>Formschluss</td><td>Die Zähne des Ritzels greifen in die Zahnstange.</td></tr>
+<tr><td>fest oder beweglich</td><td>beweglich</td><td>Beim Kurbeln fährt der Tisch hoch und runter.</td></tr>
+<tr><td>lösbar oder unlösbar</td><td>lösbar</td><td>Zahnstangenringe mit Klemmschrauben, Kurbel mit Sicherungsring. Montage ohne Bohren.</td></tr></table>
+<p><b>Lohnt sich das?</b> Ja: Der formschlüssige Satz verhindert, dass der Tisch absackt, auch wenn die Säule einmal ölig ist. Außerdem ist er lösbar und ohne Bohren montierbar, die Säule wird nicht beschädigt. 189 € sind wenig gegen einen Unfall oder eine gesperrte Maschine.</p>
+<h3>Zusatz: Selbst schweißen?</h3>
+<p>„Wir schweißen den Bohrtisch an der Säule fest“ ist keine gute Idee: Der Tisch ließe sich nicht mehr verstellen, die Verbindung wäre unlösbar, und die Maschine würde verändert. „Den Riss am Halter schweißen wir selbst“ ist auch nicht gut: Die Hitze verbrennt die Pulverbeschichtung, die Stelle rostet, dünnes Blech verzieht sich oder brennt durch. Außerdem ist die Haube eine Schutzeinrichtung, die nach der Reparatur eine befähigte Person prüfen muss.</p>
+<h3>Reihenfolge für den Tausch von Passfeder und Haube</h3>
+<ol><li>Maschine ausschalten und Hauptschalter abschließen</li><li>Alte Riemenschutzhaube abschrauben (3 Schrauben M6)</li><li>Keilriemen abnehmen</li><li>Gewindestift lösen und Motorriemenscheibe abziehen</li><li>Neue Passfeder einsetzen, Riemenscheibe aufschieben, Gewindestift anziehen</li><li>Keilriemen auflegen und spannen</li><li>Neue Riemenschutzhaube mit Halter anschrauben</li><li>Probelauf durchführen</li></ol>
+<div class="box"><b>Sicherheit:</b> Vor jeder Instandsetzung Maschine ausschalten und gegen Wiedereinschalten sichern (Hauptschalter abschließen). Eine instand gesetzte Schutzeinrichtung prüft eine befähigte Person, bevor die Maschine wieder läuft.</div>`,
+kompakt:`
+<ul>
+<li>Jede Verbindung hat zwei Merkmale: <b>fest oder beweglich</b> und <b>lösbar oder unlösbar</b>.</li>
+<li>Fest: gleiche Lage im Betrieb. Verstellt und dann geklemmt zählt als fest.</li>
+<li>Lösbar: Schrauben, Passfedern, Stifte, Keilwellen, Klemm- und Kegelverbindungen.</li>
+<li>Unlösbar: Schweißen, Löten, Kleben, Nieten. Zum Lösen muss etwas zerstört werden.</li>
+<li>„verschweißt“, „genietet“, „nur komplett lieferbar“ im Katalog = unlösbar.</li>
+<li>BM 03: Haube nur komplett (Halter verschweißt), Typenschild-Niet aufbohren und neu nieten, Passfeder einfach tauschen.</li>
+<li>Zahnstange und Ritzel: Formschluss, beweglich, lösbar.</li>
+<li>Vorher immer Hauptschalter abschließen, danach Probelauf. Schutzeinrichtung prüft die befähigte Person.</li>
+</ul>`,
+quiz:[
+{q:'Eine Riemenscheibe sitzt mit Passfeder auf der Motorwelle. Wie ist die Verbindung?',o:['fest und lösbar','fest und unlösbar','beweglich und lösbar','beweglich und unlösbar'],a:0,e:'Die Scheibe bewegt sich nicht gegen die Welle (fest) und lässt sich abziehen, ohne etwas zu zerstören (lösbar).'},
+{q:'Das Typenschild ist mit Blindnieten befestigt. Wie ist die Verbindung?',o:['fest und lösbar','fest und unlösbar','beweglich und lösbar'],a:1,e:'Niete sind unlösbar: Zum Lösen muss der Niet aufgebohrt werden.'},
+{q:'Die Bohrspindel gleitet beim Bohren in der Keilnabe hoch und runter. Die Verbindung ist …',o:['fest und lösbar','beweglich und lösbar','beweglich und unlösbar','fest und unlösbar'],a:1,e:'Die Lage ändert sich im Betrieb (beweglich), und eine Keilwelle ist lösbar.'},
+{q:'Der Bohrtisch wird verstellt und dann festgeklemmt. Wie gilt er beim Bohren?',o:['beweglich','fest'],a:1,e:'Verstellt und dann geklemmt heißt: im Betrieb fest verbunden.'},
+{q:'Warum muss für einen Riss im Halter die ganze Haube für 142 € gekauft werden?',o:['Weil der Halter teurer ist','Weil der Halter mit der Haube verschweißt ist (unlösbar) und nur komplett geliefert wird','Weil die Haube verschraubt ist','Weil der Meister das will'],a:1,e:'Unlösbar verbunden: Den Halter kann man nicht allein tauschen. Der Katalog sagt „nur komplett lieferbar“.'},
+{q:'Ein Blindniet am Typenschild fehlt. Wie gehst du vor?',o:['Typenschild ankleben','Restlichen Niet aufbohren und mit 2 neuen Blindnieten befestigen','Ganzen Bohrkopf tauschen','Schraube M6 eindrehen'],a:1,e:'Unlösbar: Niet zerstören (aufbohren) und neu fügen. Ersatzteil 32S-17-310.'},
+{q:'Welcher Hinweis im Ersatzteilkatalog zeigt eine unlösbare Verbindung?',o:['„Satz“','„1 Stück“','„nur komplett lieferbar (verschweißt)“','„Lieferzeit 2–3 Werktage“'],a:2,e:'„verschweißt“, „genietet“ oder „nur komplett lieferbar“ deuten auf unlösbare Verbindungen hin.'},
+{q:'Zahnstange und Ritzel der Höhenverstellung sind …',o:['Kraftschluss, fest, unlösbar','Formschluss, beweglich, lösbar','Stoffschluss, fest, unlösbar','Formschluss, fest, unlösbar'],a:1,e:'Zähne greifen ineinander (Formschluss), der Tisch verfährt (beweglich), der Satz lässt sich abbauen (lösbar).'},
+{q:'Was kommt beim Tausch von Passfeder und Haube ganz zuerst?',o:['Keilriemen abnehmen','Maschine ausschalten und Hauptschalter abschließen','Haube abschrauben','Probelauf'],a:1,e:'Vor allen Arbeiten: ausschalten und gegen Wiedereinschalten sichern.'}
+]};
+
+T.scherfestigkeit={nr:5,title:'Scherfestigkeit',area:'Festigkeitsnachweis · Steckbolzen MW 150',
+desc:'Hält der Steckbolzen der Höhenverstellung? Scherflächen zählen, Scherspannung berechnen, mit der zulässigen vergleichen.',
+komplett:`
+<h3>Wie wird ein Steckbolzen belastet?</h3>
+<p>Ein Steckbolzen verbindet Bauteile <b>formschlüssig</b>. Drückt ein Bauteil quer auf den Bolzen, will es ihn an der Fuge zum nächsten Bauteil abschneiden wie eine Schere. Diese Beanspruchung heißt <b>Abscheren</b>, der gefährdete Querschnitt heißt <b>Scherfläche</b>.</p>
+<ul><li>Eine Scherfläche liegt immer in der <b>Fuge</b> zwischen zwei Bauteilen, die sich gegeneinander verschieben wollen.</li>
+<li>Zähle die Fugen, durch die der Bolzen geht: <b>eine Fuge = einschnittig</b>, <b>zwei Fugen = zweischnittig</b>.</li>
+<li>Tragen mehrere Bolzen gemeinsam eine Last, teilt sich die Kraft auf.</li></ul>
+<h3>Die zwei Grenzen</h3>
+<table><tr><th>Grenze</th><th>Was passiert?</th><th>Folge</th></tr>
+<tr><td>Scherfließgrenze τ<sub>aF</sub></td><td>Der Bolzen verformt sich bleibend und verbiegt sich an den Fugen.</td><td>Er klemmt und lässt sich nicht mehr ziehen.</td></tr>
+<tr><td>Scherfestigkeit τ<sub>aB</sub></td><td>Der Bolzen schert ab.</td><td>Die gehaltenen Teile stürzen herab.</td></tr></table>
+<div class="box">Steckbolzen legen wir gegen die <b>Scherfließgrenze</b> aus. Sie wird aus der Streckgrenze R<sub>e</sub> abgeleitet: τ<sub>aF</sub> ≈ 0,6 · R<sub>e</sub>.</div>
+<h3>Sicherheit</h3>
+<p>Ein Bolzen darf nie bis an seine Grenze belastet werden: Stöße und Schwingungen im Betrieb, unsichtbare Werkstofffehler und unsichere Lastannahmen (z. B. Überlast durch Fehlbedienung). Deshalb teilt man die Grenze durch die <b>Sicherheitszahl ν</b>: τ<sub>a zul</sub> = τ<sub>aF</sub> : ν.</p>
+<h3>Die Formeln</h3>
+<div class="formula">τ<sub>a</sub> = F : S</div>
+<table><tr><th>Zeichen</th><th>Bedeutung</th></tr>
+<tr><td>τ<sub>a</sub></td><td>vorhandene Scherspannung in N/mm²</td></tr>
+<tr><td>F</td><td>Kraft je Bolzen in N</td></tr>
+<tr><td>S</td><td>gesamte Scherfläche in mm². Einschnittig S = π · d² : 4, zweischnittig S = 2 · π · d² : 4</td></tr></table>
+<div class="box p"><b>Ein Bolzen hält, wenn τ<sub>a</sub> ≤ τ<sub>a zul</sub>.</b> Masse in Kraft umrechnen: F = m · 9,81 N/kg.</div>
+<h3>Beispiel: Absteckbolzen am Hubtisch</h3>
+<div class="scheme"><div><b>Ø 10, einschnittig, S235JR, F = 2 000 N</b><dl>
+<dt>1 Kraft</dt><dd>ein Bolzen trägt alles: F = 2 000 N</dd>
+<dt>2 Fläche</dt><dd>S = π · (10 mm)² : 4 = 78,5 mm²</dd>
+<dt>3 vorhanden</dt><dd>τ<sub>a</sub> = 2 000 N : 78,5 mm² ≈ 25,5 N/mm²</dd>
+<dt>4 zulässig</dt><dd>R<sub>e</sub> = 235 N/mm² → τ<sub>aF</sub> ≈ 141 N/mm² → τ<sub>a zul</sub> = 141 : 1,5 = 94 N/mm²</dd>
+<dt>5 Vergleich</dt><dd><b>25,5 ≤ 94 → hält</b></dd></dl></div></div>
+<h3>Fall: Steckbolzen der Höhenverstellung am Montagewagen MW 150</h3>
+<p>Traglast 150 kg, Oberteil 25 kg, verteilt auf 2 Säulen mit je 1 Bolzen. Geplant ist ein Bolzen Ø 8 × 80 aus C45+N in Bohrungen Ø 8,5. Im Lager liegen Bolzen Ø 4, Ø 5 und Ø 6, jeweils 20 oder 80 mm lang. Können wir einen davon nehmen?</p>
+<table><tr><th>Schritt</th><th>Rechnung</th></tr>
+<tr><td>1 Kraft je Bolzen</td><td>F<sub>ges</sub> = (150 kg + 25 kg) · 9,81 N/kg = 1 716,75 N. Je Bolzen: 1 716,75 N : 2 ≈ <b>858 N</b></td></tr>
+<tr><td>2 Beanspruchung</td><td>Der Bolzen geht durch Außenrohr, Innenrohr, Innenrohr, Außenrohr. Je Seite liegt eine Fuge zwischen Außen- und Innenrohr: <b>zweischnittig</b>.</td></tr>
+<tr><td>3 Vorhandene Scherspannung</td><td>siehe Tabelle unten: τ<sub>a</sub> = F : (2 · π · d² : 4)</td></tr>
+<tr><td>4 Zulässige Scherspannung</td><td>C45+N: R<sub>e</sub> ≈ 340 N/mm² (Tabellenbuch, Vergütungsstähle, d ≤ 16 mm) → τ<sub>aF</sub> ≈ 0,6 · 340 = 204 N/mm² → mit ν = 1,5: τ<sub>a zul</sub> ≈ <b>136 N/mm²</b></td></tr></table>
+<table><tr><th>Bolzen</th><th>Scherfläche S</th><th>τ<sub>a</sub></th><th>Reserve τ<sub>a zul</sub> : τ<sub>a</sub></th></tr>
+<tr><td>Ø 4</td><td>25,1 mm²</td><td>34,2 N/mm²</td><td>≈ 4,0</td></tr>
+<tr><td>Ø 5</td><td>39,3 mm²</td><td>21,9 N/mm²</td><td>≈ 6,2</td></tr>
+<tr><td>Ø 6</td><td>56,5 mm²</td><td>15,2 N/mm²</td><td>≈ 9,0</td></tr>
+<tr><td>Ø 8 (geplant)</td><td>100,5 mm²</td><td>8,5 N/mm²</td><td>≈ 16</td></tr></table>
+<p><b>Ergebnis:</b> Gegen Abscheren hält rechnerisch sogar der Ø 4. Die 20 mm langen Bolzen sind aber zu kurz, denn das Außenrohr allein ist 60 mm breit. Außerdem sind die Bohrungen Ø 8,5: Ein Ø 6 hätte 2,5 mm Spiel, wackelt, wird auf Biegung belastet und drückt die Bohrungskanten aus. Das deckt der Scher-Nachweis nicht ab. <b>Empfehlung:</b> wie geplant Ø 8 × 80 bestellen.</p>
+<p class="note">Prüfe den Wert R<sub>e</sub> für C45+N und die Sicherheitszahl in deinem Tabellenbuch („Vergütungsstähle“, „Festigkeitslehre“). Wenn dort andere Werte stehen, rechne damit.</p>`,
+kompakt:`
+<ul>
+<li>Abscheren: Kraft quer zum Bolzen, Scherfläche in der Fuge zwischen zwei Bauteilen.</li>
+<li>Fugen zählen: 1 Fuge = einschnittig, 2 Fugen = zweischnittig.</li>
+<li>Mehrere Bolzen teilen sich die Last. Masse → Kraft: F = m · 9,81 N/kg.</li>
+</ul>
+<div class="formula">τ<sub>a</sub> = F : S</div>
+<ul>
+<li>S = π · d² : 4 je Scherfläche, zweischnittig mal 2.</li>
+<li>Auslegung gegen die Scherfließgrenze: τ<sub>aF</sub> ≈ 0,6 · R<sub>e</sub></li>
+<li>τ<sub>a zul</sub> = τ<sub>aF</sub> : ν (Sicherheit gegen Stöße, Werkstofffehler, Überlast)</li>
+<li><b>Hält, wenn τ<sub>a</sub> ≤ τ<sub>a zul</sub>.</b></li>
+<li>Rechenschema: Kraft je Bolzen → Scherfläche → vorhandene τ → zulässige τ → vergleichen.</li>
+</ul>`,
+quiz:[
+{q:'Ein Bolzen geht durch zwei Laschen, also durch eine Fuge. Wie wird er beansprucht?',o:['einschnittig','zweischnittig','dreischnittig','gar nicht'],a:0,e:'Eine Fuge = eine Scherfläche = einschnittig.'},
+{q:'Ein Bolzen geht durch eine Gabel und eine Lasche in der Mitte (zwei Fugen). Wie groß ist S?',o:['π · d² : 4','2 · π · d² : 4','π · d','d²'],a:1,e:'Zwei Fugen = zweischnittig, also zwei Kreisflächen: S = 2 · π · d² : 4.'},
+{q:'Wie berechnest du die vorhandene Scherspannung?',o:['τ = F · S','τ = F : S','τ = S : F','τ = F − S'],a:1,e:'Scherspannung = Kraft geteilt durch Scherfläche, in N/mm².'},
+{q:'Gegen welche Grenze wird ein Steckbolzen ausgelegt?',o:['Scherfestigkeit τaB','Scherfließgrenze τaF','Zugfestigkeit Rm','Härte'],a:1,e:'Der Bolzen soll sich nicht bleibend verformen und muss sich ziehen lassen. Also Scherfließgrenze.'},
+{q:'Warum gibt es eine Sicherheitszahl?',o:['Damit der Bolzen schöner aussieht','Wegen Stößen, unsichtbarer Werkstofffehler und unsicherer Lastannahmen','Damit man dünnere Bolzen nehmen kann','Weil es das Gesetz für jede Schraube vorschreibt'],a:1,e:'Stöße und Schwingungen, Werkstofffehler und Überlast durch Fehlbedienung: Darum bleibt man unter der Grenze.'},
+{q:'175 kg verteilen sich gleichmäßig auf 2 Bolzen. Welche Kraft trägt einer (g = 9,81 N/kg)?',o:['175 N','858 N','1 717 N','87,5 N'],a:1,e:'175 kg · 9,81 N/kg = 1 716,75 N. Geteilt durch 2 ≈ 858 N.'},
+{q:'Ø 10 mm, einschnittig. Wie groß ist die Scherfläche?',o:['31,4 mm²','78,5 mm²','100 mm²','157 mm²'],a:1,e:'S = π · 10² : 4 = 3,14 · 100 : 4 ≈ 78,5 mm².'},
+{q:'Wann hält der Bolzen?',o:['wenn τa größer als τa zul ist','wenn τa kleiner oder gleich τa zul ist','wenn τa = 0 ist','immer bei Stahl'],a:1,e:'Die vorhandene Scherspannung darf nicht größer sein als die zulässige.'},
+{q:'Warum passt ein Ø-6-Bolzen nicht gut in eine Bohrung Ø 8,5, auch wenn er rechnerisch hält?',o:['Er ist zu schwer.','Zu viel Spiel: Er wackelt, wird auf Biegung belastet und drückt die Kanten aus.','Er rostet schneller.','Er ist zu hart.'],a:1,e:'Der Scher-Nachweis setzt eine passende Bohrung voraus. Mit 2,5 mm Spiel kommen Biegung und Kantenpressung dazu.'}
+]};
+
+/* ---------- Prüfung ---------- */
+const EXAM={min:60,A:[
+T.mathe1.quiz[0],T.mathe1.quiz[3],T.mathe2.quiz[2],T.mathe2.quiz[5],T.wirkprinzip.quiz[0],T.wirkprinzip.quiz[5],
+T.loesbarkeit.quiz[4],T.loesbarkeit.quiz[7],T.scherfestigkeit.quiz[1],T.scherfestigkeit.quiz[3]],
+B:[
+{q:'Aus einem Vorrat von 50 kg werden 300 g, 2,5 kg, ¼ kg, 700 g, 2¼ kg, ¾ kg und 10 kg entnommen. Wie viel kg bleiben übrig? Schreiben Sie den Rechenweg auf.',p:4,
+ m:'Alles in kg: 0,3 + 2,5 + 0,25 + 0,7 + 2,25 + 0,75 + 10 = 16,75 kg entnommen (2 Punkte). Rest: 50 kg − 16,75 kg = <b>33,25 kg</b> (2 Punkte).'},
+{q:'Aus Rundstahl Ø 35 mm soll ein Rechteckquerschnitt gefräst werden. Eine Seite soll 30 mm lang sein. Berechnen Sie die größtmögliche zweite Seite.',p:4,
+ m:'Die Diagonale des Rechtecks ist der Durchmesser (Hypotenuse c = 35 mm). b = √(c² − a²) = √(35² − 30²) = √(1 225 − 900) = √325 ≈ <b>18,0 mm</b>. (Ansatz 2 Punkte, Rechnung und Ergebnis 2 Punkte)'},
+{q:'Lea hat den Klemmhebel des Bohrtischs so fest angezogen wie immer. Trotzdem ist der Tisch abgerutscht. Am Vortag wurde die Säule mit Korrosionsschutzöl eingesprüht. Erklären Sie die Ursache mit dem Wirkprinzip und nennen Sie eine Maßnahme, die das sicher verhindert.',p:4,
+ m:'Die Tischklemmung ist <b>kraftschlüssig</b> und hält durch Reibung (F_R = µ · F_N). Das Öl verkleinert die Reibungszahl, bei gleicher Klemmkraft wird die Reibungskraft zu klein (2 Punkte). Maßnahme: Säule (Klemmfläche) nicht ölen und zusätzlich <b>formschlüssig</b> sichern, z. B. Nachrüstsatz Höhenverstellung mit Zahnstange und Ritzel (2 Punkte).'},
+{q:'Im Halter der Riemenschutzhaube ist ein Riss. Der Meister fragt, warum man dafür die ganze Haube für 142 € kaufen muss. Begründen Sie und beschreiben Sie, was nach dem Einbau der neuen Haube noch passieren muss.',p:4,
+ m:'Der Halter ist mit der Haube <b>verschweißt</b>, also unlösbar verbunden. Er lässt sich nicht einzeln tauschen und wird nur komplett geliefert (2 Punkte). Die Haube ist eine Schutzeinrichtung: Vor der Wiederinbetriebnahme muss eine <b>befähigte Person</b> sie prüfen, danach Probelauf (2 Punkte).'},
+{q:'Ein Steckbolzen Ø 6 mm trägt zweischnittig F = 858 N. Zulässig sind τa zul = 136 N/mm². Berechnen Sie die vorhandene Scherspannung und entscheiden Sie, ob der Bolzen gegen Abscheren hält.',p:4,
+ m:'S = 2 · π · (6 mm)² : 4 = 56,5 mm² (1 Punkt). τa = 858 N : 56,5 mm² ≈ <b>15,2 N/mm²</b> (2 Punkte). 15,2 N/mm² ≤ 136 N/mm² → der Bolzen hält gegen Abscheren (1 Punkt).'}
+]};
+const GRADES=[[92,'1 · sehr gut'],[81,'2 · gut'],[67,'3 · befriedigend'],[50,'4 · ausreichend'],[30,'5 · mangelhaft'],[0,'6 · ungenügend']];
+
+/* ---------- Spiele ---------- */
+const BINS=[['F','Formschluss','Formen greifen ineinander','#12505f'],['K','Kraftschluss','hält durch Reibung','#f26b1d'],['S','Stoffschluss','Werkstoff verbindet','#b3261e']];
+const SORT=[
+[['Riemenscheibe mit Passfeder auf der Welle','F'],['Bohrtisch mit Klemmhebel an der Säule','K'],['Halter an die Haube angeschweißt','S'],['Bohrspindel in der Keilnabe','F'],['Bohrfutter auf dem Kegel der Spindel','K'],['Gummimatte auf die Platte geklebt','S'],['Ritzel greift in die Zahnstange','F'],['Rohr hartgelötet','S']],
+[['Steckbolzen durch Außen- und Innenrohr','F'],['Pressverband: Lager in die Bohrung gepresst','K'],['Zahnstangenring mit Klemmschrauben an der Säule','K'],['Scheibenfeder in der Welle','F'],['Rahmenrohre verschweißt','S'],['Klemmhebel mit Druckstück auf dem Innenrohr','K'],['Zahnrad auf Zahnrad','F'],['Kabelschuh weichgelötet','S']],
+[['Passstift zwischen zwei Platten','F'],['Werkstück im Schraubstock gespannt','K'],['Typenschild aufgeklebt','S'],['Keilwelle im Schieberad','F'],['Spannzange hält den Fräser','K'],['Punktschweißung am Blech','S'],['Federstecker im Bolzen','F'],['Werkstück auf der Magnetspannplatte','K'],['Klebeverbindung Kunststoff','S'],['Kegelsitz der Spindelriemenscheibe','K']]];
+const SORTCFG={title:'Wirkprinzip-Sortierer',levels:['Level 1: Säulenbohrmaschine BM 03','Level 2: Montagewagen MW 150 und mehr','Level 3: Gemischt, mit Zeitdruck (8 Sekunden pro Teil)'],
+ how:'Jede Verbindung kommt auf dem Band. Tippe auf das richtige Wirkprinzip: Formschluss, Kraftschluss oder Stoffschluss.',lost:'Keine Leben mehr. Lies in Thema 3 nach, wie die drei Wirkprinzipien funktionieren.',topic:'wirkprinzip',topicName:'Thema 3'};
+
+const OILS=[{id:'p400',n:'Nachrüstsatz Höhenverstellung · 189,00 €',k:'32S-04-400',c:'#3d8a4f'},{id:'p100',n:'Motorriemenscheibe · 38,50 €',k:'32S-07-100',c:'#2f6f8f'},
+{id:'p110',n:'Passfeder A 6×6×25, 10 Stück · 6,90 €',k:'32S-07-110',c:'#1d5a74'},{id:'p120',n:'Gewindestift M6×8, 10 Stück · 3,20 €',k:'32S-07-120',c:'#5d97a6'},
+{id:'p1010',n:'Keilriemen SPZ 710 · 12,80 €',k:'32S-10-100',c:'#444'},{id:'p200',n:'Riemenschutzhaube mit Halter · 142,00 €',k:'32S-11-200',c:'#f26b1d'},
+{id:'p210',n:'Befestigungssatz Haube · 4,10 €',k:'32S-11-210',c:'#c77d16'},{id:'p300',n:'Typenschild BT 32 S · 18,00 €',k:'32S-17-300',c:'#7a5ea8'},
+{id:'p310',n:'Blindniet Alu 3,2×8, 50 Stück · 5,40 €',k:'32S-17-310',c:'#b3261e'}];
+const OILTASKS=[
+{t:'Mangel 4: Passfeder eingelaufen',d:'Die Motorriemenscheibe hat Spiel auf der Welle, die Passfeder ist eingelaufen. Welches Teil bestellst du?',ok:k=>k==='32S-07-110',w:'Die Passfeder ist lösbar und wird einzeln getauscht: 32S-07-110.'},
+{t:'Mangel 3: Riss im Halter der Haube',d:'Der Halter der Riemenschutzhaube hat einen Riss.',ok:k=>k==='32S-11-200',w:'Der Halter ist mit der Haube verschweißt (unlösbar). Es gibt ihn nur komplett: 32S-11-200.'},
+{t:'Mangel 8: Ein Blindniet fehlt',d:'Das Typenschild ist lose, ein Blindniet fehlt. Das Schild selbst ist in Ordnung.',ok:k=>k==='32S-17-310',w:'Das Schild bleibt, nur die Blindniete werden erneuert: 32S-17-310.'},
+{t:'Sicherung gegen Absacken',d:'Der Bohrtisch soll formschlüssig gegen Absacken gesichert werden.',ok:k=>k==='32S-04-400',w:'Formschluss bringt der Nachrüstsatz mit Zahnstange und Ritzel: 32S-04-400.'},
+{t:'Keilriemen verglast',d:'Beim Tausch der Passfeder siehst du: Der Keilriemen ist verglast und rissig.',ok:k=>k==='32S-10-100',w:'Gesucht ist der Keilriemen SPZ 710: 32S-10-100.'},
+{t:'Gewinde vom Gewindestift beschädigt',d:'Der Gewindestift, der die Riemenscheibe axial sichert, hat ein beschädigtes Gewinde.',ok:k=>k==='32S-07-120',w:'Verschlissene Verbindungselemente werden erneuert: Gewindestift 32S-07-120.'}];
+const OILCFG={title:'Ersatzteil-Theke',lost:'Keine Leben mehr. Schau dir in Thema 4 an, wie du lösbare und unlösbare Verbindungen im Katalog erkennst.',topic:'loesbarkeit',topicName:'Thema 4'};
+
+/* ---------- Abzeichen ---------- */
+const BADGES=[['quiz-mathe1','Rechnen & Brüche','LF 3 · Thema 1','#7a5ea8'],['quiz-mathe2','Einheiten & Formeln','LF 3 · Thema 2','#2f6f8f'],
+['quiz-wirkprinzip','Wirkprinzipien','LF 3 · Thema 3','#1d7a46'],['quiz-loesbarkeit','Verbindungen','LF 3 · Thema 4','#c77d16'],['quiz-scherfestigkeit','Scherfestigkeit','LF 3 · Thema 5','#b3261e'],
+['spiel-sortieren','Wirkprinzip-Profi','LF 3 · Spiel','#12505f'],['spiel-oel','Ersatzteil-Profi','LF 3 · Spiel','#3d8a4f'],
+['spiel-mathe','Mathe-Blitz','LF 3 · Spiel','#7a5ea8'],['pruefung','Prüfung bestanden','LF 3 · Prüfung','#f26b1d']];
+function medal(k){
+ const m=BADGES.find(x=>x[0]===k),b=store.info(k),on=!!b,c=on?m[3]:'#9aa9ae',nm=on?(b.n||store.name()):'';
+ const long=m[1].length>15;
+ return `<svg class="medal${on?'':' off'}" viewBox="0 0 220 290" role="img" aria-label="Abzeichen ${esc(m[1])}${on?(nm?' für '+esc(nm):'')+(b.d?' am '+esc(b.d):''):', noch offen'}">
+ <path d="M72 160 L48 278 L82 262 L100 290 L112 172Z" fill="${c}" opacity=".8"/><path d="M148 160 L172 278 L138 262 L120 290 L108 172Z" fill="${c}" opacity=".8"/>
+ <circle cx="110" cy="110" r="100" fill="${c}"/><circle cx="110" cy="110" r="86" fill="#fff"/><circle cx="110" cy="110" r="79" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="4 5"/>
+ <text x="110" y="62" text-anchor="middle" font-family="Barlow,sans-serif" font-size="11" fill="#53656c">${esc(m[2])}</text>
+ <text x="110" y="98" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${long?21:26}" fill="#14232a"${long?' textLength="150" lengthAdjust="spacingAndGlyphs"':''}>${esc(m[1])}</text>
+ ${on?`<line x1="60" y1="110" x2="160" y2="110" stroke="${c}" stroke-width="2"/>
+ <text x="110" y="134" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="700" font-size="${nm.length>16?13:16}" fill="#14232a">${esc(nm||'Name fehlt')}</text>
+ <text x="110" y="155" text-anchor="middle" font-family="Barlow,sans-serif" font-size="13" fill="#53656c">${b.d?'am '+esc(b.d):''}${b.g?' · Note '+esc(String(b.g).split(' ')[0]):''}</text>`
+ :`<text x="110" y="140" text-anchor="middle" font-family="Barlow,sans-serif" font-size="14" fill="#53656c">noch offen</text>`}
+ </svg>`;
+}
+const bslot=k=>`<div class="bslot" data-k="${k}"></div>`;
+function fillSlots(root){
+ root.querySelectorAll('.bslot').forEach(el=>{
+  if(!store.name()){el.innerHTML=`<p><b>Geschafft!</b> Wie heißt du? Dein Name kommt auf das Abzeichen.</p><form><input aria-label="Dein Name" placeholder="Vor- und Nachname" maxlength="30" required><button class="btn">Abzeichen ausstellen</button></form>`;
+   el.querySelector('form').onsubmit=e=>{e.preventDefault();const v=el.querySelector('input').value.trim();if(v){store.setName(v);fillSlots(root)}};}
+  else el.innerHTML=medal(el.dataset.k)+'<p class="note">Mach einen Screenshot, wenn du es deiner Lehrkraft zeigen willst.</p>';
+ });
+}
+function medalSection(){
+ const nm=store.name(),n=BADGES.filter(([k])=>store.info(k)).length;
+ return `<section class="sec" id="abz"><div class="wrap"><h2>Meine Abzeichen · ${n} von ${BADGES.length}</h2>
+ <p class="lead">Für jedes abgeschlossene Modul bekommst du ein Abzeichen mit deinem Namen und dem Datum. Ein Thema ist abgeschlossen, wenn du das Quiz mit mindestens 80 % schaffst.</p>
+ <form class="namebox" id="nf" style="justify-content:flex-start"><label for="nm">Name auf den Abzeichen:</label><input id="nm" value="${esc(nm)}" placeholder="Vor- und Nachname" maxlength="30"><button class="btn ghost">Speichern</button></form>
+ <div class="medals">${BADGES.map(([k])=>`<button data-m="${k}" aria-label="Abzeichen groß anzeigen">${medal(k)}</button>`).join('')}</div>
+ <p class="note">Die Abzeichen werden nur in diesem Browser auf diesem Gerät gespeichert.</p></div></section>
+ <dialog class="big" id="dlg"><div id="dlgc"></div><div class="row"><button class="btn" id="dlgx">Schließen</button></div></dialog>`;
+}
+function bindMedals(){
+ const f=document.getElementById('nf');if(!f)return;
+ f.onsubmit=e=>{e.preventDefault();const v=document.getElementById('nm').value.trim();if(v){store.setName(v);viewStart();document.getElementById('abz').scrollIntoView()}};
+ const d=document.getElementById('dlg');document.getElementById('dlgx').onclick=()=>d.close();
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.getElementById('dlgc').innerHTML=medal(b.dataset.m);try{d.showModal()}catch(e){d.setAttribute('open','')}});
+}
+
+/* ---------- Ansichten ---------- */
+const app=document.getElementById('app');
+const topics=Object.keys(T);
+
+function lathe(){
+ const hs=[['loesbarkeit',8,36,'Riemenschutzhaube · Lösbarkeit',[330,52]],['wirkprinzip',8,188,'Bohrtisch · Wirkprinzip',[330,236]],['scherfestigkeit',8,240,'Steckbolzen · Scherfestigkeit',[300,272]],['mathe1',8,300,'Mathe: Rechnen & Brüche',null],['mathe2',8,340,'Mathe: Einheiten & Formeln',null]];
+ return `<svg class="lathe" viewBox="0 0 640 380" role="img" aria-label="Säulenbohrmaschine mit Riemenschutzhaube, Bohrkopf, Säule, Bohrtisch mit Klemmhebel und Maschinenfuß">
+ <rect x="0" y="0" width="640" height="380" fill="#0d3f4b" rx="14"/>
+ <g stroke="#0a2e37" stroke-width="2">
+ <rect x="350" y="330" width="230" height="22" fill="#3b7383" rx="4"/>
+ <rect x="440" y="78" width="22" height="254" fill="#c9d8dc"/>
+ <rect x="370" y="58" width="190" height="96" fill="#5d97a6" rx="8"/>
+ <rect x="372" y="30" width="170" height="30" fill="#f26b1d" rx="8"/>
+ <rect x="540" y="66" width="60" height="70" fill="#4b8696" rx="6"/>
+ <rect x="398" y="154" width="18" height="44" fill="#e3ecee"/>
+ <polygon points="394,198 420,198 413,214 401,214" fill="#8aa9b2"/>
+ <rect x="405" y="214" width="4" height="16" fill="#e3ecee"/>
+ <rect x="350" y="230" width="150" height="12" fill="#a9c3ca"/>
+ <rect x="432" y="226" width="38" height="34" fill="#6fa3b1" rx="4"/>
+ <line x1="470" y1="244" x2="500" y2="262" stroke="#f3c44b" stroke-width="6" stroke-linecap="round"/>
+ <rect x="500" y="98" width="30" height="18" fill="#e7eef0"/>
+ <line x1="560" y1="100" x2="600" y2="70" stroke="#c9d8dc" stroke-width="5"/>
+ </g>
+ <g fill="#e7eef0" font-size="13" font-family="Barlow,sans-serif">
+ <text x="470" y="186">Bohrkopf</text><text x="470" y="300">Säule</text><text x="505" y="280">Klemmhebel</text><text x="385" y="370">Maschinenfuß</text><text x="490" y="94">Typenschild</text>
+ </g>
+ ${hs.map(([id,x,y,l,to])=>{const w=l.length*7.4+26;return `${to?`<line x1="${x+w}" y1="${y+15}" x2="${to[0]+40}" y2="${to[1]}" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 4"/>`:''}<a class="hot" href="#${id}" aria-label="Thema ${l} öffnen"><rect x="${x}" y="${y}" width="${w}" height="30" rx="15" fill="#ffffff"/><text x="${x+13}" y="${y+20}" font-size="14" font-weight="700" fill="#12505f">${T[id].nr} · ${l}</text></a>`}).join('')}
+ </svg>`;
+}
+function topicCard(id){
+ const t=T[id],b=store.get();
+ return `<div class="card"><span class="num">Thema ${t.nr}</span><span class="k">${t.area}</span><h3>${t.title}</h3><p>${t.desc}</p>
+ <div class="tags"><span class="tag">Komplett</span><span class="tag">Kompakt</span><span class="tag ${b['quiz-'+id]?'got':''}">Quiz${b['quiz-'+id]?' · Abzeichen':''}</span></div>
+ <a class="btn" href="#${id}">Thema öffnen</a></div>`;
+}
+const GAMES=[['spiel-sortieren','Wirkprinzip-Sortierer','Thema 3','Verbindungen rollen über das Band. Sortiere sie in Formschluss, Kraftschluss oder Stoffschluss. 3 Level, 3 Leben.'],
+['spiel-oel','Ersatzteil-Theke','Thema 4','Die BM 03 hat Mängel. Bestell für jeden Auftrag das richtige Teil aus dem Ersatzteilkatalog.'],
+['spiel-mathe','Mathe-Blitz','Thema 1 und 2','60 Sekunden Kopfrechnen: Einheiten, Brüche, Gleichungen, Formeln und Pythagoras.']];
+function gameCard([id,t,a,d]){const b=store.get();return `<div class="card"><span class="k">${a}</span><h3>${t}</h3><p>${d}</p><div class="tags"><span class="tag ${b[id]?'got':''}">${b[id]?'Abzeichen erhalten':'Abzeichen'}</span></div><a class="btn" href="#${id}">Spiel starten</a></div>`}
+
+function viewStart(){
+ const b=store.get(),n=BADGES.filter(([k])=>store.info(k)).length;
+ app.innerHTML=`<section class="hero"><div class="wrap">
+ <div><h1>Fertigungsverfahren an der Säulenbohrmaschine</h1>
+ <p>Lernfeld 3: Mathe-Grundlagen, Fertigungsverfahren, Verbindungen und Festigkeit. Wähle ein Thema an der Maschine oder unten in der Liste. Jedes Thema hat eine Komplett-Version, eine Kompakt-Version und ein Quiz.</p>
+ <div class="meta"><div><b>5</b><span>Themen</span></div><div><b>3</b><span>Spiele</span></div><div><b>${n}/9</b><span>Abzeichen</span></div></div></div>
+ <div>${lathe()}</div></div></section>
+ <section class="sec"><div class="wrap"><h2>Themen</h2><p class="lead">In der Reihenfolge des Unterrichts.</p><div class="grid">${topics.map(topicCard).join('')}</div></div></section>
+ <section class="sec" style="background:var(--pet2)"><div class="wrap"><h2>Prüfungssimulation</h2><p class="lead">Block B im IHK/PAL-Format: 60 Minuten, gebundene und ungebundene Aufgaben, Note nach IHK-Schlüssel.</p>
+ <div class="grid"><div class="card"><span class="k">Alle fünf Themen</span><h3>Übung im Prüfungsformat</h3><p>Teil A: 10 Aufgaben mit einer richtigen Antwort (je 2 Punkte). Teil B: 5 Aufgaben mit eigener Antwort, die du danach mit der Musterlösung bewertest (je 4 Punkte).</p><div class="tags"><span class="tag">60 min</span><span class="tag">40 Punkte</span><span class="tag ${b.pruefung?'got':''}">${store.info('pruefung')?'Bestnote: '+esc(store.info('pruefung').g||''):'Note'}</span></div><a class="btn" href="#pruefung">Prüfung starten</a></div></div></div></section>
+ <section class="sec"><div class="wrap"><h2>Spiele</h2><p class="lead">Üben mit Tempo. Jedes Spiel gehört zu einem Thema.</p><div class="grid">${GAMES.map(gameCard).join('')}</div></div></section>`+medalSection();
+ bindMedals();
+}
+function viewSpiele(){app.innerHTML=`<section class="sec"><div class="wrap"><h2>Spiele</h2><p class="lead">Jedes Spiel gehört zu einem Thema.</p><div class="grid">${GAMES.map(gameCard).join('')}</div></div></section>`}
+
+function viewTopic(id){
+ const t=T[id];
+ app.innerHTML=`<div class="tbar"><div class="wrap"><div class="crumb"><a href="#start">Übersicht</a> · Thema ${t.nr}</div><h1>${t.title}</h1><div class="crumb">${t.area}</div>
+ <div class="tabs" role="tablist"><button data-tab="komplett" class="on">Komplett</button><button data-tab="kompakt">Kompakt</button><button data-tab="quiz">Quiz</button></div></div></div>
+ <div class="wrap"><div id="pane"></div></div>`;
+ const pane=document.getElementById('pane');
+ const show=tab=>{app.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  if(tab==='quiz')runQuiz(pane,t.quiz,'quiz-'+id,t.title);else pane.innerHTML=`<div class="doc">${t[tab]}${tab==='kompakt'?'<p><button class="btn" data-go="quiz">Jetzt das Quiz</button></p>':'<p><button class="btn" data-go="kompakt">Zur Kompakt-Version</button> <button class="btn ghost" data-go="quiz">Zum Quiz</button></p>'}</div>`;
+  pane.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);window.scrollTo(0,0)});};
+ app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+ show('komplett');
+}
+
+function runQuiz(el,qs,key,title){
+ qs=shuffle(qs);let i=0,score=0;
+ const step=()=>{
+  if(i>=qs.length){const p=Math.round(score/qs.length*100),pass=p>=80;if(pass)store.earn(key);
+   el.innerHTML=`<div class="quiz"><div class="result"><div class="big">${score} / ${qs.length}</div><p>${p} % richtig</p>${pass?`${bslot(key)}`:'<p>Für das Abzeichen brauchst du 80 %. Lies die Kompakt-Version und versuch es nochmal.</p>'}<div class="row"><button class="btn" id="again">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div></div>`;
+   fillSlots(el);el.querySelector('#again').onclick=()=>runQuiz(el,qs,key,title);return}
+  const q=qs[i];
+  el.innerHTML=`<div class="quiz"><div class="qhead"><span>Frage ${i+1} von ${qs.length}</span><span>${score} richtig</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+  <p class="qq">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${j+1} · ${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+   const j=+b.dataset.j,ok=j===q.a;if(ok)score++;
+   el.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('r')});if(!ok)b.classList.add('w');
+   el.querySelector('#fb').innerHTML=`<div class="expl"><b class="${ok?'r':'w'}">${ok?'Richtig.':'Nicht ganz.'}</b> ${esc(q.e)}</div><p><button class="btn" id="next">${i+1<qs.length?'Weiter':'Ergebnis'}</button></p>`;
+   const n=el.querySelector('#next');n.focus();n.onclick=()=>{i++;step()};});
+ };step();
+}
+
+/* ---------- Prüfung ---------- */
+let examTimer=null,blitzTimer=null;
+function viewExam(){
+ clearInterval(examTimer);
+ app.innerHTML=`<div class="wrap"><div class="exam"><div class="crumb"><a href="#start">Übersicht</a> · Prüfungssimulation</div><h1>Übung im Prüfungsformat · LF 3</h1>
+ <p>Block B wie in der IHK/PAL-Prüfung. <b>Teil A</b>: Nur eine Antwort ist richtig (je 2 Punkte). <b>Teil B</b>: Antworte in den Feldern. Nach der Abgabe siehst du die Musterlösung und vergibst deine Punkte selbst. Hilfsmittel: Tabellenbuch. Zeit: ${EXAM.min} Minuten, gesamt 40 Punkte.</p>
+ <div class="box">Tipp: Rechne bei Teil B auf Papier im Rechenschema (Gegeben, Gesucht, Formel, Einsetzen, Ergebnis) und schreib das Ergebnis hier hinein.</div>
+ <button class="btn" id="go">Prüfung starten</button></div></div>`;
+ document.getElementById('go').onclick=startExam;
+}
+function startExam(){
+ const A=EXAM.A,B=EXAM.B;let left=EXAM.min*60,done=false;
+ app.innerHTML=`<div class="wrap"><div class="exam"><div class="exhead"><b>Prüfung LF 3</b><span class="timer" id="tm"></span><button class="btn" id="sub">Abgeben</button></div>
+ <h2>Teil A · gebundene Aufgaben</h2>${A.map((q,i)=>`<div class="task" id="a${i}"><div class="tn">A${i+1} · 2 Punkte</div><div>${esc(q.q)}</div><ol>${q.o.map((o,j)=>`<li><label data-j="${j}"><input type="radio" name="a${i}" value="${j}">${j+1} · ${esc(o)}</label></li>`).join('')}</ol></div>`).join('')}
+ <h2>Teil B · ungebundene Aufgaben</h2>${B.map((q,i)=>`<div class="task" id="b${i}"><div class="tn">U${i+1} · ${q.p} Punkte</div><div>${esc(q.q)}</div><textarea aria-label="Antwort U${i+1}"></textarea><div class="mlw"></div></div>`).join('')}
+ <div id="res"></div></div></div>`;
+ const tm=document.getElementById('tm');
+ const tick=()=>{tm.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');tm.classList.toggle('low',left<300);if(left--<=0)finish()};
+ tick();examTimer=setInterval(tick,1000);
+ const bpts=B.map(()=>null);
+ const finish=()=>{if(done)return;done=true;clearInterval(examTimer);tm.textContent='abgegeben';document.getElementById('sub').remove();
+  let pa=0;A.forEach((q,i)=>{const t=document.getElementById('a'+i),s=t.querySelector('input:checked');t.classList.add('r');t.querySelectorAll('input').forEach(x=>x.disabled=true);
+   t.querySelectorAll('label').forEach(l=>{if(+l.dataset.j===q.a)l.classList.add('c');else if(s&&+s.value===+l.dataset.j)l.classList.add('x')});
+   if(s&&+s.value===q.a)pa+=2;t.insertAdjacentHTML('beforeend',`<div class="ml">${esc(q.e)}</div>`)});
+  B.forEach((q,i)=>{const t=document.getElementById('b'+i);t.querySelector('textarea').readOnly=true;
+   t.querySelector('.mlw').innerHTML=`<div class="ml"><b>Musterlösung:</b> ${q.m}</div><div class="pts">Deine Punkte: ${Array.from({length:q.p+1},(_,k)=>`<button data-k="${k}">${k}</button>`).join('')}</div>`;
+   t.querySelectorAll('.pts button').forEach(b=>b.onclick=()=>{bpts[i]=+b.dataset.k;t.querySelectorAll('.pts button').forEach(x=>x.classList.toggle('on',x===b));calc()})});
+  const res=document.getElementById('res');
+  const calc=()=>{const open=bpts.filter(x=>x===null).length,pb=bpts.reduce((s,x)=>s+(x||0),0),tot=pa+pb,pct=tot/40*100,g=GRADES.find(([m])=>pct>=m)[1];
+   const passed=!open&&pct>=50;if(passed){const prev=store.info('pruefung');if(!prev||!prev.g||+String(prev.g)[0]>+g[0])store.earn('pruefung',{g,better:true})}
+   res.innerHTML=`<div class="task" style="text-align:center"><h2>Ergebnis</h2><p>Teil A: <b>${pa} / 20</b> · Teil B: <b>${pb} / 20</b>${open?` (noch ${open} Aufgabe${open>1?'n':''} bewerten)`:''}</p><div class="result" style="padding:0"><div class="big">${tot} / 40</div><p>${de(pct,0)} % · Note <b>${g}</b></p></div>
+   ${passed?bslot('pruefung'):(!open?'<p>Ab Note 4 (50 %) gibt es das Abzeichen.</p>':'')}<table class="gradetbl"><tr><th>Punkte in %</th><th>Note</th></tr>${GRADES.map(([m,n],k)=>`<tr><td>${k?`${m} bis unter ${GRADES[k-1][0]}`:'100 bis 92'}</td><td>${n}</td></tr>`).join('')}</table>
+   <div class="row"><button class="btn" id="re">Neuer Versuch</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;
+   fillSlots(res);document.getElementById('re').onclick=viewExam};
+  calc();document.getElementById('a0').scrollIntoView({behavior:'smooth'});};
+ document.getElementById('sub').onclick=()=>{const miss=A.filter((_,i)=>!document.querySelector(`input[name=a${i}]:checked`)).length;
+  if(miss&&!document.getElementById('warn')){document.querySelector('.exhead').insertAdjacentHTML('afterend',`<div class="box" id="warn">Noch ${miss} Aufgabe${miss>1?'n':''} in Teil A offen. Nochmal auf „Abgeben“ tippen, um trotzdem abzugeben.</div>`);return}
+  finish()};
+}
+
+/* ---------- Spiel: Sortieren ---------- */
+function viewSort(){
+ let lvl=0,lives=3,pts=0,queue=[],cur=null,timer=null,left=0;
+ const hud=()=>`<div class="ghud"><span>Level <b>${lvl+1}</b>/3</span><span>Punkte <b>${pts}</b></span>${lvl===2?`<span>Zeit <b id="tl">${left}</b> s</span>`:''}<span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>`;
+ const intro=()=>{clearInterval(timer);const txt=SORTCFG.levels[lvl];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${SORTCFG.title}</h1>${hud()}<div class="station"><h3>${txt}</h3><p>${SORTCFG.how}</p><button class="btn" id="st">Los geht's</button></div></div></div>`;
+  document.getElementById('st').onclick=()=>{queue=shuffle(SORT[lvl]);next()}};
+ const next=()=>{clearInterval(timer);
+  if(lives<=0){app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div><p>${SORTCFG.lost}</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${SORTCFG.topic}">Zu ${SORTCFG.topicName}</a></div></div>`;document.getElementById('rs').onclick=viewSort;return}
+  if(!queue.length){lvl++;if(lvl>2){store.earn('spiel-sortieren');app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div>${bslot('spiel-sortieren')}<p>Alle drei Level geschafft.</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;fillSlots(app);document.getElementById('rs').onclick=viewSort;return}intro();return}
+  cur=queue.shift();left=8;
+  app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1>${hud()}<div class="belt run"><div class="part">${esc(cur[0])}</div></div><div class="bins">${BINS.map(([k,n,s,c])=>`<button data-k="${k}" style="--c:${c}">${n}<small>${s}</small></button>`).join('')}</div><div class="flash" id="fl" aria-live="polite"></div>`;
+  app.querySelectorAll('.bins button').forEach(b=>b.onclick=()=>answer(b.dataset.k));
+  if(lvl===2)timer=setInterval(()=>{left--;const e=document.getElementById('tl');if(e)e.textContent=left;if(left<=0)answer(null)},1000);
+ };
+ const answer=k=>{clearInterval(timer);const ok=k===cur[1],right=BINS.find(b=>b[0]===cur[1])[1];
+  if(ok)pts+=lvl===2?10+left:10;else lives--;
+  app.querySelectorAll('.bins button').forEach(b=>b.disabled=true);
+  const fl=document.getElementById('fl');fl.style.color=ok?'var(--ok)':'var(--bad)';fl.textContent=ok?'Richtig: '+right:(k?'Falsch. ':'Zu langsam. ')+'Richtig wäre: '+right;
+  setTimeout(next,ok?700:1800)};
+ intro();
+}
+
+/* ---------- Spiel: Ölregal ---------- */
+function viewOil(){
+ let i=0,lives=3,pts=0;const tasks=OILTASKS.slice(0,2).concat(shuffle(OILTASKS.slice(2)));
+ const draw=(msg='')=>{
+  if(lives<=0||i>=tasks.length){const win=lives>0;if(win)store.earn('spiel-oel');
+   app.innerHTML=`<div class="wrap"><div class="game"><h1>${OILCFG.title}</h1><div class="result"><div class="big">${pts} / ${tasks.length}</div>${win?bslot('spiel-oel'):`<p>${OILCFG.lost}</p>`}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${OILCFG.topic}">Zu ${OILCFG.topicName}</a></div></div></div></div>`;
+   fillSlots(app);document.getElementById('rs').onclick=viewOil;return}
+  const t=tasks[i];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${OILCFG.title}</h1>
+  <div class="ghud"><span>Auftrag <b>${i+1}</b>/${tasks.length}</span><span>Richtig <b>${pts}</b></span><span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>
+  <div class="station"><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p></div>
+  <div class="shelf">${OILS.map(o=>`<button class="can" data-id="${o.id}" style="--cc:${o.c}"><i></i><b>${esc(o.n)}</b><small>${esc(o.k)}</small></button>`).join('')}</div>
+  <div class="flash" id="fl" aria-live="polite">${msg}</div></div></div>`;
+  app.querySelectorAll('.can').forEach(b=>b.onclick=()=>{const o=OILS.find(x=>x.id===b.dataset.id);app.querySelectorAll('.can').forEach(x=>x.disabled=true);
+   const fl=document.getElementById('fl');
+   if(t.ok(o.k)){pts++;fl.style.color='var(--ok)';fl.textContent='Richtig: '+o.k+' ist das passende Teil.'}else{lives--;fl.style.color='var(--bad)';fl.textContent=o.k+' passt nicht. '+t.w}
+   i++;setTimeout(()=>draw(),t.ok(o.k)?900:2400)});
+ };draw();
+}
+
+/* ---------- Spiel: Mathe-Blitz ---------- */
+function viewBlitz(){
+ const R=n=>Math.floor(Math.random()*n);
+ const G=[
+ ()=>{const m=[1.5,2,2.5,0.8,3.2,0.45,1.25][R(7)];return [`${de(m,2)} m = ? mm`,m*1000]},
+ ()=>{const f=[[1,4],[1,8],[3,8],[1,2],[3,4],[2,5],[1,5],[1,10],[5,8]][R(9)];return [`${f[0]}/${f[1]} kg = ? g`,f[0]*1000/f[1]]},
+ ()=>{const a=2+R(9),b=2+R(8),c=2+R(8);return [`${a} + ${b} · ${c} = ?`,a+b*c]},
+ ()=>{const a=2+R(9),b=2+R(8),c=2+R(5);return [`(${a} + ${b}) · ${c} = ?`,(a+b)*c]},
+ ()=>{const t=[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15]][R(5)],k=[1,10,20][R(3)];return [`Rechtwinkliges Dreieck: a = ${t[0]*k} mm, b = ${t[1]*k} mm. c = ? mm`,t[2]*k]},
+ ()=>{const mu=[0.1,0.2,0.25,0.5][R(4)],fn=(2+R(8))*100;return [`FR = µ · FN mit µ = ${de(mu,2)} und FR = ${de(mu*fn)} N. FN = ? N`,fn]},
+ ()=>{const k=[2,3,5,0.5,1.2][R(5)];return [`${de(k,1)} km = ? m`,k*1000]},
+ ()=>{const n=[16,25,36,49,64,81,100,144][R(8)];return [`√${n} = ?`,Math.sqrt(n)]},
+ ()=>{const h=[1,2,1.5,0.5,0.25][R(5)];return [`${de(h,2)} h = ? min`,h*60]},
+ ()=>{const a=(1+R(9))*5,b=(2+R(6))*5;return [`x + ${a} = ${a+b}. x = ?`,b]},
+ ()=>{const d=[4,6,8,10][R(4)],x=[2,3,4,5][R(4)];return [`${x} · x = ${x*d}. x = ?`,d]}];
+ const GOAL=8;let score=0,left=60,cur=null,busy=false;
+ const start=()=>{
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Mathe-Blitz</h1>
+  <div class="ghud"><span>Zeit <b id="tl">60</b> s</span><span>Richtig <b id="sc">0</b> / Ziel ${GOAL}</span></div>
+  <div class="station"><p class="qq" id="q" style="font-size:24px"></p>
+  <form id="fm" class="ctrl" style="grid-template-columns:auto auto;justify-content:start"><input id="ans" type="text" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort" style="font-size:20px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:180px"><button class="btn">OK</button></form>
+  <div class="flash" id="fl" style="text-align:left" aria-live="polite"></div></div></div></div>`;
+  next();document.getElementById('fm').onsubmit=e=>{e.preventDefault();check()};
+  blitzTimer=setInterval(()=>{left--;const e=document.getElementById('tl');if(!e){clearInterval(blitzTimer);return}e.textContent=left;if(left<=0)end()},1000);
+ };
+ const next=()=>{cur=G[R(G.length)]();document.getElementById('q').textContent=cur[0];const a=document.getElementById('ans');a.value='';a.focus();busy=false};
+ const check=()=>{if(busy)return;const v=parseFloat(document.getElementById('ans').value.replace(/\s/g,'').replace(',','.'));const ok=Math.abs(v-cur[1])<0.01;const fl=document.getElementById('fl');
+  if(ok){score++;document.getElementById('sc').textContent=score;fl.style.color='var(--ok)';fl.textContent='Richtig!';next()}
+  else{busy=true;fl.style.color='var(--bad)';fl.textContent='Richtig wäre: '+de(cur[1],3);setTimeout(()=>{if(left>0)next()},1300)}};
+ const end=()=>{clearInterval(blitzTimer);const win=score>=GOAL;if(win)store.earn('spiel-mathe');
+  app.querySelector('.game').innerHTML=`<h1>Mathe-Blitz</h1><div class="result"><div class="big">${score}</div><p>richtige Aufgaben in 60 Sekunden</p>${win?bslot('spiel-mathe'):`<p>Für das Abzeichen brauchst du ${GOAL} richtige. Probier's nochmal!</p>`}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#mathe2">Zu Thema 2</a></div></div>`;
+  fillSlots(app);document.getElementById('rs').onclick=viewBlitz};
+ app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Mathe-Blitz</h1><div class="station"><h3>60 Sekunden Kopfrechnen</h3><p>Einheiten umrechnen, Brüche, Punkt vor Strich, Gleichungen, Formeln und Pythagoras. Tippe das Ergebnis ein und drücke OK. Mit ${GOAL} richtigen bekommst du das Abzeichen. Dezimalzahlen mit Komma.</p><button class="btn" id="go">Start</button></div></div></div>`;
+ document.getElementById('go').onclick=start;
+}
+
+/* ---------- Router ---------- */
+const routes={abzeichen:()=>{viewStart();requestAnimationFrame(()=>document.getElementById('abz').scrollIntoView())},start:viewStart,spiele:viewSpiele,pruefung:viewExam,'spiel-sortieren':viewSort,'spiel-oel':viewOil,'spiel-mathe':viewBlitz};
+function route(){
+ clearInterval(examTimer);clearInterval(blitzTimer);
+ const h=location.hash.slice(1)||'start';
+ if(T[h])viewTopic(h);else(routes[h]||viewStart)();
+ document.querySelectorAll('#topnav a').forEach(a=>a.classList.toggle('on',a.dataset.r===h||(a.dataset.r==='spiele'&&h.startsWith('spiel'))));
+ if(h!=='abzeichen')window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

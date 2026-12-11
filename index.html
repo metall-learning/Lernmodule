@@ -64,12 +64,12 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-si
 <script>
 {
 const F=[
+ {id:'lf3',href:'lf3/',area:'Lernfeld 3',title:'Fertigungsverfahren',c:'#7a5ea8',key:'lf3-badges',total:9,
+  desc:'Mathe-Grundlagen, Fertigungsverfahren, Verbindungen und Festigkeit an der Säulenbohrmaschine BM 03.',
+  topics:['Mathe: Rechnen und Brüche','Mathe: Einheiten, Potenzen und Formeln','Fertigungsverfahren und Wirkprinzipien','Lösbarkeit und Beweglichkeit','Scherfestigkeit'],extra:'Prüfungssimulation · 3 Spiele'},
  {id:'lf4',href:'lf4/',area:'Lernfeld 4',title:'Instandhaltung',c:'#12505f',key:'lf4-badges',total:8,
   desc:'Instandhaltung an der Drehmaschine: von der Störmeldung bis zum richtigen Öl.',
-  topics:['Grundmaßnahmen nach DIN 31051','Schmierstoffe nach DIN 51502','Reibung','Verschleiß und Drehzahl'],extra:'Prüfungssimulation · 3 Spiele'},
- {id:'mathe',href:'',area:'Lernfeld 1–4',title:'Mathe-Grundlagen',c:'#7a5ea8',soon:true,
-  desc:'Grundrechenarten, Brüche, Einheiten und Formeln für die Werkstatt.',
-  topics:['Punkt vor Strich, Klammern, Brüche','Einheiten und Zehnerpotenzen','Gleichungen und Formeln umstellen','Pythagoras'],extra:'in Vorbereitung'}
+  topics:['Grundmaßnahmen nach DIN 31051','Schmierstoffe nach DIN 51502','Reibung','Verschleiß und Drehzahl'],extra:'Prüfungssimulation · 3 Spiele'}
 ];
 const got=k=>{try{const b=JSON.parse(localStorage.getItem(k)||'{}');return Object.keys(b).filter(x=>b[x]).length}catch(e){return 0}};
 let sum=0;
