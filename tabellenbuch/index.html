@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabellenbuch-Rallye · Lernmodule</title>
+<meta name="claude:search" content="Tabellenbuch-Rallye für die Berufsschule Metall: Werte im Tabellenbuch Metall über das Sachwortverzeichnis suchen. Reibungszahlen, ISO-Toleranzen, Allgemeintoleranzen, Dichte, Streckgrenze, Gewinde, Ausgleichswert, Papierformate. Mit Abzeichen.">
+<style>
+*{box-sizing:border-box}body{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
+header.top .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none}
+header.top nav{display:flex;gap:4px;flex-wrap:wrap}header.top nav a{text-decoration:none;font-weight:600}
+.lead{max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chips button{font:inherit;font-weight:600;border-radius:999px;padding:8px 16px;border:2px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer}
+.chips button.on{border-color:#38bdf8;color:#38bdf8}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.meta>div{display:flex;flex-direction:column}
+.meta b{font-size:30px;line-height:1.1}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.badge{text-align:center}.badge .big{font-size:56px;line-height:1}.badge.off{opacity:.45;filter:grayscale(1)}
+.namef{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 20px}.namef input{padding:10px 12px;font-size:16px;min-width:220px}
+footer{padding:28px 0;margin-top:30px;font-size:14px}
+</style>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body class="fach" data-fach="tabellenbuch">
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>Lernmodule</a>
+<nav><a href="../">Alle Fächer</a><a class="on" href="#" data-r="start">Tabellenbuch-Rallye</a></nav></div></header>
+<main id="tbapp">
+<section class="hero"><div class="wrap">
+<h1>📘 Tabellenbuch-Rallye</h1>
+<p class="lead">In der Prüfung musst du Werte schnell im Tabellenbuch finden. Hier steht nie die Seite dabei, sondern nur das Stichwort. Schlag hinten im <b>Sachwortverzeichnis</b> nach, geh auf die Seite und lies den Wert in der richtigen Zeile und Spalte ab. Die Seite siehst du erst, wenn du gelöst hast.</p>
+<div class="meta"><div><b id="cnt">0</b><span>gelöst</span></div><div><b id="bcnt">0/2</b><span>Abzeichen</span></div></div>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Aufgaben</h2>
+<div class="chips" id="chips"></div>
+<div class="tbgrid" id="grid"></div>
+</div></section>
+<section class="sec" id="abz"><div class="wrap">
+<h2>🏅 Meine Abzeichen</h2>
+<p class="lead">Dein Name steht auf jedem Abzeichen. Er wird nur in diesem Browser gespeichert und gilt für alle Fächer.</p>
+<form class="namef" id="namef"><input id="nm" aria-label="Dein Name" placeholder="Dein Name" maxlength="40"><button class="btn" type="submit">Name speichern</button></form>
+<div class="badges" id="badges"></div>
+</div></section>
+</main>
+<footer><div class="wrap">Lernmodule für die Berufsschule · Tabellenbuch-Rallye · Die Aufgaben beziehen sich auf das Tabellenbuch Metall, 50. Auflage. Das Tabellenbuch selbst brauchst du dazu.<small>Erstellt von Bastian Peuntinger mit Claude</small></div></footer>
+<script src="../tb.js"></script>
+<script>
+const {TASKS,BAD,FN,card,bind,done,style,check,name,esc,ls}=TB;style();
+let filt='alle';
+const F=['alle',...Object.keys(FN)];
+function stats(){const n=Object.keys(done()).length,b=ls.g('tb-badges','{}');
+ document.getElementById('cnt').textContent=n+'/'+TASKS.length;document.getElementById('bcnt').textContent=BAD.filter(x=>b[x[0]]).length+'/'+BAD.length;
+ document.getElementById('badges').innerHTML=BAD.map(([k,t,cond])=>{const v=b[k];return `<div class="card badge${v?'':' off'}"><div class="big">${k==='tb-profi'?'🏆':'🔎'}</div><h3>${esc(t)}</h3><p>${v?`für <b>${esc(v.n||name()||'dich')}</b> am ${esc(v.d)}`:`noch offen: ${esc(cond)}`}</p></div>`}).join('')}
+function draw(){document.getElementById('chips').innerHTML=F.map(f=>`<button type="button" class="${f===filt?'on':''}" data-f="${f}">${f==='alle'?'Alle':FN[f]}</button>`).join('');
+ document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;draw()});
+ const g=document.getElementById('grid');g.innerHTML=TASKS.filter(t=>filt==='alle'||t.f.includes(filt)).map(card).join('');bind(g,stats);stats()}
+const nm=document.getElementById('nm');nm.value=name();
+document.getElementById('namef').onsubmit=e=>{e.preventDefault();const v=nm.value.trim();if(!v)return;try{localStorage.setItem('lf4-name',v);const b=ls.g('tb-badges','{}');for(const k in b)if(!b[k].n)b[k].n=v;ls.s('tb-badges',b)}catch(_){}stats()};
+draw();
+</script>
+</body>
+</html>

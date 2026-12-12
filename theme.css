@@ -253,3 +253,4 @@ body.hub .card:has(a[href="ethik/"]) .band::before{content:"🤝"}
 body.hub .card:has(a[href="fachpraxis/"]) .band::before{content:"🔧"}
 body.hub .card:has(a[href="tz/"]) .band::before{content:"📐"}
 body.hub .card:has(a[href="pug/"]) .band::before{content:"🏛️"}
+body.hub .card:has(a[href="tabellenbuch/"]) .band::before{content:"📘"}

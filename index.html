@@ -90,7 +90,10 @@ const F=[
   topics:['Technische Kommunikation','Blatt, Schriftfeld und Maßstab','Linienarten','3-Tafel-Ansicht','Räumliche Darstellung','Bemaßung'],extra:'Prüfungssimulation · 3 Spiele'},
  {id:'pug',href:'pug/',area:'Allgemeinbildung',title:'Politik und Gesellschaft',c:'#3d8a4f',key:'pug-badges',total:8,
   desc:'Duales System, Ausbildungsvertrag, Rechte und Pflichten und Jugendarbeitsschutz.',
-  topics:['Das duale Ausbildungssystem','Der Ausbildungsvertrag','Rechte und Pflichten (BBiG)','Jugendarbeitsschutzgesetz'],extra:'Prüfungssimulation · 3 Spiele'}
+  topics:['Das duale Ausbildungssystem','Der Ausbildungsvertrag','Rechte und Pflichten (BBiG)','Jugendarbeitsschutzgesetz'],extra:'Prüfungssimulation · 3 Spiele'},
+ {id:'tb',href:'tabellenbuch/',area:'Fächerübergreifend',title:'Tabellenbuch-Rallye',c:'#0284c7',key:'tb-badges',total:2,
+  desc:'Werte im Tabellenbuch Metall finden. Nur mit dem Stichwort fürs Sachwortverzeichnis, ohne Seitenzahl.',
+  topics:['Reibungszahlen','ISO- und Allgemeintoleranzen','Dichte und Streckgrenze','Gewinde und Biegen','Papierformate und Projektion'],extra:'19 Aufgaben · 2 Abzeichen'},
 ];
 const got=k=>{try{const b=JSON.parse(localStorage.getItem(k)||'{}');return Object.keys(b).filter(x=>b[x]).length}catch(e){return 0}};
 let sum=0;

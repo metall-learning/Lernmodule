@@ -217,10 +217,10 @@ const de=(n,d=0)=>n.toLocaleString('de-DE',{maximumFractionDigits:d,minimumFract
 /* ---------- Themen ---------- */
 const T={};
 
-T.din31051={nr:1,title:'Grundmaßnahmen der Instandhaltung',area:'DIN 31051 · Tabellenbuch S. 316',
+T.din31051={nr:1,title:'Grundmaßnahmen der Instandhaltung',area:'DIN 31051 · Tabellenbuch: „Instandhaltung“',
 desc:'Wartung, Inspektion, Instandsetzung und Verbesserung: Was bedeutet was, und wer darf was an der Drehmaschine?',
 komplett:`
-<p>Eine Maschine nutzt sich ab: Öl wird weniger, Riemen längen sich, Lager bekommen Spiel. <b>Instandhaltung</b> sorgt dafür, dass die Maschine ihren <b>Sollzustand</b> behält oder wieder bekommt. Die DIN 31051 teilt sie in vier Grundmaßnahmen ein (Tabellenbuch S. 316).</p>
+<p>Eine Maschine nutzt sich ab: Öl wird weniger, Riemen längen sich, Lager bekommen Spiel. <b>Instandhaltung</b> sorgt dafür, dass die Maschine ihren <b>Sollzustand</b> behält oder wieder bekommt. Die DIN 31051 teilt sie in vier Grundmaßnahmen ein (Tabellenbuch, Stichwort „Instandhaltung“).</p>
 <div class="four">
  <div style="--c:#1d7a46"><b>Wartung</b><small>Sollzustand bewahren</small>Öl nachfüllen, reinigen, einstellen. Macht der Bediener.</div>
  <div style="--c:#12505f"><b>Inspektion</b><small>Istzustand feststellen</small>Schauen, messen, beurteilen. Nichts verändern. Macht der Bediener.</div>
@@ -302,7 +302,7 @@ quiz:[
 {q:'Was gilt vor allen Arbeiten an der Maschine?',o:['Maschine im Leerlauf laufen lassen','Maschine ausschalten und gegen Wiedereinschalten sichern','Nur den Not-Halt drücken','Schutzhaube abnehmen'],a:1,e:'Alle Arbeiten nur bei ausgeschalteter und gegen Wiedereinschalten gesicherter Maschine.'}
 ]};
 
-T.schmierstoffe={nr:2,title:'Schmierstoffe',area:'DIN 51502 · Tabellenbuch S. 289',
+T.schmierstoffe={nr:2,title:'Schmierstoffe',area:'DIN 51502 · Tabellenbuch: „Schmierstoffe“',
 desc:'Kennzeichnung entschlüsseln, Viskositätsklasse lesen und das typgleiche Öl für Spindelstock und Vorschubgetriebe finden.',
 komplett:`
 <p>Im Wartungsbuch steht nicht, welche <i>Marke</i> du einfüllen sollst, sondern welche <b>Kennzeichnung</b> das Öl haben muss. Die Kennzeichnung nach DIN 51502 sagt in wenigen Zeichen, was für ein Öl es ist.</p>
@@ -364,7 +364,7 @@ quiz:[
 {q:'Was brauchst du laut Wartungsbuch, um ein anderes als das empfohlene Öl einzufüllen?',o:['Nur den gleichen Preis','Die gleiche Farbe','Passende Kennzeichnung auf dem Datenblatt und die Freigabe vom Meister','Die Zustimmung des Lieferanten'],a:2,e:'Beides ist nötig: Das Datenblatt muss die geforderte Kennzeichnung ausweisen, und der Meister muss freigeben.'}
 ]};
 
-T.reibung={nr:3,title:'Reibung',area:'Haft- und Gleitreibung · Tabellenbuch S. 39',
+T.reibung={nr:3,title:'Reibung',area:'Haft- und Gleitreibung · Tabellenbuch, Stichwort „Reibungszahlen“',
 desc:'FR = µ · FN: Warum rutscht der Riemen, wann hält der Tisch, und wie stark muss die Klemmung sein?',
 komplett:`
 <p>Reibung ist eine Kraft. Sie wirkt immer <b>gegen</b> die Bewegung. In der Werkstatt ist sie manchmal erwünscht (Riemen, Klemmung, Spannplatte) und manchmal nicht (Lager, Führungen).</p>
@@ -374,7 +374,7 @@ komplett:`
 <tr><td>F<sub>R</sub></td><td>Reibungskraft in N (Newton)</td></tr>
 <tr><td>µ</td><td>Reibungszahl, ohne Einheit. Bei Haftreibung µ<sub>0</sub>. Hängt von der Werkstoffpaarung und davon ab, ob die Flächen trocken oder geschmiert sind.</td></tr>
 <tr><td>F<sub>N</sub></td><td>Normalkraft in N, drückt die Flächen zusammen</td></tr></table>
-<p>Ist die Normalkraft gesucht, stellst du um: <b>F<sub>N</sub> = F<sub>R</sub> : µ</b>. Alle Reibungszahlen hier stimmen mit dem Tabellenbuch Metall, 50. Auflage, S. 39 überein. Die Haftreibung ist immer größer als die Gleitreibung. Für Stahl auf Stahl (trocken) gilt µ<sub>0</sub> = 0,25 und µ = 0,15.</p>
+<p>Ist die Normalkraft gesucht, stellst du um: <b>F<sub>N</sub> = F<sub>R</sub> : µ</b>. Alle Reibungszahlen hier stimmen mit dem Tabellenbuch Metall, 50. Auflage (Stichwort „Reibungszahlen“) überein. Die Haftreibung ist immer größer als die Gleitreibung. Für Stahl auf Stahl (trocken) gilt µ<sub>0</sub> = 0,25 und µ = 0,15.</p>
 <h3>Drei Beispiele im Rechenschema</h3>
 <p>Eine Stahlplatte liegt auf einem Stahltisch und drückt mit F<sub>N</sub> = 300 N.</p>
 <div class="scheme">
@@ -405,7 +405,7 @@ kompakt:`
 <li>Reibung wirkt immer gegen die Bewegung.</li>
 <li>Flächen bewegen sich nicht → <b>Haftreibung µ<sub>0</sub></b>. Flächen rutschen → <b>Gleitreibung µ</b>.</li>
 <li>Haftreibung ist immer größer als Gleitreibung.</li>
-<li>µ hat keine Einheit und hängt von der Werkstoffpaarung und der Schmierung ab (Tabellenbuch S. 39).</li>
+<li>µ hat keine Einheit und hängt von der Werkstoffpaarung und der Schmierung ab (Tabellenbuch, Stichwort „Reibungszahlen“).</li>
 <li>Stahl/Stahl trocken: µ<sub>0</sub> = 0,25, µ = 0,15 · Riemen Gummi/Gusseisen: 0,50 / 0,45</li>
 <li>Rechenschema: Gegeben → Gesucht → Formel → Einsetzen → Ergebnis mit Einheit.</li>
 <li>Riemen rutscht (quietscht, wird warm) → Normalkraft zu klein → nachspannen.</li>
@@ -422,7 +422,7 @@ quiz:[
 {q:'Welche Einheit hat die Reibungszahl µ?',o:['Newton','keine Einheit','N/mm²','Prozent'],a:1,e:'µ ist ein Verhältnis von zwei Kräften (F_R : F_N). Die Einheiten kürzen sich weg.'}
 ]};
 
-T.verschleiss={nr:4,title:'Verschleiß und Drehzahl',area:'Adhäsion, Abrasion · Fachkunde S. 169 · Tabellenbuch S. 352',
+T.verschleiss={nr:4,title:'Verschleiß und Drehzahl',area:'Adhäsion, Abrasion · Fachkunde S. 169 · Tabellenbuch: „Drehen“',
 desc:'Aufbauschneide erkennen, Ursachen finden, Abhilfe festlegen und die richtige Drehzahl berechnen.',
 komplett:`
 <p>Verschleiß ist der fortschreitende Materialverlust an Oberflächen, die gegeneinander arbeiten. Auch ein Werkzeug, auf dem Material <i>klebt</i>, ist verschlissen: Es ist nicht abgerieben, sondern zugesetzt.</p>
@@ -805,5 +805,6 @@ function route(){
 window.addEventListener('hashchange',route);route();
 }
 </script>
+<script src="../tb.js"></script>
 </body>
 </html>
