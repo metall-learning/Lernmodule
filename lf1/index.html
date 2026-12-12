@@ -668,7 +668,7 @@ function viewBlitz(){
  ()=>{const k=[1,2,3,5][R(4)];return [`${k} kg/dm³ = ? g/cm³`,k]},
  ()=>{const c=[[2,8],[3,27],[4,64]][R(3)];return [`Würfel mit a = ${c[0]} cm. V = ? cm³`,c[1]]}
 ];
- const GOAL=8;let score=0,left=180,cur=null,busy=false;
+ const GOAL=12;let score=0,left=180,cur=null,busy=false;
  const start=()=>{
   app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Rechen-Blitz</h1>
   <div class="ghud"><span>Zeit <b id="tl">180</b> s</span><span>Richtig <b id="sc">0</b> / Ziel ${GOAL}</span></div>
