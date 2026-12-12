@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lernmodule LF 3 Fertigungsverfahren</title>
+<title>Lernmodule LF 3 Bauelemente</title>
 <meta name="claude:search" content="Interaktive Lernmodule für die Berufsschule zum Lernfeld 3 Fertigungsverfahren: Mathe-Grundlagen, Fertigungsverfahren und Wirkprinzipien, Lösbarkeit von Verbindungen und Scherfestigkeit von Steckbolzen. Jedes Thema hat Komplett- und Kompakt-Version und Quiz, dazu Prüfungssimulation, drei Lernspiele und Abzeichen. Industrielles Design mit einer beschrifteten Säulenbohrmaschine.">
 
 <style>
@@ -198,7 +198,7 @@ dialog.big .medal{max-width:300px}
 </style>
 <link rel="stylesheet" href="../theme.css">
 
-<footer><div class="wrap">Lernmodule für die Berufsschule · LF 3 Fertigungsverfahren · erstellt aus Unterrichtsmaterial der Klasse MGF 10a. Hersteller, Maschinen und Firmen in den Aufgaben sind fiktiv. Tabellenbuch-Seiten beziehen sich auf das Tabellenbuch Metall.<br><small>Erstellt von Bastian Peuntinger mit Claude</small></div></footer>
+<footer><div class="wrap">Lernmodule für die Berufsschule · LF 3 Bauelemente · erstellt aus Unterrichtsmaterial der Klasse MGF 10a. Hersteller, Maschinen und Firmen in den Aufgaben sind fiktiv. Tabellenbuch-Seiten beziehen sich auf das Tabellenbuch Metall.<br><small>Erstellt von Bastian Peuntinger mit Claude</small></div></footer>
 
 <script>
 {
@@ -668,7 +668,7 @@ function gameCard([id,t,a,d]){const b=store.get();return `<div class="card"><spa
 function viewStart(){
  const b=store.get(),n=BADGES.filter(([k])=>store.info(k)).length;
  app.innerHTML=`<section class="hero"><div class="wrap">
- <div><h1>Fertigungsverfahren an der Säulenbohrmaschine</h1>
+ <div><h1>Bauelemente: Fertigung an der Säulenbohrmaschine</h1>
  <p>Lernfeld 3: Mathe-Grundlagen, Fertigungsverfahren, Verbindungen und Festigkeit. Wähle ein Thema an der Maschine oder unten in der Liste. Jedes Thema hat eine Komplett-Version, eine Kompakt-Version und ein Quiz.</p>
  <div class="meta"><div><b>5</b><span>Themen</span></div><div><b>3</b><span>Spiele</span></div><div><b>${n}/9</b><span>Abzeichen</span></div></div></div>
  <div>${lathe()}</div></div></section>
