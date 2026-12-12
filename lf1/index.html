@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lernmodule LF 1 Werkstoffe</title>
+<title>Lernmodule LF 1 Fertigung mit handgeführten Werkzeugen</title>
 <meta name="claude:search" content="Interaktive Lernmodule für Lernfeld 1 Werkstoffe: Werkstoffgruppen einteilen, Masse und Dichte berechnen, Werkstoffeigenschaften bewerten und den Kerbschlagbiegeversuch verstehen. Mit Regal-Sortierspiel, Dichte-Detektiv, Rechen-Blitz, Prüfungssimulation und Abzeichen.">
 
 <style>
@@ -198,7 +198,7 @@ dialog.big .medal{max-width:300px}
 </style>
 <link rel="stylesheet" href="../theme.css">
 
-<footer><div class="wrap">Lernmodule für die Berufsschule · LF 1 Werkstoffe · erstellt aus Unterrichtsmaterial der Klasse MGF 10a. Hersteller, Maschinen und Firmen in den Aufgaben sind fiktiv. Tabellenbuch-Seiten beziehen sich auf das Tabellenbuch Metall.<br><small>Erstellt von Bastian Peuntinger mit Claude</small></div></footer>
+<footer><div class="wrap">Lernmodule für die Berufsschule · LF 1 Fertigung mit handgeführten Werkzeugen · erstellt aus Unterrichtsmaterial der Klasse MGF 10a. Hersteller, Maschinen und Firmen in den Aufgaben sind fiktiv. Tabellenbuch-Seiten beziehen sich auf das Tabellenbuch Metall.<br><small>Erstellt von Bastian Peuntinger mit Claude</small></div></footer>
 
 <script>
 {
@@ -528,7 +528,7 @@ function gameCard([id,t,a,d]){const b=store.get();return `<div class="card"><spa
 function viewStart(){
  const b=store.get(),n=BADGES.filter(([k])=>store.info(k)).length;
  app.innerHTML=`<section class="hero"><div class="wrap">
- <div><h1>Werkstoffe: einteilen, berechnen, prüfen</h1>
+ <div><h1>Fertigung mit handgeführten Werkzeugen</h1>
  <p>Lernfeld 1: Werkstoffgruppen, Dichte, Werkstoffeigenschaften und der Kerbschlagbiegeversuch. Wähle ein Thema am Regal oder unten in der Liste. Jedes Thema hat eine Komplett-Version, eine Kompakt-Version und ein Quiz.</p>
  <div class="meta"><div><b>4</b><span>Themen</span></div><div><b>3</b><span>Spiele</span></div><div><b>${n}/8</b><span>Abzeichen</span></div></div></div>
  <div>${lathe()}</div></div></section>
