@@ -540,12 +540,14 @@ function runQuiz(el,qs,key,title){
    fillSlots(el);el.querySelector('#again').onclick=()=>runQuiz(el,qs,key,title);return}
   const q=qs[i];
   el.innerHTML=`<div class="quiz"><div class="qhead"><span>Frage ${i+1} von ${qs.length}</span><span>${score} richtig</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
-  <p class="qq">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}"><span class="olt">${'ABCDEF'[j]}</span>${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
-  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+  <p class="qq">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}"><span class="olt">${'ABCDEF'[j]}</span>${esc(o)}</button>`).join('')}</div><div id="fb"><p><button class="btn" id="chk" disabled>Prüfen</button></p></div></div>`;
+  let sel=null;const chk=el.querySelector('#chk');
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{sel=b;el.querySelectorAll('.opts button').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)});chk.disabled=false});
+  chk.onclick=()=>{if(!sel)return;const b=sel;
    const j=+b.dataset.j,ok=j===q.a;if(ok)score++;
    el.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('r')});if(!ok)b.classList.add('w');
    el.querySelector('#fb').innerHTML=`<div class="expl"><b class="${ok?'r':'w'}">${ok?'Richtig.':'Nicht ganz.'}</b> ${esc(q.e)}</div><p><button class="btn" id="next">${i+1<qs.length?'Weiter':'Ergebnis'}</button></p>`;
-   const n=el.querySelector('#next');n.focus();n.onclick=()=>{i++;step()};});
+   el.querySelectorAll('.opts button').forEach(x=>x.classList.remove('sel'));const n=el.querySelector('#next');n.focus();n.onclick=()=>{i++;step()};};
  };step();
 }
 
