@@ -1,128 +1,163 @@
-/* Lernmodule – gemeinsames Design (lädt nach den Seiten-Styles) */
-:root{
- --bg:light-dark(#f2f4fa,#070d1c);--card:light-dark(#ffffff,#0f1930);--ink:light-dark(#0e1733,#e7ecf8);
- --mute:light-dark(#56607a,#9aa6c4);--line:light-dark(#dbe0ec,#1f2a47);--pet:#1e3a8a;--pet-d:#0a1430;
- --pet2:light-dark(#e6ecfa,#16244a);--acc:#3b82f6;--acc-ink:#1d4ed8;
- --grid:light-dark(rgba(30,58,138,.05),rgba(255,255,255,.04));
- --r-s:10px;--r-m:16px;--r-l:22px;
- --sh:0 1px 2px rgba(10,20,60,.06),0 8px 24px -12px rgba(10,20,60,.18);
-}
-body{font-family:Archivo,system-ui,sans-serif;font-size:16.5px;letter-spacing:.005em;
- background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 32px;background-attachment:fixed}
-h1,h2,h3{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700;letter-spacing:-.01em}
-h1{font-size:clamp(36px,6vw,58px);line-height:1}
-::selection{background:var(--acc);color:#fff}
+/* Lernmodule – gemeinsames Design. Wird erzeugt von mktheme.py */
+:root{color-scheme:dark;
+ --bg:#0f172a;--card:#1e293b;--ink:#f8fafc;--text:#cbd5e1;--mute:#94a3b8;--line:#334155;
+ --pet:#0284c7;--pet-d:#0f172a;--pet2:#0f172a;--acc:#38bdf8;--sky:#38bdf8;
+ --g-main:linear-gradient(90deg,#0ea5e9,#22c55e);--g-quiz:linear-gradient(90deg,#a855f7,#6366f1);--g-komp:linear-gradient(90deg,#f59e0b,#eab308);
+ --g-spiel:linear-gradient(90deg,#a855f7,#f59e0b);--g-pruef:linear-gradient(90deg,#64748b,#0ea5e9);
+ --sh:0 10px 30px rgba(0,0,0,.35)}
+html{background:#0f172a}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);line-height:1.6;
+ background:linear-gradient(135deg,#0f172a 0%,#111827 100%) fixed;min-height:100vh;display:flex;flex-direction:column}
+body>footer{margin-top:auto}
+h1,h2,h3,h4,.num,.result .big,.hero .meta b,.stats b{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif!important}
+h1{color:var(--sky);font-weight:700;letter-spacing:0;line-height:1.15}
+h2{color:#e2e8f0;font-weight:700}
+h3{color:var(--sky);font-weight:700}
+p,li,td{color:var(--text)}
+b,strong{color:var(--ink)}
+a{color:var(--sky)}
+::selection{background:#0ea5e9;color:#fff}
 
 /* Kopfzeile */
-header.top,body.hub header{background:var(--pet-d)}
-header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--pet-d) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
-header.top .logo i,body.hub .top i{border-radius:7px;background:#1e3a8a;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
-header.top nav a{border-radius:999px;padding:9px 14px;color:#cdd7f0}
-header.top nav a:hover{background:rgba(255,255,255,.1);color:#fff}
-header.top nav a.on{background:#fff;color:var(--pet-d)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .logo{color:#f8fafc}
+header.top .logo i{background:none!important;box-shadow:none!important;width:auto;height:auto;font-style:normal;font-size:22px;line-height:1}
+header.top .logo i::before{content:"⚙️"}
+header.top nav a{border-radius:999px;padding:8px 13px;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+header.top nav a:hover{color:var(--sky);background:rgba(56,189,248,.08)}
+header.top nav a.on{background:var(--card);color:var(--sky);box-shadow:inset 0 0 0 1px var(--line)}
+header.top nav a::before{font-size:15px}
+header.top nav a[href="../"]::before{content:"🏠"}
+header.top nav a[data-r="start"]::before{content:"📘"}
+header.top nav a[data-r="pruefung"]::before{content:"📝"}
+header.top nav a[data-r="spiele"]::before{content:"🎮"}
+header.top nav a[data-r="abzeichen"]::before{content:"🏅"}
+@media (max-width:700px){header.top{position:static}.exhead{top:0!important}}
 
-/* Hero mit Millimeterpapier und Maßlinie unter dem Titel */
-.hero,body.hub header{position:relative;background-color:var(--pet-d);
- background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
- background-size:50px 50px,50px 50px,10px 10px,10px 10px;background-position:-1px -1px}
-.hero{padding:40px 0 52px}
-.hero h1,body.hub header h1{width:fit-content;max-width:100%}
-.hero h1::after,body.hub header h1::after{content:"";display:block;height:14px;margin-top:18px;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Cpath d='M1 0v14' stroke='%2360a5fa' stroke-width='1.5'/%3E%3Cpath d='M1 7l14-3.6v7.2z' fill='%2360a5fa'/%3E%3C/svg%3E") 0 0/16px 14px no-repeat,
- url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14'%3E%3Cpath d='M15 0v14' stroke='%2360a5fa' stroke-width='1.5'/%3E%3Cpath d='M15 7L1 3.4v7.2z' fill='%2360a5fa'/%3E%3C/svg%3E") 100% 0/16px 14px no-repeat,
- linear-gradient(#60a5fa,#60a5fa) 50% 50%/calc(100% - 20px) 1.5px no-repeat}
-.hero h1{font-size:clamp(34px,4.4vw,52px)}
-.lathe text{font-family:"Archivo Narrow",Archivo,sans-serif}
-.hero p,body.hub header p{color:#c8d3ee}
-.hero .meta,body.hub .stats{gap:12px}
-.hero .meta>div,body.hub .stats>div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-m);padding:10px 16px;min-width:96px}
-.hero .meta b,body.hub .stats b{font-size:32px;line-height:1.1;color:#93c5fd}
-.lathe{border-radius:var(--r-l);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.lathe .hot rect{transition:fill .15s}
+/* Startbereich eines Fachs */
+.hero{background:transparent!important;color:var(--ink);padding:44px 0 40px;border-bottom:0}
+.hero p{color:var(--text)}
+.hero h1{font-size:clamp(32px,4.4vw,46px)}
+.hero .meta{gap:12px}
+.hero .meta>div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px;min-width:96px;box-shadow:var(--sh)}
+.hero .meta b{color:var(--sky)!important;font-size:30px}
+.hero .meta span{color:var(--mute)}
+.lathe{border-radius:16px;border:2px solid var(--line);box-shadow:var(--sh);background:var(--card)}
+.lathe>rect:first-child,.lathe [fill="#0d3f4b"]{fill:#1e293b}
+.lathe .hot rect{fill:#0284c7}
+.lathe .hot:hover rect,.lathe .hot:focus rect{fill:#0ea5e9}
+.lathe .hot text{fill:#fff;font-size:13px;letter-spacing:-.15px}
+.lathe text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
 
 /* Abschnitte und Karten */
-.sec{padding:44px 0}
-.sec h2{font-size:clamp(30px,4vw,40px)}
-.card{border-radius:var(--r-m);border-color:var(--line);box-shadow:var(--sh);transition:border-color .15s,box-shadow .15s,transform .15s;padding:20px}
-.card:has(.btn:hover),.card:focus-within{border-color:color-mix(in srgb,var(--pet) 45%,var(--line));box-shadow:0 1px 2px rgba(10,20,60,.06),0 16px 32px -14px rgba(10,20,60,.28)}
-.num{background:var(--pet);border-radius:999px;padding:2px 10px;font-family:"Archivo Narrow",sans-serif}
-.tag{border-radius:999px;padding:3px 10px;background:var(--pet2)}
-.tag.got{background:var(--acc);color:#fff}
-.btn{border-radius:999px;padding:9px 20px;border-width:0;background:var(--pet);box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 6px 14px -8px rgba(10,20,80,.7);transition:background .15s,transform .1s}
-.btn:hover{background:#2748a8}
-.btn:active{transform:translateY(1px)}
-.btn.ghost{background:transparent;border:1.5px solid var(--line);box-shadow:none}
-.btn.ghost:hover{border-color:var(--pet);background:var(--pet2)}
-.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.sec{padding:36px 0;background:transparent!important}
+.sec h2{font-size:clamp(22px,3vw,28px)}
+.lead{color:var(--mute)}
+.grid{gap:24px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:28px;box-shadow:var(--sh);transition:transform .2s,border-color .2s}
+.card:hover,.card:focus-within{transform:translateY(-4px);border-color:var(--sky)}
+.card h3{color:var(--sky);font-size:22px;margin:2px 0}
+.card .k{color:var(--mute);font-weight:500;font-size:14px}
+.card p{color:var(--text)}
+.card::before{display:block;font-size:44px;line-height:1;margin-bottom:12px}
+.num{background:none!important;color:var(--mute)!important;padding:0!important;font-weight:600;font-size:14px}
+.tag{font-size:13px;padding:4px 11px;border-radius:999px;background:#0f172a;border:1px solid var(--line);color:var(--text);font-weight:500}
+.tag.got{background:#14532d;border-color:#22c55e;color:#dcfce7}
+.tags .tag:nth-child(1):not(.got)::before{content:"🚀 "}
+.tags .tag:nth-child(2):not(.got)::before{content:"📖 "}
+.tags .tag:nth-child(3):not(.got)::before{content:"📝 "}
+.tags .tag.got::before{content:"🏅 "}
+.card .tags:only-of-type .tag:only-child:not(.got)::before{content:"🏅 "}
+
+/* Buttons wie im Vorbild: Verlauf */
+.btn{border:0!important;border-radius:10px;background:var(--g-main);color:#fff!important;font-weight:600;padding:12px 22px;box-shadow:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(56,189,248,.25)}
+.card .btn{width:100%;justify-content:center;margin-top:auto}
+.card .btn::after{content:" →"}
+.btn[href^="#spiel"]{background:var(--g-spiel)}
+.btn[href="#pruefung"]{background:var(--g-pruef)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--line)!important;color:var(--ink)!important}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--sky)!important}
+.card .btn.ghost::after{content:none}
 
 /* Themenseite */
-.tbar{background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(8px)}
-.tabs{gap:6px;padding:4px;background:var(--pet2);border-radius:999px;width:fit-content;max-width:100%;margin:14px 0 14px}
-.tabs button{border:0;border-radius:999px;padding:9px 20px;min-height:40px}
-.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(10,20,60,.18)}
-.doc{font-size:17px}
-.doc h3{font-size:28px;padding-top:6px}
-.doc table{background:var(--card);border-radius:var(--r-m);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
-.doc th{background:var(--pet);color:#fff;font-weight:600}
-.doc tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--pet2) 45%,transparent)}
-.box{border-radius:var(--r-m);border:1px solid var(--line);border-left:5px solid var(--acc);box-shadow:var(--sh)}
-.formula{border-radius:var(--r-m);border:0;box-shadow:inset 0 0 0 2px var(--pet);color:var(--pet);background:var(--card)}
-@media (prefers-color-scheme:dark){.formula{color:var(--ink)}}
-.four div,.scheme div{border-radius:var(--r-m);box-shadow:var(--sh)}
+.tbar{background:transparent!important;border:0!important}
+.tbar .crumb,.tbar a{color:var(--mute)}
+.tbar .k,.tbar p{color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;border:0!important;margin:16px 0}
+.tabs button{border:0!important;border-radius:10px;padding:11px 20px;min-height:44px;font-weight:600;color:#fff!important;opacity:.55;transition:opacity .15s,transform .15s}
+.tabs button[data-tab="komplett"]{background:var(--g-main)}
+.tabs button[data-tab="kompakt"]{background:var(--g-komp)}
+.tabs button[data-tab="quiz"]{background:var(--g-quiz)}
+.tabs button[data-tab="komplett"]::before{content:"🚀 "}
+.tabs button[data-tab="kompakt"]::before{content:"📖 "}
+.tabs button[data-tab="quiz"]::before{content:"📝 "}
+.tabs button:hover{opacity:.85}
+.tabs button.on{opacity:1;box-shadow:0 5px 15px rgba(0,0,0,.35);transform:translateY(-1px)}
+.doc{color:var(--text)}
+.doc h3{color:var(--sky)}
+.doc table{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px var(--line)}
+.doc th{background:#0f172a!important;color:var(--sky)!important}
+.doc td,.doc th{border-color:var(--line)!important}
+.box{background:var(--card);border:2px solid var(--line);border-left:5px solid var(--sky);border-radius:12px}
+.box.p{border-left-color:#a855f7}
+.formula{background:#0f172a;border:2px solid var(--sky);color:var(--sky);border-radius:12px}
+.four div,.scheme div{background:var(--card);border:2px solid var(--line);border-top:5px solid var(--c,var(--sky));border-radius:12px}
+.note{color:var(--mute)}
 
 /* Quiz und Prüfung */
-.bar{height:10px;background:var(--pet2)}
-.bar i{background:linear-gradient(90deg,var(--acc),#93c5fd)}
-.opts button{border-radius:var(--r-m);border-width:1.5px;padding:14px 16px;transition:border-color .12s,background .12s}
-.opts button:hover:not(:disabled){border-color:var(--pet);background:var(--pet2)}
-.expl{border-radius:var(--r-m)}
-.task{border-radius:var(--r-m);box-shadow:var(--sh)}
-.task label{border-radius:var(--r-s)}
-.pts button{border-radius:var(--r-s)}
-.exhead{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);top:61px}
-.result .big{font-family:"Archivo Narrow",sans-serif}
-dialog.big{border-radius:var(--r-l)}
-.medals button{border-radius:var(--r-m)}
+.bar{height:10px;background:#0f172a;border:1px solid var(--line);border-radius:99px}
+.bar i{background:var(--g-main);border-radius:99px}
+.qbox,.task{background:var(--card);border:2px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
+.opts button{background:#0f172a;border:2px solid var(--line);border-radius:12px;color:var(--ink);padding:14px 16px}
+.opts button:hover:not(:disabled){border-color:var(--sky)}
+.expl{background:#0f172a;border-radius:12px;border:1px solid var(--line)}
+.task label{border-radius:10px}
+textarea,input[type=text],input:not([type]){background:#0f172a!important;color:var(--ink)!important;border:2px solid var(--line)!important;border-radius:10px!important}
+.exhead{background:rgba(15,23,42,.92);backdrop-filter:blur(8px);top:61px;border-color:var(--line)}
+.pts button{border-radius:10px;background:#0f172a;color:var(--ink);border-color:var(--line)}
+.result .big{color:var(--sky)}
+dialog.big{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px}
 
 /* Spiele */
-.ghud{border-radius:var(--r-m);background:var(--pet-d);background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:12px 12px}
-.belt{border-radius:var(--r-m)}
-.part{border-radius:var(--r-s)}
-.bins button{border-radius:var(--r-m);border-width:2px}
-.can{border-radius:var(--r-m) var(--r-m) var(--r-s) var(--r-s)}
-.station,.drive{border-radius:var(--r-m)}
+.ghud{background:var(--card);border:2px solid var(--line);border-radius:16px}
+.belt{border-radius:16px}
+.bins button{border-radius:14px}
+.station,.drive{border-radius:16px}
 
 /* Übersicht */
-body.hub header{padding:24px 0 52px}
-body.hub .top{font-family:"Archivo Narrow",sans-serif}
-body.hub .card{padding:0}
-body.hub .card .band{position:relative;padding:22px 20px 20px;background-color:var(--c);
- background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:16px 16px}
-body.hub .card .band h2{font-size:34px}
-body.hub .card .body{padding:20px}
-body.hub .prog{height:10px;background:var(--pet2)}
-body.hub .prog i{background:linear-gradient(90deg,var(--acc),#93c5fd)}
+body.hub header{background:transparent!important;text-align:center;padding:48px 0 16px}
+body.hub header .wrap>*{margin-left:auto;margin-right:auto}
+body.hub header .top{color:var(--mute);justify-content:center;font-size:15px;font-weight:600}
+body.hub header .top i{display:none}
+body.hub header h1{font-size:clamp(34px,5vw,46px)}
+body.hub header h1::before{content:"⚙️";display:block;font-size:56px;margin-bottom:8px}
+body.hub header p{color:var(--text);max-width:600px;font-size:18px}
+body.hub .stats{justify-content:center}
+body.hub .stats>div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 18px;box-shadow:var(--sh)}
+body.hub .stats b{color:var(--sky)!important}
+body.hub .stats span{color:var(--mute)}
+body.hub .card{padding:0;display:flex;flex-direction:column}
+body.hub .card::before{content:none}
+body.hub .card .band{background:transparent!important;color:var(--ink);padding:28px 28px 0;display:flex;flex-direction:column}
+body.hub .card .band::before{font-size:44px;line-height:1;margin-bottom:12px;order:0}
+body.hub .card .band h2{order:1;color:var(--sky);font-size:24px;margin:0}
+body.hub .card .band small{order:2;color:var(--mute);font-weight:500;opacity:1}
+body.hub .card .body{padding:14px 28px 28px;display:flex;flex-direction:column;flex:1}
+body.hub .card .body p,body.hub .card .body li{color:var(--text)}
+body.hub .prog{background:#0f172a;border:1px solid var(--line);height:10px;border-radius:99px}
+body.hub .prog i{background:var(--g-main);border-radius:99px}
 
-footer{background:var(--card);border-top:1px solid var(--line)}
-footer small{display:block;margin-top:6px;font-size:12px;opacity:.85}
-@media (max-width:600px){h1{font-size:clamp(32px,9vw,44px)}.hero{padding:28px 0 36px}.tabs{width:100%}.tabs button{flex:1;padding:9px 10px}}
-@media (max-width:700px){header.top{position:static}.exhead{top:0}}
-body{min-height:100vh;display:flex;flex-direction:column}body>footer{margin-top:auto}
-/* Hero-Zeichnungen und Übersicht in Dunkelblau */
-.lathe [fill="#0d3f4b"],.lathe>rect:first-child{fill:#0a1430}
-.lathe [fill="#12505f"],.lathe .hot rect{fill:#1e3a8a}
-.lathe .hot:hover rect,.lathe .hot:focus rect{fill:#3b82f6}
-.lathe [stroke="#12505f"]{stroke:#1e3a8a}
-.hero,body.hub header{background-color:#0a1430;background-image:radial-gradient(900px 400px at 85% 10%,rgba(59,130,246,.28),transparent 60%),linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:auto,50px 50px,50px 50px,10px 10px,10px 10px}
-body.hub .card .band{background-color:#122157;background-image:radial-gradient(260px 140px at 100% 0,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%),linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:auto,16px 16px,16px 16px}
-body.hub .card{overflow:hidden}
-.tag.got{background:#1d4ed8}
-.lathe .hot text{fill:#fff}
+footer{background:transparent;border-top:1px solid var(--line);color:#64748b;text-align:center}
+footer *{color:#64748b}
+footer small{display:block;margin-top:6px;font-size:12px}
+@media (max-width:600px){.card{padding:22px}.hero{padding:28px 0}.tabs button{flex:1;padding:10px 8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.card:hover{transform:none}}
 .lathe [fill="#5d97a6"]{fill:#4f7cc4}.lathe [stroke="#5d97a6"]{stroke:#4f7cc4}
 .lathe [fill="#3b7383"]{fill:#2f5aa8}.lathe [stroke="#3b7383"]{stroke:#2f5aa8}
 .lathe [fill="#4b8696"]{fill:#3d6bb8}.lathe [stroke="#4b8696"]{stroke:#3d6bb8}
 .lathe [fill="#244e5a"]{fill:#1c3570}.lathe [stroke="#244e5a"]{stroke:#1c3570}
-.lathe [fill="#0a2e37"]{fill:#07102a}.lathe [stroke="#0a2e37"]{stroke:#07102a}
+.lathe [fill="#0a2e37"]{fill:#0f172a}.lathe [stroke="#0a2e37"]{stroke:#0f172a}
 .lathe [fill="#8aa9b2"]{fill:#8ea6d6}.lathe [stroke="#8aa9b2"]{stroke:#8ea6d6}
 .lathe [fill="#a9c3ca"]{fill:#aabbe0}.lathe [stroke="#a9c3ca"]{stroke:#aabbe0}
 .lathe [fill="#c9d8dc"]{fill:#cbd6ee}.lathe [stroke="#c9d8dc"]{stroke:#cbd6ee}
@@ -135,36 +170,86 @@ body.hub .card{overflow:hidden}
 .lathe [fill="#9fb5bb"]{fill:#9fb0d6}.lathe [stroke="#9fb5bb"]{stroke:#9fb0d6}
 .lathe [fill="#dfe8ea"]{fill:#dfe6f5}.lathe [stroke="#dfe8ea"]{stroke:#dfe6f5}
 .lathe [fill="#f6f8f7"]{fill:#f5f7fc}.lathe [stroke="#f6f8f7"]{stroke:#f5f7fc}
-/* ICONS-START */
-.ico,header.top nav a::before,.num::before,.tabs button::before,.btn[href^="#spiel"]::before,.btn[href="#pruefung"]::before{content:"";display:inline-block;width:1.1em;height:1.1em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;flex:none}
-header.top nav a{display:inline-flex;align-items:center;gap:7px}
-header.top nav a[href="../"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%223%22 width=%227%22 height=%227%22 rx=%221.5%22/%3E%3Crect x=%2214%22 y=%223%22 width=%227%22 height=%227%22 rx=%221.5%22/%3E%3Crect x=%2214%22 y=%2214%22 width=%227%22 height=%227%22 rx=%221.5%22/%3E%3Crect x=%223%22 y=%2214%22 width=%227%22 height=%227%22 rx=%221.5%22/%3E%3C/svg%3E")}
-header.top nav a[data-r="start"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z%22/%3E%3Cpath d=%22M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z%22/%3E%3C/svg%3E")}
-header.top nav a[data-r="pruefung"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cline x1=%2210%22 x2=%2214%22 y1=%222%22 y2=%222%22/%3E%3Cline x1=%2212%22 x2=%2215%22 y1=%2214%22 y2=%2211%22/%3E%3Ccircle cx=%2212%22 cy=%2214%22 r=%228%22/%3E%3C/svg%3E")}
-header.top nav a[data-r="spiele"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cline x1=%226%22 x2=%2210%22 y1=%2211%22 y2=%2211%22/%3E%3Cline x1=%228%22 x2=%228%22 y1=%229%22 y2=%2213%22/%3E%3Cline x1=%2215%22 x2=%2215.01%22 y1=%2212%22 y2=%2212%22/%3E%3Cline x1=%2218%22 x2=%2218.01%22 y1=%2210%22 y2=%2210%22/%3E%3Cpath d=%22M17.32 5H6.68a4 4 0 0 0-3.978 3.59C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.32 5z%22/%3E%3C/svg%3E")}
-header.top nav a[data-r="abzeichen"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%228%22 r=%226%22/%3E%3Cpath d=%22M15.477 12.89 17 22l-5-3-5 3 1.523-9.11%22/%3E%3C/svg%3E")}
-.num{display:inline-flex;align-items:center;gap:6px;--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z%22/%3E%3Cpath d=%22M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z%22/%3E%3C/svg%3E")}
-.num::before{width:.95em;height:.95em}
-.btn[href^="#spiel"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolygon points=%226 3 20 12 6 21 6 3%22/%3E%3C/svg%3E")}
-.btn[href="#pruefung"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cline x1=%2210%22 x2=%2214%22 y1=%222%22 y2=%222%22/%3E%3Cline x1=%2212%22 x2=%2215%22 y1=%2214%22 y2=%2211%22/%3E%3Ccircle cx=%2212%22 cy=%2214%22 r=%228%22/%3E%3C/svg%3E")}
-.tabs button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.tabs button[data-tab="komplett"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z%22/%3E%3Cpath d=%22M14 2v4a2 2 0 0 0 2 2h4%22/%3E%3Cpath d=%22M10 9H8%22/%3E%3Cpath d=%22M16 13H8%22/%3E%3Cpath d=%22M16 17H8%22/%3E%3C/svg%3E")}
-.tabs button[data-tab="kompakt"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 12h.01%22/%3E%3Cpath d=%22M3 18h.01%22/%3E%3Cpath d=%22M3 6h.01%22/%3E%3Cpath d=%22M8 12h13%22/%3E%3Cpath d=%22M8 18h13%22/%3E%3Cpath d=%22M8 6h13%22/%3E%3C/svg%3E")}
-.tabs button[data-tab="quiz"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2210%22/%3E%3Cpath d=%22M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3%22/%3E%3Cpath d=%22M12 17h.01%22/%3E%3C/svg%3E")}
-.card:has(.btn[href^="#spiel"])::before,.card:has(> .btn[href="#pruefung"])::before{content:"";width:46px;height:46px;border-radius:14px;margin-bottom:4px;background:var(--icon-tile) center/24px no-repeat,linear-gradient(135deg,#2b59d9,#0f2a6b);box-shadow:0 8px 18px -10px rgba(20,60,180,.8)}
-.card:has(.btn[href^="#spiel"]){--icon-tile:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cline x1=%226%22 x2=%2210%22 y1=%2211%22 y2=%2211%22/%3E%3Cline x1=%228%22 x2=%228%22 y1=%229%22 y2=%2213%22/%3E%3Cline x1=%2215%22 x2=%2215.01%22 y1=%2212%22 y2=%2212%22/%3E%3Cline x1=%2218%22 x2=%2218.01%22 y1=%2210%22 y2=%2210%22/%3E%3Cpath d=%22M17.32 5H6.68a4 4 0 0 0-3.978 3.59C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258A4 4 0 0 0 17.32 5z%22/%3E%3C/svg%3E")}
-.card:has(.btn[href="#spiel-mathe"]){--icon-tile:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z%22/%3E%3C/svg%3E")}
-.card:has(> .btn[href="#pruefung"]){--icon-tile:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cline x1=%2210%22 x2=%2214%22 y1=%222%22 y2=%222%22/%3E%3Cline x1=%2212%22 x2=%2215%22 y1=%2214%22 y2=%2211%22/%3E%3Ccircle cx=%2212%22 cy=%2214%22 r=%228%22/%3E%3C/svg%3E")}
-header.top .logo i,body.hub .top i{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z%22/%3E%3Cpath d=%22M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z%22/%3E%3Cpath d=%22M12 2v2%22/%3E%3Cpath d=%22M12 22v-2%22/%3E%3Cpath d=%22m17 20.66-1-1.73%22/%3E%3Cpath d=%22M11 10.27 7 3.34%22/%3E%3Cpath d=%22m20.66 17-1.73-1%22/%3E%3Cpath d=%22m3.34 7 1.73 1%22/%3E%3Cpath d=%22M14 12h8%22/%3E%3Cpath d=%22M2 12h2%22/%3E%3Cpath d=%22m20.66 7-1.73 1%22/%3E%3Cpath d=%22m3.34 17 1.73-1%22/%3E%3Cpath d=%22m17 3.34-1 1.73%22/%3E%3Cpath d=%22m11 13.73-4 6.93%22/%3E%3C/svg%3E") center/18px no-repeat,linear-gradient(135deg,#3b82f6,#1e3a8a)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-body.hub .card .band{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:14px}
-body.hub .card .band::after{content:"";grid-row:1/3;grid-column:2;width:58px;height:58px;border-radius:18px;background:var(--si) center/30px no-repeat,color-mix(in srgb,var(--c) 70%,#fff 0%);background-color:color-mix(in srgb,var(--c) 75%,#0a1430);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 10px 22px -12px #000}
-body.hub .card:has(a[href="lf1/"]){--si:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221%22/%3E%3Cpath d=%22M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z%22/%3E%3Cpath d=%22M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z%22/%3E%3C/svg%3E")}
-body.hub .card:has(a[href="lf2/"]){--si:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m12 14 4-4%22/%3E%3Cpath d=%22M3.34 19a10 10 0 1 1 17.32 0%22/%3E%3C/svg%3E")}
-body.hub .card:has(a[href="lf3/"]){--si:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z%22/%3E%3Cpath d=%22M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z%22/%3E%3Cpath d=%22M12 2v2%22/%3E%3Cpath d=%22M12 22v-2%22/%3E%3Cpath d=%22m17 20.66-1-1.73%22/%3E%3Cpath d=%22M11 10.27 7 3.34%22/%3E%3Cpath d=%22m20.66 17-1.73-1%22/%3E%3Cpath d=%22m3.34 7 1.73 1%22/%3E%3Cpath d=%22M14 12h8%22/%3E%3Cpath d=%22M2 12h2%22/%3E%3Cpath d=%22m20.66 7-1.73 1%22/%3E%3Cpath d=%22m3.34 17 1.73-1%22/%3E%3Cpath d=%22m17 3.34-1 1.73%22/%3E%3Cpath d=%22m11 13.73-4 6.93%22/%3E%3C/svg%3E")}
-body.hub .card:has(a[href="lf4/"]){--si:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z%22/%3E%3C/svg%3E")}
-body.hub .card:has(a[href="deutsch/"]){--si:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 20h9%22/%3E%3Cpath d=%22M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z%22/%3E%3C/svg%3E")}
-body.hub .card:has(a[href="ethik/"]){--si:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z%22/%3E%3Cpath d=%22M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66%22/%3E%3Cpath d=%22m18 15-2-2%22/%3E%3Cpath d=%22m15 18-2-2%22/%3E%3C/svg%3E")}
-body.hub .card:has(a[href="fachpraxis/"]){--si:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z%22/%3E%3Cpath d=%22m14.5 12.5 2-2%22/%3E%3Cpath d=%22m11.5 9.5 2-2%22/%3E%3Cpath d=%22m8.5 6.5 2-2%22/%3E%3Cpath d=%22m17.5 15.5 2-2%22/%3E%3C/svg%3E")}
-body.hub .card:has(a[href="tz/"]){--si:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13 7 8.7 2.7a2.41 2.41 0 0 0-3.4 0L2.7 5.3a2.41 2.41 0 0 0 0 3.4L7 13%22/%3E%3Cpath d=%22m8 6 2-2%22/%3E%3Cpath d=%22m18 16 2-2%22/%3E%3Cpath d=%22m17 11 4.3 4.3c.94.94.94 2.46 0 3.4l-2.6 2.6c-.94.94-2.46.94-3.4 0L11 17%22/%3E%3Cpath d=%22M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z%22/%3E%3Cpath d=%22m15 5 4 4%22/%3E%3C/svg%3E")}
-body.hub .card:has(a[href="pug/"]){--si:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 22h18%22/%3E%3Cpath d=%22M6 18v-7%22/%3E%3Cpath d=%22M10 18v-7%22/%3E%3Cpath d=%22M14 18v-7%22/%3E%3Cpath d=%22M18 18v-7%22/%3E%3Cpath d=%22M12 2 20 7H4z%22/%3E%3C/svg%3E")}
-/* ICONS-END */
+.lathe [fill="#12505f"]{fill:#0284c7}.lathe [stroke="#12505f"]{stroke:#0284c7}
+[data-fach="lf1"] .card:has(.btn[href="#einteilung"])::before{content:"🧱"}
+[data-fach="lf1"] .card:has(.btn[href="#dichte"])::before{content:"⚖️"}
+[data-fach="lf1"] .card:has(.btn[href="#eigenschaften"])::before{content:"🔬"}
+[data-fach="lf1"] .card:has(.btn[href="#kerbschlag"])::before{content:"💥"}
+[data-fach="lf1"] .card:has(.btn[href="#spiel-sortieren"])::before{content:"🏭"}
+[data-fach="lf1"] .card:has(.btn[href="#spiel-oel"])::before{content:"🕵️"}
+[data-fach="lf1"] .card:has(.btn[href="#spiel-mathe"])::before{content:"⚡"}
+[data-fach="lf1"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="lf2"] .card:has(.btn[href="#pruefen"])::before{content:"📏"}
+[data-fach="lf2"] .card:has(.btn[href="#messfehler"])::before{content:"🎯"}
+[data-fach="lf2"] .card:has(.btn[href="#toleranzen"])::before{content:"📐"}
+[data-fach="lf2"] .card:has(.btn[href="#winkel"])::before{content:"🔺"}
+[data-fach="lf2"] .card:has(.btn[href="#spiel-sortieren"])::before{content:"🔍"}
+[data-fach="lf2"] .card:has(.btn[href="#spiel-oel"])::before{content:"🧰"}
+[data-fach="lf2"] .card:has(.btn[href="#spiel-mathe"])::before{content:"⚡"}
+[data-fach="lf2"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="lf3"] .card:has(.btn[href="#mathe1"])::before{content:"🧮"}
+[data-fach="lf3"] .card:has(.btn[href="#mathe2"])::before{content:"🔢"}
+[data-fach="lf3"] .card:has(.btn[href="#wirkprinzip"])::before{content:"⚙️"}
+[data-fach="lf3"] .card:has(.btn[href="#loesbarkeit"])::before{content:"🔗"}
+[data-fach="lf3"] .card:has(.btn[href="#scherfestigkeit"])::before{content:"✂️"}
+[data-fach="lf3"] .card:has(.btn[href="#spiel-sortieren"])::before{content:"🏭"}
+[data-fach="lf3"] .card:has(.btn[href="#spiel-oel"])::before{content:"🔩"}
+[data-fach="lf3"] .card:has(.btn[href="#spiel-mathe"])::before{content:"⚡"}
+[data-fach="lf3"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="lf4"] .card:has(.btn[href="#din31051"])::before{content:"🛠️"}
+[data-fach="lf4"] .card:has(.btn[href="#schmierstoffe"])::before{content:"🛢️"}
+[data-fach="lf4"] .card:has(.btn[href="#reibung"])::before{content:"🔥"}
+[data-fach="lf4"] .card:has(.btn[href="#verschleiss"])::before{content:"⚙️"}
+[data-fach="lf4"] .card:has(.btn[href="#spiel-sortieren"])::before{content:"🏭"}
+[data-fach="lf4"] .card:has(.btn[href="#spiel-oel"])::before{content:"🛢️"}
+[data-fach="lf4"] .card:has(.btn[href="#spiel-riemen"])::before{content:"🔧"}
+[data-fach="lf4"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="deutsch"] .card:has(.btn[href="#warum"])::before{content:"💬"}
+[data-fach="deutsch"] .card:has(.btn[href="#markieren"])::before{content:"🖍️"}
+[data-fach="deutsch"] .card:has(.btn[href="#operatoren"])::before{content:"🎯"}
+[data-fach="deutsch"] .card:has(.btn[href="#zusammenfassen"])::before{content:"📄"}
+[data-fach="deutsch"] .card:has(.btn[href="#spiel-sortieren"])::before{content:"🗂️"}
+[data-fach="deutsch"] .card:has(.btn[href="#spiel-oel"])::before{content:"🧾"}
+[data-fach="deutsch"] .card:has(.btn[href="#spiel-markieren"])::before{content:"🖍️"}
+[data-fach="deutsch"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="ethik"] .card:has(.btn[href="#ethik"])::before{content:"⚖️"}
+[data-fach="ethik"] .card:has(.btn[href="#rta"])::before{content:"🤝"}
+[data-fach="ethik"] .card:has(.btn[href="#feedback"])::before{content:"🗣️"}
+[data-fach="ethik"] .card:has(.btn[href="#feste"])::before{content:"🎉"}
+[data-fach="ethik"] .card:has(.btn[href="#spiel-sortieren"])::before{content:"🗂️"}
+[data-fach="ethik"] .card:has(.btn[href="#spiel-oel"])::before{content:"🕵️"}
+[data-fach="ethik"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="fachpraxis"] .card:has(.btn[href="#messschieber"])::before{content:"📏"}
+[data-fach="fachpraxis"] .card:has(.btn[href="#zeichnung"])::before{content:"📐"}
+[data-fach="fachpraxis"] .card:has(.btn[href="#lok"])::before{content:"🚂"}
+[data-fach="fachpraxis"] .card:has(.btn[href="#spiel-nonius"])::before{content:"🔍"}
+[data-fach="fachpraxis"] .card:has(.btn[href="#spiel-sortieren"])::before{content:"🗂️"}
+[data-fach="fachpraxis"] .card:has(.btn[href="#spiel-oel"])::before{content:"🔩"}
+[data-fach="fachpraxis"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="pug"] .card:has(.btn[href="#dual"])::before{content:"🏫"}
+[data-fach="pug"] .card:has(.btn[href="#vertrag"])::before{content:"📜"}
+[data-fach="pug"] .card:has(.btn[href="#bbig"])::before{content:"⚖️"}
+[data-fach="pug"] .card:has(.btn[href="#jarbschg"])::before{content:"🛡️"}
+[data-fach="pug"] .card:has(.btn[href="#spiel-sortieren"])::before{content:"🗂️"}
+[data-fach="pug"] .card:has(.btn[href="#spiel-oel"])::before{content:"🕵️"}
+[data-fach="pug"] .card:has(.btn[href="#spiel-mathe"])::before{content:"⚡"}
+[data-fach="pug"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="tz"] .card:has(.btn[href="#grundlagen"])::before{content:"📋"}
+[data-fach="tz"] .card:has(.btn[href="#blatt"])::before{content:"📄"}
+[data-fach="tz"] .card:has(.btn[href="#linien"])::before{content:"✏️"}
+[data-fach="tz"] .card:has(.btn[href="#ansichten"])::before{content:"👁️"}
+[data-fach="tz"] .card:has(.btn[href="#raeumlich"])::before{content:"🧊"}
+[data-fach="tz"] .card:has(.btn[href="#bemassung"])::before{content:"📏"}
+[data-fach="tz"] .card:has(.btn[href="#spiel-sortieren"])::before{content:"🗂️"}
+[data-fach="tz"] .card:has(.btn[href="#spiel-oel"])::before{content:"🧾"}
+[data-fach="tz"] .card:has(.btn[href="#spiel-mathe"])::before{content:"⚡"}
+[data-fach="tz"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+body.hub .card:has(a[href="lf1/"]) .band::before{content:"🔩"}
+body.hub .card:has(a[href="lf2/"]) .band::before{content:"📏"}
+body.hub .card:has(a[href="lf3/"]) .band::before{content:"⚙️"}
+body.hub .card:has(a[href="lf4/"]) .band::before{content:"🛠️"}
+body.hub .card:has(a[href="deutsch/"]) .band::before{content:"📚"}
+body.hub .card:has(a[href="ethik/"]) .band::before{content:"🤝"}
+body.hub .card:has(a[href="fachpraxis/"]) .band::before{content:"🔧"}
+body.hub .card:has(a[href="tz/"]) .band::before{content:"📐"}
+body.hub .card:has(a[href="pug/"]) .band::before{content:"🏛️"}
