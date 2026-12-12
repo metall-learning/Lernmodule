@@ -662,7 +662,7 @@ function topicCard(id){
 }
 const GAMES=[['spiel-sortieren','Wirkprinzip-Sortierer','Thema 3','Verbindungen rollen über das Band. Sortiere sie in Formschluss, Kraftschluss oder Stoffschluss. 3 Level, 3 Leben.'],
 ['spiel-oel','Ersatzteil-Theke','Thema 4','Die BM 03 hat Mängel. Bestell für jeden Auftrag das richtige Teil aus dem Ersatzteilkatalog.'],
-['spiel-mathe','Mathe-Blitz','Thema 1 und 2','60 Sekunden Kopfrechnen: Einheiten, Brüche, Gleichungen, Formeln und Pythagoras.']];
+['spiel-mathe','Mathe-Blitz','Thema 1 und 2','2 Minuten Kopfrechnen: Einheiten, Brüche, Gleichungen, Formeln und Pythagoras.']];
 function gameCard([id,t,a,d]){const b=store.get();return `<div class="card"><span class="k">${a}</span><h3>${t}</h3><p>${d}</p><div class="tags"><span class="tag ${b[id]?'got':''}">${b[id]?'Abzeichen erhalten':'Abzeichen'}</span></div><a class="btn" href="#${id}">Spiel starten</a></div>`}
 
 function viewStart(){
@@ -810,10 +810,10 @@ function viewBlitz(){
  ()=>{const h=[1,2,1.5,0.5,0.25][R(5)];return [`${de(h,2)} h = ? min`,h*60]},
  ()=>{const a=(1+R(9))*5,b=(2+R(6))*5;return [`x + ${a} = ${a+b}. x = ?`,b]},
  ()=>{const d=[4,6,8,10][R(4)],x=[2,3,4,5][R(4)];return [`${x} · x = ${x*d}. x = ?`,d]}];
- const GOAL=8;let score=0,left=60,cur=null,busy=false;
+ const GOAL=8;let score=0,left=120,cur=null,busy=false;
  const start=()=>{
   app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Mathe-Blitz</h1>
-  <div class="ghud"><span>Zeit <b id="tl">60</b> s</span><span>Richtig <b id="sc">0</b> / Ziel ${GOAL}</span></div>
+  <div class="ghud"><span>Zeit <b id="tl">120</b> s</span><span>Richtig <b id="sc">0</b> / Ziel ${GOAL}</span></div>
   <div class="station"><p class="qq" id="q" style="font-size:24px"></p>
   <form id="fm" class="ctrl" style="grid-template-columns:auto auto;justify-content:start"><input id="ans" type="text" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort" style="font-size:20px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:180px"><button class="btn">OK</button></form>
   <div class="flash" id="fl" style="text-align:left" aria-live="polite"></div></div></div></div>`;
@@ -825,9 +825,9 @@ function viewBlitz(){
   if(ok){score++;document.getElementById('sc').textContent=score;fl.style.color='var(--ok)';fl.textContent='Richtig!';next()}
   else{busy=true;fl.style.color='var(--bad)';fl.textContent='Richtig wäre: '+de(cur[1],3);setTimeout(()=>{if(left>0)next()},1300)}};
  const end=()=>{clearInterval(blitzTimer);const win=score>=GOAL;if(win)store.earn('spiel-mathe');
-  app.querySelector('.game').innerHTML=`<h1>Mathe-Blitz</h1><div class="result"><div class="big">${score}</div><p>richtige Aufgaben in 60 Sekunden</p>${win?bslot('spiel-mathe'):`<p>Für das Abzeichen brauchst du ${GOAL} richtige. Probier's nochmal!</p>`}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#mathe2">Zu Thema 2</a></div></div>`;
+  app.querySelector('.game').innerHTML=`<h1>Mathe-Blitz</h1><div class="result"><div class="big">${score}</div><p>richtige Aufgaben in 2 Minuten</p>${win?bslot('spiel-mathe'):`<p>Für das Abzeichen brauchst du ${GOAL} richtige. Probier's nochmal!</p>`}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#mathe2">Zu Thema 2</a></div></div>`;
   fillSlots(app);document.getElementById('rs').onclick=viewBlitz};
- app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Mathe-Blitz</h1><div class="station"><h3>60 Sekunden Kopfrechnen</h3><p>Einheiten umrechnen, Brüche, Punkt vor Strich, Gleichungen, Formeln und Pythagoras. Tippe das Ergebnis ein und drücke OK. Mit ${GOAL} richtigen bekommst du das Abzeichen. Dezimalzahlen mit Komma.</p><button class="btn" id="go">Start</button></div></div></div>`;
+ app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Mathe-Blitz</h1><div class="station"><h3>2 Minuten Kopfrechnen</h3><p>Einheiten umrechnen, Brüche, Punkt vor Strich, Gleichungen, Formeln und Pythagoras. Tippe das Ergebnis ein und drücke OK. Mit ${GOAL} richtigen bekommst du das Abzeichen. Dezimalzahlen mit Komma.</p><button class="btn" id="go">Start</button></div></div></div>`;
  document.getElementById('go').onclick=start;
 }
 

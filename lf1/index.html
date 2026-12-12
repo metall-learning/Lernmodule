@@ -522,7 +522,7 @@ function topicCard(id){
 }
 const GAMES=[['spiel-sortieren','Regal-Sortierer','Thema 1','Teile rollen über das Band. In welches der sieben Fächer gehören sie? 3 Level, 3 Leben.'],
 ['spiel-oel','Dichte-Detektiv','Thema 2','Der Anschauungskasten ist runtergefallen. Berechne die Dichte und leg jedes Stück ins richtige Fach.'],
-['spiel-mathe','Rechen-Blitz','Thema 2 und 3','60 Sekunden: Maße umrechnen, Masse, Dichte, Zugspannung und Längenausdehnung.']];
+['spiel-mathe','Rechen-Blitz','Thema 2 und 3','3 Minuten: Maße umrechnen, Masse, Dichte, Zugspannung und Längenausdehnung.']];
 function gameCard([id,t,a,d]){const b=store.get();return `<div class="card"><span class="k">${a}</span><h3>${t}</h3><p>${d}</p><div class="tags"><span class="tag ${b[id]?'got':''}">${b[id]?'Abzeichen erhalten':'Abzeichen'}</span></div><a class="btn" href="#${id}">Spiel starten</a></div>`}
 
 function viewStart(){
@@ -668,10 +668,10 @@ function viewBlitz(){
  ()=>{const k=[1,2,3,5][R(4)];return [`${k} kg/dm³ = ? g/cm³`,k]},
  ()=>{const c=[[2,8],[3,27],[4,64]][R(3)];return [`Würfel mit a = ${c[0]} cm. V = ? cm³`,c[1]]}
 ];
- const GOAL=8;let score=0,left=60,cur=null,busy=false;
+ const GOAL=8;let score=0,left=180,cur=null,busy=false;
  const start=()=>{
   app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Rechen-Blitz</h1>
-  <div class="ghud"><span>Zeit <b id="tl">60</b> s</span><span>Richtig <b id="sc">0</b> / Ziel ${GOAL}</span></div>
+  <div class="ghud"><span>Zeit <b id="tl">180</b> s</span><span>Richtig <b id="sc">0</b> / Ziel ${GOAL}</span></div>
   <div class="station"><p class="qq" id="q" style="font-size:24px"></p>
   <form id="fm" class="ctrl" style="grid-template-columns:auto auto;justify-content:start"><input id="ans" type="text" inputmode="decimal" autocomplete="off" aria-label="Deine Antwort" style="font-size:20px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:180px"><button class="btn">OK</button></form>
   <div class="flash" id="fl" style="text-align:left" aria-live="polite"></div></div></div></div>`;
@@ -683,9 +683,9 @@ function viewBlitz(){
   if(ok){score++;document.getElementById('sc').textContent=score;fl.style.color='var(--ok)';fl.textContent='Richtig!';next()}
   else{busy=true;fl.style.color='var(--bad)';fl.textContent='Richtig wäre: '+de(cur[1],3);setTimeout(()=>{if(left>0)next()},1300)}};
  const end=()=>{clearInterval(blitzTimer);const win=score>=GOAL;if(win)store.earn('spiel-mathe');
-  app.querySelector('.game').innerHTML=`<h1>Rechen-Blitz</h1><div class="result"><div class="big">${score}</div><p>richtige Aufgaben in 60 Sekunden</p>${win?bslot('spiel-mathe'):`<p>Für das Abzeichen brauchst du ${GOAL} richtige. Probier's nochmal!</p>`}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#dichte">Zu Thema 2</a></div></div>`;
+  app.querySelector('.game').innerHTML=`<h1>Rechen-Blitz</h1><div class="result"><div class="big">${score}</div><p>richtige Aufgaben in 3 Minuten</p>${win?bslot('spiel-mathe'):`<p>Für das Abzeichen brauchst du ${GOAL} richtige. Probier's nochmal!</p>`}<div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#dichte">Zu Thema 2</a></div></div>`;
   fillSlots(app);document.getElementById('rs').onclick=viewBlitz};
- app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Rechen-Blitz</h1><div class="station"><h3>60 Sekunden Werkstoff-Rechnen</h3><p>Maße in dm umrechnen, Masse, Dichte, Volumen, Zugspannung und Längenausdehnung. Ein Taschenrechner ist erlaubt. Tippe das Ergebnis ein und drücke OK. Mit ${GOAL} richtigen bekommst du das Abzeichen. Dezimalzahlen mit Komma.</p><button class="btn" id="go">Start</button></div></div></div>`;
+ app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>Rechen-Blitz</h1><div class="station"><h3>3 Minuten Werkstoff-Rechnen</h3><p>Maße in dm umrechnen, Masse, Dichte, Volumen, Zugspannung und Längenausdehnung. Ein Taschenrechner ist erlaubt. Tippe das Ergebnis ein und drücke OK. Mit ${GOAL} richtigen bekommst du das Abzeichen. Dezimalzahlen mit Komma.</p><button class="btn" id="go">Start</button></div></div></div>`;
  document.getElementById('go').onclick=start;
 }
 
