@@ -556,7 +556,7 @@ function runQuiz(el,qs,key,title){
    fillSlots(el);el.querySelector('#again').onclick=()=>runQuiz(el,qs,key,title);return}
   const q=qs[i];
   el.innerHTML=`<div class="quiz"><div class="qhead"><span>Frage ${i+1} von ${qs.length}</span><span>${score} richtig</span></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
-  <p class="qq">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${j+1} · ${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  <p class="qq">${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}"><span class="olt">${'ABCDEF'[j]}</span>${esc(o)}</button>`).join('')}</div><div id="fb"></div></div>`;
   el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
    const j=+b.dataset.j,ok=j===q.a;if(ok)score++;
    el.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.a)x.classList.add('r')});if(!ok)b.classList.add('w');
@@ -578,7 +578,7 @@ function viewExam(){
 function startExam(){
  const A=EXAM.A,B=EXAM.B;let left=EXAM.min*60,done=false;
  app.innerHTML=`<div class="wrap"><div class="exam"><div class="exhead"><b>Prüfung Ethik</b><span class="timer" id="tm"></span><button class="btn" id="sub">Abgeben</button></div>
- <h2>Teil A · gebundene Aufgaben</h2>${A.map((q,i)=>`<div class="task" id="a${i}"><div class="tn">A${i+1} · 2 Punkte</div><div>${esc(q.q)}</div><ol>${q.o.map((o,j)=>`<li><label data-j="${j}"><input type="radio" name="a${i}" value="${j}">${j+1} · ${esc(o)}</label></li>`).join('')}</ol></div>`).join('')}
+ <h2>Teil A · gebundene Aufgaben</h2>${A.map((q,i)=>`<div class="task" id="a${i}"><div class="tn">A${i+1} · 2 Punkte</div><div>${esc(q.q)}</div><ol>${q.o.map((o,j)=>`<li><label data-j="${j}"><input type="radio" name="a${i}" value="${j}"><span class="olt">${'ABCDEF'[j]}</span>${esc(o)}</label></li>`).join('')}</ol></div>`).join('')}
  <h2>Teil B · ungebundene Aufgaben</h2>${B.map((q,i)=>`<div class="task" id="b${i}"><div class="tn">U${i+1} · ${q.p} Punkte</div><div>${esc(q.q)}</div><textarea aria-label="Antwort U${i+1}"></textarea><div class="mlw"></div></div>`).join('')}
  <div id="res"></div></div></div>`;
  const tm=document.getElementById('tm');

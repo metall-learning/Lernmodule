@@ -119,6 +119,8 @@ textarea,input[type=text],input:not([type]){background:#0f172a!important;color:v
 .result .big{color:var(--sky)}
 dialog.big{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px}
 
+.olt{display:inline-flex;align-items:center;justify-content:center;min-width:1.8em;height:1.8em;margin-right:12px;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#38bdf8;font-weight:700;font-size:.9em;flex:none;vertical-align:middle}
+.opts button{display:flex;align-items:center}
 /* Spiele */
 .ghud{background:var(--card);border:2px solid var(--line);border-radius:16px}
 .belt{border-radius:16px}
