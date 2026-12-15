@@ -468,7 +468,7 @@ function fillSlots(root){
  root.querySelectorAll('.bslot').forEach(el=>{
   if(!store.name()){el.innerHTML=`<p><b>Geschafft!</b> Wie heißt du? Dein Name kommt auf das Abzeichen.</p><form><input aria-label="Dein Name" placeholder="Vor- und Nachname" maxlength="30" required><button class="btn">Abzeichen ausstellen</button></form>`;
    el.querySelector('form').onsubmit=e=>{e.preventDefault();const v=el.querySelector('input').value.trim();if(v){store.setName(v);fillSlots(root)}};}
-  else el.innerHTML=medal(el.dataset.k)+'<p class="note">Mach einen Screenshot, wenn du es deiner Lehrkraft zeigen willst.</p>';
+  else el.innerHTML=medal(el.dataset.k)+'<p class="note">Alle deine Abzeichen siehst du unter „Mein Lernstand“ auf der Startseite.</p>';
  });
 }
 function medalSection(){

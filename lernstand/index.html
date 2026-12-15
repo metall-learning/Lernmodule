@@ -47,7 +47,7 @@ footer{padding:28px 0;font-size:14px}
 <main><div class="wrap">
 <div class="head"><div><h1>📊 Lernstand</h1><p class="who" id="who"></p></div>
 <button class="btn noprint" id="pr" type="button">🖨️ Drucken oder als PDF speichern</button></div>
-<p class="hint noprint">Hier stehen alle Abzeichen, die in diesem Browser gesammelt wurden, mit Datum. Zum Vorzeigen die Seite öffnen oder als PDF speichern.</p>
+<p class="hint noprint">Hier stehen alle Abzeichen, die in diesem Browser gesammelt wurden, mit Datum. So siehst du jederzeit, wie weit du schon bist. Als PDF kannst du deinen Stand auch speichern und später vergleichen.</p>
 <form class="namef noprint" id="namef"><input id="nm" aria-label="Dein Name" placeholder="Dein Name" maxlength="40"><button class="btn" type="submit">Name speichern</button></form>
 <div class="sum" id="sum"></div>
 <div id="list"></div>
@@ -71,7 +71,7 @@ function draw(){
  document.getElementById('who').innerHTML=name?`${esc(name)} <span>· Stand ${today}</span>`:`<span>Noch kein Name gespeichert · Stand ${today}</span>`;
  document.getElementById('sum').innerHTML=`<div><b>${got} / ${tot}</b><span>Abzeichen</span></div><div><b>${Math.round(got/tot*100)} %</b><span>geschafft</span></div><div><b>${fertig} / ${F.length}</b><span>Bereiche komplett</span></div>`;
  document.getElementById('list').innerHTML=rows;
- document.getElementById('pfoot').textContent='Ausdruck vom '+today+' · Lernmodule für die Berufsschule · metall-learning.github.io/Lernmodule · Die Abzeichen werden im Browser des Lernenden gespeichert.';
+ document.getElementById('pfoot').textContent='Stand vom '+today+' · Lernmodule für die Berufsschule · Eigene Übersicht über den Lernfortschritt, kein offizieller Nachweis.';
  document.getElementById('nm').value=name;
 }
 document.getElementById('pr').onclick=()=>window.print();
