@@ -460,7 +460,7 @@ const MARK=[
 /* ---------- Abzeichen ---------- */
 const BADGES=[['quiz-warum','Warum Deutsch?','Deutsch · Thema 1','#12505f'],['quiz-markieren','Markieren','Deutsch · Thema 2','#c9a400'],
 ['quiz-operatoren','Operatoren','Deutsch · Thema 3','#7a5ea8'],['quiz-zusammenfassen','Zusammenfassen','Deutsch · Thema 4','#1d7a46'],
-['spiel-sortieren','Operator-Profi','Deutsch · Spiel','#f26b1d'],['spiel-oel','Antwortform-Profi','Deutsch · Spiel','#c77d16'],
+['spiel-sortieren','Operator-Profi','Deutsch · Spiel','#f26b1d'],['spiel-sortieren2',"Zusammenfassungs-Profi","Deutsch · Spiel",'#1d7a46'],['spiel-oel','Antwortform-Profi','Deutsch · Spiel','#c77d16'],
 ['spiel-markieren','Markier-Profi','Deutsch · Spiel','#b3261e'],['pruefung','Prüfung bestanden','Deutsch · Prüfung','#f26b1d']];
 function medal(k){
  const m=BADGES.find(x=>x[0]===k),b=store.info(k),on=!!b,c=on?m[3]:'#9aa9ae',nm=on?(b.n||store.name()):'';
@@ -527,9 +527,11 @@ function topicCard(id){
  <div class="tags"><span class="tag">Komplett</span><span class="tag">Kompakt</span><span class="tag ${b['quiz-'+id]?'got':''}">Quiz${b['quiz-'+id]?' · Abzeichen':''}</span></div>
  <a class="btn" href="#${id}">Thema öffnen</a></div>`;
 }
+const SORT2={bins:[["R", "Gehört rein", "✔", "#1d7a46"], ["X", "Bleibt draußen", "✘", "#b3261e"]],sort:[[["Thema des Textes", "R"], ["Eigene Meinung zum Text", "X"], ["Die Kernaussagen", "R"], ["Lustiges Beispiel aus dem Text", "X"], ["Wichtige Fachbegriffe", "R"], ["Nebensachen", "X"]], [["Quelle: wer, wann, was", "R"], ["„Ich finde das Thema spannend.“", "X"], ["Sachliche Sprache", "R"], ["Lange wörtliche Zitate", "X"], ["Eigene Worte", "R"], ["Ausschmückende Details", "X"]], [["Einleitungssatz mit Thema und Quelle", "R"], ["Mehr als 100 Wörter", "X"], ["„Kleben, Schweißen und Löten sind stoffschlüssig.“", "R"], ["Persönliche Erlebnisse dazu", "X"], ["Fachbegriffe richtig verwendet", "R"], ["Alle Zahlenbeispiele aus dem Text", "X"], ["Kurz und auf das Wichtigste beschränkt", "R"], ["Bewertung, ob der Autor recht hat", "X"]]],cfg:{"title": "Zusammenfassungs-Check", "levels": ["Level 1: Die Grundlagen", "Level 2: Noch mehr Karten", "Level 3: Gemischt, mit Zeitdruck (8 Sekunden pro Karte)"], "how": "Ein Baustein fährt auf dem Band. Gehört er in eine Zusammenfassung?", "lost": "Keine Leben mehr. Schau dir Thema 4 noch einmal an.", "topic": "zusammenfassen", "topicName": "Thema 4"},badge:'spiel-sortieren2'};
 const GAMES=[['spiel-sortieren','Operator-Sortierer','Thema 3','Antworten rollen über das Band. Zu welchem Operator passen sie? Achte auf die Satzanfänge. 3 Level, 3 Leben.'],
 ['spiel-oel','Antwortform-Theke','Thema 3','Lies die Prüfungsfrage und wähl die passende Antwortform A bis F.'],
-['spiel-markieren','Markier-Profi','Thema 2','Lies die Frage und tippe im Satz nur die Schlüsselwörter an. Sparsam markieren!']];
+['spiel-markieren','Markier-Profi','Thema 2','Lies die Frage und tippe im Satz nur die Schlüsselwörter an. Sparsam markieren!'],
+['spiel-sortieren2',"Zusammenfassungs-Check","Thema 4","Gehört es in eine Zusammenfassung oder bleibt es draußen? Trainiere die Regeln für Fachtexte. 3 Level, 3 Leben, mit Niveau-Auswahl."]];
 function gameCard([id,t,a,d]){const b=store.get();return `<div class="card"><span class="k">${a}</span><h3>${t}</h3><p>${d}</p><div class="tags"><span class="tag ${b[id]?'got':''}">${b[id]?'Abzeichen erhalten':'Abzeichen'}</span></div><a class="btn" href="#${id}">Spiel starten</a></div>`}
 
 function viewStart(){
@@ -537,7 +539,7 @@ function viewStart(){
  app.innerHTML=`<section class="hero"><div class="wrap">
  <div><h1>Deutsch: Lesen und Texte erschließen</h1>
  <p>Deutsch an der Berufsschule: Texte markieren, Operatoren verstehen und Fachtexte zusammenfassen. Wähle ein Thema oben auf dem Blatt oder unten in der Liste. Jedes Thema hat eine Komplett-Version, eine Kompakt-Version und ein Quiz.</p>
- <div class="meta"><div><b>4</b><span>Themen</span></div><div><b>3</b><span>Spiele</span></div><div><b>${n}/8</b><span>Abzeichen</span></div></div></div>
+ <div class="meta"><div><b>4</b><span>Themen</span></div><div><b>4</b><span>Spiele</span></div><div><b>${n}/9</b><span>Abzeichen</span></div></div></div>
  <div>${lathe()}</div></div></section>
  <section class="sec"><div class="wrap"><h2>Themen</h2><p class="lead">In der Reihenfolge des Unterrichts.</p><div class="grid">${topics.map(topicCard).join('')}</div></div></section>
  <section class="sec" style="background:var(--pet2)"><div class="wrap"><h2>Prüfungssimulation</h2><p class="lead">60 Minuten, gebundene und ungebundene Aufgaben, Note nach IHK-Schlüssel.</p>
@@ -620,21 +622,21 @@ function startExam(){
 }
 
 /* ---------- Spiel: Sortieren ---------- */
-function viewSort(){
+function viewSort(G){G=G||{bins:BINS,sort:SORT,cfg:SORTCFG,badge:'spiel-sortieren'};const BINS_=G.bins,SORT_=G.sort,CFG=G.cfg,BADGE=G.badge;let chosen=false;
  let lvl=0,lives=3,pts=0,queue=[],cur=null,timer=null,left=0;
  const hud=()=>`<div class="ghud"><span>Level <b>${lvl+1}</b>/3</span><span>Punkte <b>${pts}</b></span>${lvl===2?`<span>Zeit <b id="tl">${left}</b> s</span>`:''}<span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>`;
- const intro=()=>{clearInterval(timer);const txt=SORTCFG.levels[lvl];
-  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${SORTCFG.title}</h1>${hud()}<div class="station"><h3>${txt}</h3><p>${SORTCFG.how}</p><button class="btn" id="st">Los geht's</button></div></div></div>`;
-  document.getElementById('st').onclick=()=>{queue=shuffle(SORT[lvl]);next()}};
+ const intro=()=>{clearInterval(timer);if(!chosen){app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${CFG.title}</h1><div class="station"><h3>Wähle dein Niveau</h3><p>${CFG.how}</p><div class="niv"><button class="btn" data-l="0">🟢 Einsteiger<small>alle drei Level</small></button><button class="btn" data-l="1">🟡 Fortgeschritten<small>ab Level 2</small></button><button class="btn" data-l="2">🔴 Profi<small>nur Level 3 mit Zeitdruck</small></button></div><p class="note">Das Abzeichen gibt es, wenn du Level 3 schaffst.</p></div></div></div>`;app.querySelectorAll('.niv button').forEach(x=>x.onclick=()=>{chosen=true;lvl=+x.dataset.l;intro()});return}const txt=CFG.levels[lvl];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${CFG.title}</h1>${hud()}<div class="station"><h3>${txt}</h3><p>${CFG.how}</p><button class="btn" id="st">Los geht's</button></div></div></div>`;
+  document.getElementById('st').onclick=()=>{queue=shuffle(SORT_[lvl]);next()}};
  const next=()=>{clearInterval(timer);
-  if(lives<=0){app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div><p>${SORTCFG.lost}</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${SORTCFG.topic}">Zu ${SORTCFG.topicName}</a></div></div>`;document.getElementById('rs').onclick=viewSort;return}
-  if(!queue.length){lvl++;if(lvl>2){store.earn('spiel-sortieren');app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div>${bslot('spiel-sortieren')}<p>Alle drei Level geschafft.</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;fillSlots(app);document.getElementById('rs').onclick=viewSort;return}intro();return}
+  if(lives<=0){app.querySelector('.game').innerHTML=`<h1>${CFG.title}</h1><div class="result"><div class="big">${pts}</div><p>${CFG.lost}</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${CFG.topic}">Zu ${CFG.topicName}</a></div></div>`;document.getElementById('rs').onclick=()=>viewSort(G);return}
+  if(!queue.length){lvl++;if(lvl>2){store.earn(BADGE);app.querySelector('.game').innerHTML=`<h1>${CFG.title}</h1><div class="result"><div class="big">${pts}</div>${bslot(BADGE)}<p>Level 3 geschafft!</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;fillSlots(app);document.getElementById('rs').onclick=()=>viewSort(G);return}intro();return}
   cur=queue.shift();left=8;
-  app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1>${hud()}<div class="belt run"><div class="part">${esc(cur[0])}</div></div><div class="bins">${BINS.map(([k,n,s,c])=>`<button data-k="${k}" style="--c:${c}">${n}<small>${s}</small></button>`).join('')}</div><div class="flash" id="fl" aria-live="polite"></div>`;
+  app.querySelector('.game').innerHTML=`<h1>${CFG.title}</h1>${hud()}<div class="belt run"><div class="part">${esc(cur[0])}</div></div><div class="bins">${BINS_.map(([k,n,s,c])=>`<button data-k="${k}" style="--c:${c}">${n}<small>${s}</small></button>`).join('')}</div><div class="flash" id="fl" aria-live="polite"></div>`;
   app.querySelectorAll('.bins button').forEach(b=>b.onclick=()=>answer(b.dataset.k));
   if(lvl===2)timer=setInterval(()=>{left--;const e=document.getElementById('tl');if(e)e.textContent=left;if(left<=0)answer(null)},1000);
  };
- const answer=k=>{clearInterval(timer);const ok=k===cur[1],right=BINS.find(b=>b[0]===cur[1])[1];
+ const answer=k=>{clearInterval(timer);const ok=k===cur[1],right=BINS_.find(b=>b[0]===cur[1])[1];
   if(ok)pts+=lvl===2?10+left:10;else lives--;
   app.querySelectorAll('.bins button').forEach(b=>b.disabled=true);
   const fl=document.getElementById('fl');fl.style.color=ok?'var(--ok)':'var(--bad)';fl.textContent=ok?'Richtig: '+right:(k?'Falsch. ':'Zu langsam. ')+'Richtig wäre: '+right;
@@ -691,7 +693,7 @@ function viewMark(){
 }
 
 /* ---------- Router ---------- */
-const routes={abzeichen:()=>{viewStart();requestAnimationFrame(()=>document.getElementById('abz').scrollIntoView())},start:viewStart,spiele:viewSpiele,pruefung:viewExam,'spiel-sortieren':viewSort,'spiel-oel':viewOil,'spiel-markieren':viewMark};
+const routes={abzeichen:()=>{viewStart();requestAnimationFrame(()=>document.getElementById('abz').scrollIntoView())},start:viewStart,spiele:viewSpiele,pruefung:viewExam,'spiel-sortieren':()=>viewSort(),'spiel-sortieren2':()=>viewSort(SORT2),'spiel-oel':viewOil,'spiel-markieren':viewMark};
 function route(){
  clearInterval(examTimer);clearInterval(blitzTimer);
  const h=location.hash.slice(1)||'start';

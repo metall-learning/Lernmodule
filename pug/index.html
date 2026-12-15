@@ -410,7 +410,7 @@ const OILCFG={title:'Paragraphen-Detektiv',lost:'Keine Leben mehr. Schau dir in 
 /* ---------- Abzeichen ---------- */
 const BADGES=[['quiz-dual','Duales System','PuG · Thema 1','#12505f'],['quiz-vertrag','Vertragsprofi','PuG · Thema 2','#c77d16'],
 ['quiz-bbig','Rechte & Pflichten','PuG · Thema 3','#7a5ea8'],['quiz-jarbschg','Jugendschutz','PuG · Thema 4','#b3261e'],
-['spiel-sortieren','Pflichten-Profi','PuG · Spiel','#1d7a46'],['spiel-oel','Paragraphen-Detektiv','PuG · Spiel','#3d8a4f'],['spiel-mathe','Zahlen-Blitz','PuG · Spiel','#2f6f8f'],['pruefung','Prüfung bestanden','PuG · Prüfung','#f26b1d']];
+['spiel-sortieren','Pflichten-Profi','PuG · Spiel','#1d7a46'],['spiel-sortieren2',"Jugendschutz-Profi","PuG · Spiel",'#1d7a46'],['spiel-oel','Paragraphen-Detektiv','PuG · Spiel','#3d8a4f'],['spiel-mathe','Zahlen-Blitz','PuG · Spiel','#2f6f8f'],['pruefung','Prüfung bestanden','PuG · Prüfung','#f26b1d']];
 function medal(k){
  const m=BADGES.find(x=>x[0]===k),b=store.info(k),on=!!b,c=on?m[3]:'#9aa9ae',nm=on?(b.n||store.name()):'';
  const long=m[1].length>15;
@@ -472,9 +472,11 @@ function topicCard(id){
  <div class="tags"><span class="tag">Komplett</span><span class="tag">Kompakt</span><span class="tag ${b['quiz-'+id]?'got':''}">Quiz${b['quiz-'+id]?' · Abzeichen':''}</span></div>
  <a class="btn" href="#${id}">Thema öffnen</a></div>`;
 }
+const SORT2={bins:[["E", "Erlaubt", "nach JArbSchG", "#1d7a46"], ["V", "Verstoß", "gegen JArbSchG", "#b3261e"]],sort:[[["8 Stunden am Tag arbeiten", "E"], ["45 Stunden in der Woche", "V"], ["5 Stunden ohne jede Pause", "V"], ["Arbeit von 7 bis 16 Uhr mit Pausen", "E"], ["Sechs Arbeitstage pro Woche", "V"], ["12 Stunden Freizeit zwischen zwei Arbeitstagen", "E"]], [["Arbeitsbeginn 5:30 Uhr im Metallbetrieb", "V"], ["Nach 6 Stunden Arbeit 60 Minuten Pause, aufgeteilt in 15-Minuten-Blöcke", "E"], ["Bei 5 Stunden Arbeit nur 20 Minuten Pause", "V"], ["Feierabend 22 Uhr, am nächsten Tag Beginn 8 Uhr", "V"], ["Regelmäßig samstags in der Metallwerkstatt arbeiten", "V"], ["Montag 8,5 Stunden, dafür Freitag 6,5 Stunden, insgesamt 40 Stunden", "E"]], [["Bäcker-Azubi (17) beginnt um 5 Uhr", "E"], ["Azubi (17) in einer Gaststätte arbeitet bis 22 Uhr", "E"], ["Azubi (17) im Pflegeheim arbeitet an einem Samstag, zwei Samstage im Monat sind frei", "E"], ["Tägliche Arbeitszeit 9 Stunden", "V"], ["Pause von 10 Minuten zählt als Ruhepause", "V"], ["Arbeit, die den Jugendlichen dauerhaft überfordert", "V"], ["Gesamte Wochenarbeitszeit 40 Stunden an fünf Tagen", "E"], ["Arbeit bis 21 Uhr im Metallbetrieb", "V"]]],cfg:{"title": "JArbSchG-Check", "levels": ["Level 1: Die Grundlagen", "Level 2: Noch mehr Karten", "Level 3: Gemischt, mit Zeitdruck (8 Sekunden pro Karte)"], "how": "Wenn nichts anderes steht: Der Azubi ist 17 und arbeitet in einem Metallbetrieb. Erlaubt oder Verstoß?", "lost": "Keine Leben mehr. Schau dir Thema 4 noch einmal an.", "topic": "jarbschg", "topicName": "Thema 4"},badge:'spiel-sortieren2'};
 const GAMES=[['spiel-sortieren','Pflichten-Sortierer','Thema 3','Pflichten rollen über das Band: Azubi (§ 13) oder Ausbildender (§ 14)? 3 Level, 3 Leben.'],
 ['spiel-oel','Paragraphen-Detektiv','Thema 4','Lies den Fall und finde den Paragraphen des Jugendarbeitsschutzgesetzes, der verletzt wird.'],
-['spiel-mathe','Zahlen-Blitz','Thema 2 und 4','90 Sekunden: Stunden, Pausen, Freizeit, Probezeit und Mindestvergütung.']];
+['spiel-mathe','Zahlen-Blitz','Thema 2 und 4','90 Sekunden: Stunden, Pausen, Freizeit, Probezeit und Mindestvergütung.'],
+['spiel-sortieren2',"JArbSchG-Check","Thema 4","Erlaubt oder Verstoß gegen das Jugendarbeitsschutzgesetz? Prüfe Arbeitszeiten, Pausen und Samstage. 3 Level, 3 Leben, mit Niveau-Auswahl."]];
 function gameCard([id,t,a,d]){const b=store.get();return `<div class="card"><span class="k">${a}</span><h3>${t}</h3><p>${d}</p><div class="tags"><span class="tag ${b[id]?'got':''}">${b[id]?'Abzeichen erhalten':'Abzeichen'}</span></div><a class="btn" href="#${id}">Spiel starten</a></div>`}
 
 function viewStart(){
@@ -482,7 +484,7 @@ function viewStart(){
  app.innerHTML=`<section class="hero"><div class="wrap">
  <div><h1>Ausbildung, Rechte und Jugendarbeitsschutz</h1>
  <p>Politik und Gesellschaft: das duale Ausbildungssystem, der Ausbildungsvertrag, Rechte und Pflichten nach dem BBiG und das Jugendarbeitsschutzgesetz. Wähle ein Thema im Bild oder unten in der Liste. Jedes Thema hat eine Komplett-Version, eine Kompakt-Version und ein Quiz.</p>
- <div class="meta"><div><b>4</b><span>Themen</span></div><div><b>3</b><span>Spiele</span></div><div><b>${n}/8</b><span>Abzeichen</span></div></div></div>
+ <div class="meta"><div><b>4</b><span>Themen</span></div><div><b>4</b><span>Spiele</span></div><div><b>${n}/9</b><span>Abzeichen</span></div></div></div>
  <div>${lathe()}</div></div></section>
  <section class="sec"><div class="wrap"><h2>Themen</h2><p class="lead">In der Reihenfolge des Unterrichts.</p><div class="grid">${topics.map(topicCard).join('')}</div></div></section>
  <section class="sec" style="background:var(--pet2)"><div class="wrap"><h2>Prüfungssimulation</h2><p class="lead">Block B im IHK/PAL-Format: 45 Minuten, gebundene und ungebundene Aufgaben, Note nach IHK-Schlüssel.</p>
@@ -565,21 +567,21 @@ function startExam(){
 }
 
 /* ---------- Spiel: Sortieren ---------- */
-function viewSort(){
+function viewSort(G){G=G||{bins:BINS,sort:SORT,cfg:SORTCFG,badge:'spiel-sortieren'};const BINS_=G.bins,SORT_=G.sort,CFG=G.cfg,BADGE=G.badge;let chosen=false;
  let lvl=0,lives=3,pts=0,queue=[],cur=null,timer=null,left=0;
  const hud=()=>`<div class="ghud"><span>Level <b>${lvl+1}</b>/3</span><span>Punkte <b>${pts}</b></span>${lvl===2?`<span>Zeit <b id="tl">${left}</b> s</span>`:''}<span class="lives">${[0,1,2].map(k=>`<span class="${k<lives?'':'off'}"></span>`).join('')}</span></div>`;
- const intro=()=>{clearInterval(timer);const txt=SORTCFG.levels[lvl];
-  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${SORTCFG.title}</h1>${hud()}<div class="station"><h3>${txt}</h3><p>${SORTCFG.how}</p><button class="btn" id="st">Los geht's</button></div></div></div>`;
-  document.getElementById('st').onclick=()=>{queue=shuffle(SORT[lvl]);next()}};
+ const intro=()=>{clearInterval(timer);if(!chosen){app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${CFG.title}</h1><div class="station"><h3>Wähle dein Niveau</h3><p>${CFG.how}</p><div class="niv"><button class="btn" data-l="0">🟢 Einsteiger<small>alle drei Level</small></button><button class="btn" data-l="1">🟡 Fortgeschritten<small>ab Level 2</small></button><button class="btn" data-l="2">🔴 Profi<small>nur Level 3 mit Zeitdruck</small></button></div><p class="note">Das Abzeichen gibt es, wenn du Level 3 schaffst.</p></div></div></div>`;app.querySelectorAll('.niv button').forEach(x=>x.onclick=()=>{chosen=true;lvl=+x.dataset.l;intro()});return}const txt=CFG.levels[lvl];
+  app.innerHTML=`<div class="wrap"><div class="game"><div class="crumb"><a href="#start">Übersicht</a> · Spiel</div><h1>${CFG.title}</h1>${hud()}<div class="station"><h3>${txt}</h3><p>${CFG.how}</p><button class="btn" id="st">Los geht's</button></div></div></div>`;
+  document.getElementById('st').onclick=()=>{queue=shuffle(SORT_[lvl]);next()}};
  const next=()=>{clearInterval(timer);
-  if(lives<=0){app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div><p>${SORTCFG.lost}</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${SORTCFG.topic}">Zu ${SORTCFG.topicName}</a></div></div>`;document.getElementById('rs').onclick=viewSort;return}
-  if(!queue.length){lvl++;if(lvl>2){store.earn('spiel-sortieren');app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1><div class="result"><div class="big">${pts}</div>${bslot('spiel-sortieren')}<p>Alle drei Level geschafft.</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;fillSlots(app);document.getElementById('rs').onclick=viewSort;return}intro();return}
+  if(lives<=0){app.querySelector('.game').innerHTML=`<h1>${CFG.title}</h1><div class="result"><div class="big">${pts}</div><p>${CFG.lost}</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#${CFG.topic}">Zu ${CFG.topicName}</a></div></div>`;document.getElementById('rs').onclick=()=>viewSort(G);return}
+  if(!queue.length){lvl++;if(lvl>2){store.earn(BADGE);app.querySelector('.game').innerHTML=`<h1>${CFG.title}</h1><div class="result"><div class="big">${pts}</div>${bslot(BADGE)}<p>Level 3 geschafft!</p><div class="row"><button class="btn" id="rs">Nochmal</button><a class="btn ghost" href="#start">Zur Übersicht</a></div></div>`;fillSlots(app);document.getElementById('rs').onclick=()=>viewSort(G);return}intro();return}
   cur=queue.shift();left=8;
-  app.querySelector('.game').innerHTML=`<h1>${SORTCFG.title}</h1>${hud()}<div class="belt run"><div class="part">${esc(cur[0])}</div></div><div class="bins">${BINS.map(([k,n,s,c])=>`<button data-k="${k}" style="--c:${c}">${n}<small>${s}</small></button>`).join('')}</div><div class="flash" id="fl" aria-live="polite"></div>`;
+  app.querySelector('.game').innerHTML=`<h1>${CFG.title}</h1>${hud()}<div class="belt run"><div class="part">${esc(cur[0])}</div></div><div class="bins">${BINS_.map(([k,n,s,c])=>`<button data-k="${k}" style="--c:${c}">${n}<small>${s}</small></button>`).join('')}</div><div class="flash" id="fl" aria-live="polite"></div>`;
   app.querySelectorAll('.bins button').forEach(b=>b.onclick=()=>answer(b.dataset.k));
   if(lvl===2)timer=setInterval(()=>{left--;const e=document.getElementById('tl');if(e)e.textContent=left;if(left<=0)answer(null)},1000);
  };
- const answer=k=>{clearInterval(timer);const ok=k===cur[1],right=BINS.find(b=>b[0]===cur[1])[1];
+ const answer=k=>{clearInterval(timer);const ok=k===cur[1],right=BINS_.find(b=>b[0]===cur[1])[1];
   if(ok)pts+=lvl===2?10+left:10;else lives--;
   app.querySelectorAll('.bins button').forEach(b=>b.disabled=true);
   const fl=document.getElementById('fl');fl.style.color=ok?'var(--ok)':'var(--bad)';fl.textContent=ok?'Richtig: '+right:(k?'Falsch. ':'Zu langsam. ')+'Richtig wäre: '+right;
@@ -646,7 +648,7 @@ function viewBlitz(){
 }
 
 /* ---------- Router ---------- */
-const routes={abzeichen:()=>{viewStart();requestAnimationFrame(()=>document.getElementById('abz').scrollIntoView())},start:viewStart,spiele:viewSpiele,pruefung:viewExam,'spiel-sortieren':viewSort,'spiel-oel':viewOil,'spiel-mathe':viewBlitz};
+const routes={abzeichen:()=>{viewStart();requestAnimationFrame(()=>document.getElementById('abz').scrollIntoView())},start:viewStart,spiele:viewSpiele,pruefung:viewExam,'spiel-sortieren':()=>viewSort(),'spiel-sortieren2':()=>viewSort(SORT2),'spiel-oel':viewOil,'spiel-mathe':viewBlitz};
 function route(){
  clearInterval(examTimer);clearInterval(blitzTimer);
  const h=location.hash.slice(1)||'start';

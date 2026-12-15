@@ -124,6 +124,11 @@ dialog.big{background:var(--card);color:var(--ink);border:2px solid var(--line);
 .opts button.sel{border-color:#38bdf8!important;background:#0c2a43!important;box-shadow:0 0 0 2px rgba(56,189,248,.35)}
 .opts button.sel .olt{background:#38bdf8;color:#0f172a;border-color:#38bdf8}
 #chk:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.niv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:16px 0 10px}
+.niv .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 16px;font-size:17px}
+.niv .btn small{font-weight:500;font-size:13px;opacity:.9}
+.niv .btn[data-l="1"]{background:linear-gradient(90deg,#f59e0b,#eab308)}
+.niv .btn[data-l="2"]{background:linear-gradient(90deg,#ef4444,#a855f7)}
 /* Spiele */
 .ghud{background:var(--card);border:2px solid var(--line);border-radius:16px}
 .belt{border-radius:16px}
@@ -176,6 +181,7 @@ footer small{display:block;margin-top:6px;font-size:12px}
 .lathe [fill="#dfe8ea"]{fill:#dfe6f5}.lathe [stroke="#dfe8ea"]{stroke:#dfe6f5}
 .lathe [fill="#f6f8f7"]{fill:#f5f7fc}.lathe [stroke="#f6f8f7"]{stroke:#f5f7fc}
 .lathe [fill="#12505f"]{fill:#0284c7}.lathe [stroke="#12505f"]{stroke:#0284c7}
+[data-fach="lf1"] .card:has(.btn[href="#spiel-sortieren2"])::before{content:"🏷️"}
 [data-fach="lf1"] .card:has(.btn[href="#einteilung"])::before{content:"🧱"}
 [data-fach="lf1"] .card:has(.btn[href="#dichte"])::before{content:"⚖️"}
 [data-fach="lf1"] .card:has(.btn[href="#eigenschaften"])::before{content:"🔬"}
@@ -184,6 +190,7 @@ footer small{display:block;margin-top:6px;font-size:12px}
 [data-fach="lf1"] .card:has(.btn[href="#spiel-oel"])::before{content:"🕵️"}
 [data-fach="lf1"] .card:has(.btn[href="#spiel-mathe"])::before{content:"⚡"}
 [data-fach="lf1"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="lf2"] .card:has(.btn[href="#spiel-sortieren2"])::before{content:"🔎"}
 [data-fach="lf2"] .card:has(.btn[href="#pruefen"])::before{content:"📏"}
 [data-fach="lf2"] .card:has(.btn[href="#messfehler"])::before{content:"🎯"}
 [data-fach="lf2"] .card:has(.btn[href="#toleranzen"])::before{content:"📐"}
@@ -192,6 +199,7 @@ footer small{display:block;margin-top:6px;font-size:12px}
 [data-fach="lf2"] .card:has(.btn[href="#spiel-oel"])::before{content:"🧰"}
 [data-fach="lf2"] .card:has(.btn[href="#spiel-mathe"])::before{content:"⚡"}
 [data-fach="lf2"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="lf3"] .card:has(.btn[href="#spiel-sortieren2"])::before{content:"🔨"}
 [data-fach="lf3"] .card:has(.btn[href="#mathe1"])::before{content:"🧮"}
 [data-fach="lf3"] .card:has(.btn[href="#mathe2"])::before{content:"🔢"}
 [data-fach="lf3"] .card:has(.btn[href="#wirkprinzip"])::before{content:"⚙️"}
@@ -201,6 +209,7 @@ footer small{display:block;margin-top:6px;font-size:12px}
 [data-fach="lf3"] .card:has(.btn[href="#spiel-oel"])::before{content:"🔩"}
 [data-fach="lf3"] .card:has(.btn[href="#spiel-mathe"])::before{content:"⚡"}
 [data-fach="lf3"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="lf4"] .card:has(.btn[href="#spiel-sortieren2"])::before{content:"🛞"}
 [data-fach="lf4"] .card:has(.btn[href="#din31051"])::before{content:"🛠️"}
 [data-fach="lf4"] .card:has(.btn[href="#schmierstoffe"])::before{content:"🛢️"}
 [data-fach="lf4"] .card:has(.btn[href="#reibung"])::before{content:"🔥"}
@@ -209,6 +218,7 @@ footer small{display:block;margin-top:6px;font-size:12px}
 [data-fach="lf4"] .card:has(.btn[href="#spiel-oel"])::before{content:"🛢️"}
 [data-fach="lf4"] .card:has(.btn[href="#spiel-riemen"])::before{content:"🔧"}
 [data-fach="lf4"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="deutsch"] .card:has(.btn[href="#spiel-sortieren2"])::before{content:"✂️"}
 [data-fach="deutsch"] .card:has(.btn[href="#warum"])::before{content:"💬"}
 [data-fach="deutsch"] .card:has(.btn[href="#markieren"])::before{content:"🖍️"}
 [data-fach="deutsch"] .card:has(.btn[href="#operatoren"])::before{content:"🎯"}
@@ -217,6 +227,7 @@ footer small{display:block;margin-top:6px;font-size:12px}
 [data-fach="deutsch"] .card:has(.btn[href="#spiel-oel"])::before{content:"🧾"}
 [data-fach="deutsch"] .card:has(.btn[href="#spiel-markieren"])::before{content:"🖍️"}
 [data-fach="deutsch"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="ethik"] .card:has(.btn[href="#spiel-sortieren2"])::before{content:"💬"}
 [data-fach="ethik"] .card:has(.btn[href="#ethik"])::before{content:"⚖️"}
 [data-fach="ethik"] .card:has(.btn[href="#rta"])::before{content:"🤝"}
 [data-fach="ethik"] .card:has(.btn[href="#feedback"])::before{content:"🗣️"}
@@ -224,6 +235,7 @@ footer small{display:block;margin-top:6px;font-size:12px}
 [data-fach="ethik"] .card:has(.btn[href="#spiel-sortieren"])::before{content:"🗂️"}
 [data-fach="ethik"] .card:has(.btn[href="#spiel-oel"])::before{content:"🕵️"}
 [data-fach="ethik"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="fachpraxis"] .card:has(.btn[href="#spiel-sortieren2"])::before{content:"🧰"}
 [data-fach="fachpraxis"] .card:has(.btn[href="#messschieber"])::before{content:"📏"}
 [data-fach="fachpraxis"] .card:has(.btn[href="#zeichnung"])::before{content:"📐"}
 [data-fach="fachpraxis"] .card:has(.btn[href="#lok"])::before{content:"🚂"}
@@ -231,6 +243,7 @@ footer small{display:block;margin-top:6px;font-size:12px}
 [data-fach="fachpraxis"] .card:has(.btn[href="#spiel-sortieren"])::before{content:"🗂️"}
 [data-fach="fachpraxis"] .card:has(.btn[href="#spiel-oel"])::before{content:"🔩"}
 [data-fach="fachpraxis"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="pug"] .card:has(.btn[href="#spiel-sortieren2"])::before{content:"⏰"}
 [data-fach="pug"] .card:has(.btn[href="#dual"])::before{content:"🏫"}
 [data-fach="pug"] .card:has(.btn[href="#vertrag"])::before{content:"📜"}
 [data-fach="pug"] .card:has(.btn[href="#bbig"])::before{content:"⚖️"}
@@ -239,6 +252,7 @@ footer small{display:block;margin-top:6px;font-size:12px}
 [data-fach="pug"] .card:has(.btn[href="#spiel-oel"])::before{content:"🕵️"}
 [data-fach="pug"] .card:has(.btn[href="#spiel-mathe"])::before{content:"⚡"}
 [data-fach="pug"] .card:has(> .btn[href="#pruefung"])::before{content:"📝"}
+[data-fach="tz"] .card:has(.btn[href="#spiel-sortieren2"])::before{content:"📦"}
 [data-fach="tz"] .card:has(.btn[href="#grundlagen"])::before{content:"📋"}
 [data-fach="tz"] .card:has(.btn[href="#blatt"])::before{content:"📄"}
 [data-fach="tz"] .card:has(.btn[href="#linien"])::before{content:"✏️"}
