@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Lernstand · Lernmodule</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap;max-width:1180px}
+header.top .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none}
+header.top nav{display:flex;gap:4px;flex-wrap:wrap}header.top nav a{text-decoration:none;font-weight:600}
+main{padding:36px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.head h1{margin:0}.who{font-size:20px;color:#f8fafc;margin:6px 0 0}.who span{color:#94a3b8;font-size:16px}
+.sum{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 26px}.sum>div{background:#1e293b;border:2px solid #334155;border-radius:16px;padding:12px 18px;min-width:140px}
+.sum b{display:block;font-size:30px;color:#38bdf8;line-height:1.1}.sum span{color:#94a3b8;font-size:14px}
+.fach{margin-bottom:16px;padding:20px 22px!important}.fach:hover{transform:none!important}.fach::before{content:none!important}
+.fh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.fh h2{margin:0;font-size:20px;color:#38bdf8}.fh small{color:#94a3b8}.fh .cnt{font-weight:700;color:#f8fafc}
+.bar{height:10px;border-radius:99px;background:#0f172a;border:1px solid #334155;margin:10px 0 12px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,#22c55e)}
+.bl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 18px}
+.bl li{display:flex;gap:8px;align-items:baseline;font-size:15px;color:#cbd5e1}.bl li.no{color:#64748b}
+.bl li .d{margin-left:auto;color:#94a3b8;font-size:13px;white-space:nowrap}
+.namef{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.namef input{padding:10px 12px;font-size:16px;min-width:220px}
+.hint{color:#94a3b8;font-size:14px}
+footer{padding:28px 0;font-size:14px}
+.ponly{display:none}
+@media print{
+ :root{color-scheme:light}
+ html,body{background:#fff!important;color:#000!important}
+ header.top,footer,.noprint,.namef{display:none!important}
+ main{padding:0}.wrap{max-width:none;padding:0}
+ .ponly{display:block}
+ h1,h2,.fh h2,.sum b,.who,.bl li,.fh .cnt{color:#000!important}
+ .card,.sum>div{background:#fff!important;border:1px solid #999!important;box-shadow:none!important;break-inside:avoid}
+ .bl li.no{color:#888!important}.bar{border-color:#999;background:#eee}
+ .fh small,.bl li .d,.sum span,.hint,.who span{color:#444!important}
+}
+</style>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body class="fach" data-fach="lernstand">
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>Lernmodule</a>
+<nav><a href="../">Alle Fächer</a><a class="on" href="#" data-r="abzeichen">Mein Lernstand</a></nav></div></header>
+<main><div class="wrap">
+<div class="head"><div><h1>📊 Lernstand</h1><p class="who" id="who"></p></div>
+<button class="btn noprint" id="pr" type="button">🖨️ Drucken oder als PDF speichern</button></div>
+<p class="hint noprint">Hier stehen alle Abzeichen, die in diesem Browser gesammelt wurden, mit Datum. Zum Vorzeigen die Seite öffnen oder als PDF speichern.</p>
+<form class="namef noprint" id="namef"><input id="nm" aria-label="Dein Name" placeholder="Dein Name" maxlength="40"><button class="btn" type="submit">Name speichern</button></form>
+<div class="sum" id="sum"></div>
+<div id="list"></div>
+<p class="hint ponly" id="pfoot"></p>
+</div></main>
+<footer><div class="wrap">Lernmodule für die Berufsschule<small>Erstellt von Bastian Peuntinger mit Claude · <a href="../impressum/">Impressum und Datenschutz</a></small></div></footer>
+<script>
+const F=[{"id": "lf1", "key": "lf1-badges", "title": "Fertigung mit handgeführten Werkzeugen", "area": "Lernfeld 1", "badges": [["quiz-einteilung", "Werkstoffgruppen"], ["quiz-dichte", "Dichte-Profi"], ["quiz-eigenschaften", "Eigenschaften"], ["quiz-kerbschlag", "Kerbschlag"], ["spiel-sortieren", "Regal-Profi"], ["spiel-oel", "Dichte-Detektiv"], ["spiel-mathe", "Rechen-Blitz"], ["pruefung", "Prüfung bestanden"]]}, {"id": "lf2", "key": "lf2-badges", "title": "Fertigen mit Maschinen", "area": "Lernfeld 2", "badges": [["quiz-pruefen", "Prüf-Profi"], ["quiz-messfehler", "Messfehler"], ["quiz-toleranzen", "Toleranzen"], ["quiz-winkel", "Winkel"], ["spiel-sortieren", "Toleranz-Prüfer"], ["spiel-oel", "Messmittel-Profi"], ["spiel-mathe", "Winkel-Blitz"], ["pruefung", "Prüfung bestanden"]]}, {"id": "lf3", "key": "lf3-badges", "title": "Bauelemente", "area": "Lernfeld 3", "badges": [["quiz-mathe1", "Rechnen & Brüche"], ["quiz-mathe2", "Einheiten & Formeln"], ["quiz-wirkprinzip", "Wirkprinzipien"], ["quiz-loesbarkeit", "Verbindungen"], ["quiz-scherfestigkeit", "Scherfestigkeit"], ["spiel-sortieren", "Wirkprinzip-Profi"], ["spiel-oel", "Ersatzteil-Profi"], ["spiel-mathe", "Mathe-Blitz"], ["pruefung", "Prüfung bestanden"]]}, {"id": "lf4", "key": "lf4-badges", "title": "Instandhaltung", "area": "Lernfeld 4", "badges": [["quiz-din31051", "Grundmaßnahmen"], ["quiz-schmierstoffe", "Schmierstoffe"], ["quiz-reibung", "Reibung"], ["quiz-verschleiss", "Verschleiß"], ["spiel-sortieren", "Instandhaltungs-Profi"], ["spiel-oel", "Schmierstoff-Kenner"], ["spiel-riemen", "Kraftschluss-Meister"], ["pruefung", "Prüfung bestanden"]]}, {"id": "fachpraxis", "key": "fachpraxis-badges", "title": "Fachpraxis", "area": "Fachpraktischer Lernanteil", "badges": [["quiz-messschieber", "Messschieber"], ["quiz-zeichnung", "Zeichnungsleser"], ["quiz-lok", "Lok-Bauer"], ["spiel-nonius", "Nonius-Profi"], ["spiel-sortieren", "Messart-Profi"], ["spiel-oel", "Bohrer-Profi"], ["pruefung", "Prüfung bestanden"]]}, {"id": "tz", "key": "tz-badges", "title": "Technisches Zeichnen", "area": "Fachpraktischer Lernanteil", "badges": [["quiz-grundlagen", "Zeichnungskenner"], ["quiz-blatt", "Format-Profi"], ["quiz-linien", "Linien-Profi"], ["quiz-ansichten", "Drei-Tafel-Blick"], ["quiz-raeumlich", "Raumdenker"], ["quiz-bemassung", "Maß-Meister"], ["spiel-sortieren", "Linien-Sortierer"], ["spiel-oel", "Zeichnungs-Theke"], ["spiel-mathe", "Zeichen-Blitz"], ["pruefung", "Prüfung bestanden"]]}, {"id": "deutsch", "key": "deutsch-badges", "title": "Deutsch", "area": "Allgemeinbildung", "badges": [["quiz-warum", "Warum Deutsch?"], ["quiz-markieren", "Markieren"], ["quiz-operatoren", "Operatoren"], ["quiz-zusammenfassen", "Zusammenfassen"], ["spiel-sortieren", "Operator-Profi"], ["spiel-oel", "Antwortform-Profi"], ["spiel-markieren", "Markier-Profi"], ["pruefung", "Prüfung bestanden"]]}, {"id": "ethik", "key": "ethik-badges", "title": "Ethik", "area": "Allgemeinbildung", "badges": [["quiz-ethik", "Ethik und Moral"], ["quiz-rta", "Respekt & Toleranz"], ["quiz-feedback", "Feedback-Profi"], ["quiz-feste", "Feste & Traditionen"], ["spiel-sortieren", "Begriffe-Profi"], ["spiel-oel", "Regel-Detektiv"], ["pruefung", "Prüfung bestanden"]]}, {"id": "pug", "key": "pug-badges", "title": "Politik und Gesellschaft", "area": "Allgemeinbildung", "badges": [["quiz-dual", "Duales System"], ["quiz-vertrag", "Vertragsprofi"], ["quiz-bbig", "Rechte & Pflichten"], ["quiz-jarbschg", "Jugendschutz"], ["spiel-sortieren", "Pflichten-Profi"], ["spiel-oel", "Paragraphen-Detektiv"], ["spiel-mathe", "Zahlen-Blitz"], ["pruefung", "Prüfung bestanden"]]}, {"id": "tb", "key": "tb-badges", "title": "Tabellenbuch-Rallye", "area": "Fächerübergreifend", "badges": [["tb-finder", "Tabellenbuch-Finder"], ["tb-profi", "Tabellenbuch-Profi"]]}];
+const g=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}};
+const nm=()=>{try{return localStorage.getItem('lf4-name')||''}catch(e){return ''}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+function draw(){
+ let tot=0,got=0,fertig=0;
+ const rows=F.map(f=>{const b=g(f.key);const n=f.badges.filter(x=>b[x[0]]).length;tot+=f.badges.length;got+=n;if(n===f.badges.length)fertig++;
+  const p=Math.round(n/f.badges.length*100);
+  return `<section class="card fach"><div class="fh"><div><h2>${esc(f.title)}</h2><small>${esc(f.area)}</small></div><span class="cnt">${n} von ${f.badges.length}${n===f.badges.length?' ✅':''}</span></div>
+  <div class="bar" role="img" aria-label="${p} Prozent"><i style="width:${p}%"></i></div>
+  <ul class="bl">${f.badges.map(([k,t])=>{const v=b[k];return v?`<li>🏅 ${esc(t)}<span class="d">${esc(v.d||'')}</span></li>`:`<li class="no">○ ${esc(t)}<span class="d">offen</span></li>`}).join('')}</ul></section>`}).join('');
+ const name=nm();
+ document.getElementById('who').innerHTML=name?`${esc(name)} <span>· Stand ${today}</span>`:`<span>Noch kein Name gespeichert · Stand ${today}</span>`;
+ document.getElementById('sum').innerHTML=`<div><b>${got} / ${tot}</b><span>Abzeichen</span></div><div><b>${Math.round(got/tot*100)} %</b><span>geschafft</span></div><div><b>${fertig} / ${F.length}</b><span>Bereiche komplett</span></div>`;
+ document.getElementById('list').innerHTML=rows;
+ document.getElementById('pfoot').textContent='Ausdruck vom '+today+' · Lernmodule für die Berufsschule · metall-learning.github.io/Lernmodule · Die Abzeichen werden im Browser des Lernenden gespeichert.';
+ document.getElementById('nm').value=name;
+}
+document.getElementById('pr').onclick=()=>window.print();
+document.getElementById('namef').onsubmit=e=>{e.preventDefault();const v=document.getElementById('nm').value.trim();if(!v)return;try{localStorage.setItem('lf4-name',v)}catch(_){}draw()};
+draw();
+</script>
+</body>
+</html>
