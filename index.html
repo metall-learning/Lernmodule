@@ -35,7 +35,7 @@ header p{font-size:18px;color:#d8e8ec;max-width:36em;margin:0}
   <h1>Lernen für die Berufsschule</h1>
   <p>Wähle ein Fach. Jedes Fach hat Themen mit Komplett- und Kompakt-Version, Quiz, eine Prüfungssimulation und Lernspiele. Für jedes geschaffte Modul gibt es ein Abzeichen mit deinem Namen.</p>
   <div class="stats"><div><b id="nf"></b><span>Fächer</span></div><div><b id="nb"></b><span>Abzeichen gesammelt</span></div></div>
-  <div class="hubcta"><a class="btn" href="lernstand/">📊 Mein Lernstand</a><a class="btn ghost" href="lesen/">📖 Nur lesen</a><a class="btn ghost" href="info/">ℹ️ So funktioniert’s</a></div>
+  <div class="hubcta"><a class="btn" href="lernstand/">📊 Mein Lernstand</a></div>
 </div></header>
 
 <style>
@@ -58,7 +58,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-si
 <link rel="stylesheet" href="theme.css">
 <main class="sec"><div class="wrap">
   <h2 style="font-size:36px">Fächer</h2>
-  <div class="grid" id="grid"></div>
+  <div id="grid"></div>
 </div></main>
 
 <footer><div class="wrap">Lernmodule für die Berufsschule. Firmen, Maschinen und Hersteller in den Aufgaben sind fiktiv.<br><small>Erstellt von Bastian Peuntinger mit Claude · <a href="impressum/">Impressum und Datenschutz</a></small></div></footer>
@@ -99,15 +99,18 @@ const F=[
 ];
 const got=k=>{try{const b=JSON.parse(localStorage.getItem(k)||'{}');return Object.keys(b).filter(x=>b[x]).length}catch(e){return 0}};
 let sum=0;
-document.getElementById('grid').innerHTML=F.map(f=>{
+const card=f=>{
  const n=f.key?got(f.key):0;sum+=n;
  return `<div class="card${f.soon?' soon':''}" style="--c:${f.c}"><div class="band"><small>${f.area}</small><h2>${f.title}</h2></div>
  <div class="body"><p>${f.desc}</p><ul>${f.topics.map(t=>`<li>${t}</li>`).join('')}</ul><div class="meta">${f.extra}</div>
  ${f.total?`<div class="meta">Abzeichen: ${n} von ${f.total}</div><div class="prog"><i style="width:${n/f.total*100}%"></i></div>`:''}
- ${f.soon?'<span class="btn">Bald verfügbar</span>':`<a class="btn" href="${f.href}">Fach öffnen</a>`}</div></div>`}).join('');
+ ${f.soon?'<span class="btn">Bald verfügbar</span>':`<a class="btn" href="${f.href}">Fach öffnen</a>`}</div></div>`};
+const GRP=[['Lernfelder',['lf1','lf2','lf3','lf4']],['Praxis und Zeichnen',['fachpraxis','tz']],['Allgemeinbildung',['deutsch','ethik','pug']],['Extras',['tb']]];
+document.getElementById('grid').innerHTML=GRP.map(([g,ids])=>`<h3 class="grp">${g}</h3><div class="grid">${F.filter(f=>ids.includes(f.id)).map(card).join('')}</div>`).join('');
 document.getElementById('nf').textContent=F.filter(f=>!f.soon).length;
 document.getElementById('nb').textContent=sum;
 }
 </script>
+<script src="nav.js"></script>
 </body>
 </html>

@@ -1743,5 +1743,6 @@ document.getElementById('closeall').onclick=()=>document.querySelectorAll('detai
 const oh=()=>{const h=location.hash.slice(1);if(h){const d=document.getElementById(h);if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}};oh();window.addEventListener('hashchange',oh);
 window.addEventListener('beforeprint',()=>document.querySelectorAll('details.rd').forEach(d=>d.open=true));
 </script>
+<script src="../nav.js"></script>
 </body>
 </html>

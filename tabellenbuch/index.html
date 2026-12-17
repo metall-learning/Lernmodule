@@ -61,5 +61,6 @@ const nm=document.getElementById('nm');nm.value=name();
 document.getElementById('namef').onsubmit=e=>{e.preventDefault();const v=nm.value.trim();if(!v)return;try{localStorage.setItem('lf4-name',v);const b=ls.g('tb-badges','{}');for(const k in b)if(!b[k].n)b[k].n=v;ls.s('tb-badges',b)}catch(_){}stats()};
 draw();
 </script>
+<script src="../nav.js"></script>
 </body>
 </html>

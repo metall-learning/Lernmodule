@@ -158,6 +158,53 @@ body.hub .card .body p,body.hub .card .body li{color:var(--text)}
 body.hub .prog{background:#0f172a;border:1px solid var(--line);height:10px;border-radius:99px}
 body.hub .prog i{background:var(--g-main);border-radius:99px}
 
+
+/* Menü (Seitenleiste) */
+header.top nav{display:none!important}
+header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:nowrap!important}
+.mn-cur{color:#94a3b8;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;border-left:1px solid #334155;padding-left:12px}
+.mn-btn{margin-left:auto;display:inline-flex;align-items:center;gap:9px;font:inherit;font-weight:700;font-size:15px;color:#f8fafc;background:#1e293b;border:2px solid #334155;border-radius:999px;padding:8px 16px;cursor:pointer;flex:none}
+.mn-btn:hover,.mn-btn:focus-visible{border-color:#38bdf8}
+.mn-ic{display:inline-flex;flex-direction:column;gap:3px}.mn-ic i{display:block;width:16px;height:2px;background:currentColor;border-radius:2px}
+.mn{position:fixed;inset:0;z-index:100;visibility:hidden}
+.mn.on{visibility:visible}
+.mn-bg{position:absolute;inset:0;background:rgba(2,6,23,.65);opacity:0;transition:opacity .2s}
+.mn.on .mn-bg{opacity:1}
+.mn-p{position:absolute;top:0;left:0;bottom:0;width:min(340px,88vw);background:#0f172a;border-right:1px solid #334155;overflow-y:auto;transform:translateX(-100%);transition:transform .22s ease;padding:14px 12px 30px;box-shadow:10px 0 40px rgba(0,0,0,.4)}
+.mn.on .mn-p{transform:none}
+.mn-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.mn-home{font-weight:700;color:#f8fafc!important;text-decoration:none;padding:9px 10px;border-radius:10px}
+.mn-x{font:inherit;font-size:20px;background:none;border:0;color:#94a3b8;cursor:pointer;padding:6px 12px;border-radius:10px}
+.mn-x:hover{background:#1e293b;color:#f8fafc}
+.mn-g{margin:16px 10px 6px;font-size:13px;font-weight:700;color:#64748b!important}
+.mn-f summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;color:#e2e8f0;font-weight:600}
+.mn-f summary::-webkit-details-marker{display:none}
+.mn-f summary::after{content:"▸";margin-left:auto;color:#64748b;transition:transform .15s}
+.mn-f[open] summary::after{transform:rotate(90deg)}
+.mn-f summary:hover,.mn-p a:hover{background:#1e293b}
+.mn ul{list-style:none;margin:0;padding:0}
+.mn-f ul{margin:2px 0 8px 22px;border-left:1px solid #334155;padding-left:8px}
+.mn-f li a{display:block;padding:6px 10px;border-radius:8px;color:#cbd5e1;text-decoration:none;font-size:15px;line-height:1.35}
+.mn-p a[aria-current="page"]{background:#0c2a43;color:#38bdf8!important}
+.mn-sep{margin-top:6px;padding-top:6px;border-top:1px solid #1e293b}
+.mn-x2 a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;color:#e2e8f0;text-decoration:none;font-weight:600}
+.mn-e{width:1.4em;text-align:center;flex:none}
+.mn-foot{margin:22px 10px 0;font-size:13px}.mn-foot a{color:#94a3b8}
+body.mn-lock{overflow:hidden}
+body.hub header.top{display:block!important;text-align:left!important;padding:0!important;position:sticky;top:0;z-index:20;background:rgba(15,23,42,.92)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #334155}
+body.hub header.top .wrap{max-width:1180px;width:100%;margin:0 auto;padding:0 20px;min-height:60px}
+body.hub header.top .wrap>*{margin-left:0;margin-right:0}
+body.hub header.top .wrap>.mn-btn{margin-left:auto!important}
+header.top .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:#f8fafc!important;text-decoration:none!important;flex:none}
+@media (max-width:700px){body.hub header.top{position:static}}
+body.hub header:not(.top) .top{display:none!important}
+body.hub header:not(.top){padding-top:36px}
+body.hub .grp{color:#e2e8f0;font-size:20px;margin:34px 0 14px}
+body.hub .grp:first-child{margin-top:6px}
+@media(max-width:520px){.mn-cur{display:none}header.top .logo{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.mn-p,.mn-bg{transition:none}}
+@media print{.mn,.mn-btn{display:none!important}}
+
 footer{background:transparent;border-top:1px solid var(--line);color:#64748b;text-align:center}
 footer *{color:#64748b}
 footer small{display:block;margin-top:6px;font-size:12px}
