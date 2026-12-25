@@ -320,3 +320,10 @@ body.hub .card:has(a[href="fachpraxis/"]) .band::before{content:"🔧"}
 body.hub .card:has(a[href="tz/"]) .band::before{content:"📐"}
 body.hub .card:has(a[href="pug/"]) .band::before{content:"🏛️"}
 body.hub .card:has(a[href="tabellenbuch/"]) .band::before{content:"📘"}
+
+/* Themenseiten: Kopf und Text gemeinsam zentriert (Tablet quer, Desktop) */
+@media (min-width:900px){
+ body.fach .tbar>.wrap,body.fach .tbar+.wrap{max-width:800px}
+ body.fach .tbar+.wrap .doc{max-width:none}
+ body.fach .tbar+.wrap .doc p,body.fach .tbar+.wrap .doc li{max-width:none}
+}
