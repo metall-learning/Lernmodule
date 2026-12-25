@@ -30,4 +30,5 @@ function mark(){const h=location.hash||'#start';drawer.querySelectorAll('a').for
  if(S[fach]){const a=[...drawer.querySelectorAll('details[open] a')].find(a=>a.getAttribute('href')===h);if(a)a.setAttribute('aria-current','page')}
  else{const a=[...drawer.querySelectorAll('.mn-x2 a')].find(a=>a.getAttribute('href')===base+fach+'/');if(a)a.setAttribute('aria-current','page')}}
 window.addEventListener('hashchange',mark);
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>navigator.serviceWorker.register(base+'sw.js').catch(()=>{}))}
 })();
