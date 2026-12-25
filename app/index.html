@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" type="image/png" href="../icons/favicon-48.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lernmodule">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Als App installieren · Lernmodule</title>
+<meta name="claude:search" content="Anleitung: Lernmodule als App auf iPhone, iPad, Android und PC installieren, mit eigenem Symbol, Vollbild und Offline-Nutzung.">
+<style>
+*{box-sizing:border-box}body{margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;max-width:1180px}
+main{padding:36px 0}
+.lead{font-size:18px;max-width:65ch}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 30px}
+.why>div{background:#1e293b;border:2px solid #334155;border-radius:16px;padding:14px 16px}
+.why b{display:block;font-size:26px;margin-bottom:4px}.why span{color:#cbd5e1;font-size:15px}
+.dev{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.dev button{font:inherit;font-weight:600;font-size:15px;border-radius:999px;padding:9px 16px;border:2px solid #334155;background:#1e293b;color:#cbd5e1;cursor:pointer}
+.dev button[aria-pressed="true"]{border-color:#38bdf8;color:#38bdf8}
+.card{margin-bottom:20px}.card:hover{transform:none!important}.card::before{content:none!important}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:14px 0;border-top:1px solid #334155}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#0ea5e9,#22c55e);color:#fff;font-weight:700;font-size:18px}
+.steps b{color:#f8fafc}.steps p{margin:4px 0 0}
+.ic{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border-radius:8px;background:#0f172a;border:1px solid #334155;color:#38bdf8;font-weight:700;vertical-align:middle;margin:0 2px}
+.ic svg{width:18px;height:18px}
+.inst{display:none;margin:6px 0 22px}.inst.on{display:block}
+.inst .btn{width:auto;font-size:17px;padding:13px 24px}
+.ok{display:none;background:#14532d;border:2px solid #22c55e;color:#dcfce7;border-radius:14px;padding:14px 18px;margin-bottom:20px}
+.ok.on{display:block}
+.faq h3{margin:18px 0 4px;font-size:18px}.faq p{margin:0 0 6px}
+.hide{display:none}
+footer{padding:28px 0;font-size:14px}
+</style>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body class="fach" data-fach="app">
+<header class="top"><div class="wrap"><a class="logo" href="../"><i></i>Lernmodule</a></div></header>
+<main><div class="wrap">
+<h1>📲 Als App installieren</h1>
+<p class="lead">Leg die Lernmodule als App auf deinen Startbildschirm. Das dauert 30 Sekunden und kostet nichts.</p>
+<div class="ok" id="ok">✅ Die App ist schon installiert. Du findest sie auf deinem Startbildschirm unter „Lernmodule“.</div>
+<div class="inst" id="inst"><button class="btn" type="button" id="instbtn">📲 Jetzt installieren</button></div>
+<div class="why">
+<div><b>🏠</b><span>Eigenes Symbol auf dem Startbildschirm</span></div>
+<div><b>📱</b><span>Öffnet im Vollbild, ohne Browserleiste</span></div>
+<div><b>✈️</b><span>Funktioniert auch ohne Internet</span></div>
+<div><b>🔄</b><span>Aktualisiert sich automatisch</span></div>
+</div>
+<h2>Wähle dein Gerät</h2>
+<div class="dev" role="group" aria-label="Gerät wählen">
+<button type="button" data-d="ios">🍎 iPhone / iPad</button><button type="button" data-d="android">🤖 Android</button><button type="button" data-d="pc">💻 PC / Mac</button>
+</div>
+
+<section class="card" data-d="ios"><h2>iPhone und iPad</h2>
+<ol class="steps">
+<li><div><b>Seite in Safari öffnen</b><p>Wichtig: In Safari, nicht in Chrome oder in einer anderen App. Adresse: metall-learning.github.io/Lernmodule</p></div></li>
+<li><div><b>Auf „Teilen“ tippen</b><p>Das ist das Quadrat mit dem Pfeil nach oben <span class="ic" aria-label="Teilen-Symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span>. Auf dem iPhone ist es unten in der Mitte, auf dem iPad oben rechts. Siehst du die Leiste nicht, tippe einmal unten auf die Adresse.</p></div></li>
+<li><div><b>„Zum Home-Bildschirm“ wählen</b><p>In der Liste etwas nach unten wischen. Steht es nicht dort, tippe auf „Mehr“ oder „Aktionen bearbeiten“.</p></div></li>
+<li><div><b>Oben rechts auf „Hinzufügen“ tippen</b><p>Fertig. Das Zahnrad-Symbol „Lernmodule“ ist jetzt auf deinem Startbildschirm.</p></div></li>
+</ol></section>
+
+<section class="card" data-d="android"><h2>Android</h2>
+<ol class="steps">
+<li><div><b>Seite in Chrome öffnen</b><p>Adresse: metall-learning.github.io/Lernmodule. Oft erscheint unten von selbst ein Hinweis „App installieren“. Dann einfach darauf tippen.</p></div></li>
+<li><div><b>Oben rechts auf die drei Punkte tippen</b><p><span class="ic" aria-label="Menü-Symbol">⋮</span> öffnet das Chrome-Menü.</p></div></li>
+<li><div><b>„App installieren“ wählen</b><p>Bei manchen Handys heißt es „Zum Startbildschirm hinzufügen“. Bei Samsung Internet: unten auf ☰ und dann „Seite hinzufügen zu“ → „Startbildschirm“.</p></div></li>
+<li><div><b>Mit „Installieren“ bestätigen</b><p>Fertig. Die App liegt jetzt auf dem Startbildschirm und in der App-Übersicht.</p></div></li>
+</ol></section>
+
+<section class="card" data-d="pc"><h2>PC und Mac</h2>
+<ol class="steps">
+<li><div><b>Seite in Chrome oder Edge öffnen</b><p>Firefox kann Web-Apps leider nicht installieren.</p></div></li>
+<li><div><b>Auf das Installieren-Symbol tippen</b><p>Es ist rechts in der Adressleiste, ein kleiner Bildschirm mit Pfeil <span class="ic" aria-label="Installieren-Symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 8v5"/><path d="m9.5 10.5 2.5 2.5 2.5-2.5"/><path d="M8 20h8"/></svg></span>. Alternativ: Menü ⋮ → „Streamen, speichern und teilen“ → „Seite als App installieren“.</p></div></li>
+<li><div><b>„Installieren“ klicken</b><p>Die App öffnet sich in einem eigenen Fenster und erscheint im Startmenü bzw. im Dock.</p></div></li>
+</ol>
+<p class="note">Am Mac mit Safari: Menü „Ablage“ → „Zum Dock hinzufügen“.</p></section>
+
+<section class="card faq"><h2>Häufige Fragen</h2>
+<h3>Bleiben meine Abzeichen erhalten?</h3><p>Die Abzeichen hängen am Browser. Auf dem iPhone startet die installierte App mit leerem Lernstand, weil sie getrennt von Safari speichert. Am besten lernst du ab jetzt nur noch in der App.</p>
+<h3>Brauche ich Internet?</h3><p>Nur beim ersten Öffnen. Danach funktionieren alle Seiten auch offline. Neue Inhalte kommen automatisch, sobald wieder Internet da ist.</p>
+<h3>Wie lösche ich die App?</h3><p>Wie jede andere App: Symbol gedrückt halten und „App entfernen“ bzw. „Deinstallieren“ wählen.</p>
+<h3>Kostet das etwas?</h3><p>Nein. Keine Anmeldung, keine Werbung, keine In-App-Käufe.</p>
+</section>
+</div></main>
+<footer><div class="wrap">Lernmodule für die Berufsschule<small><a href="../impressum/">Impressum und Datenschutz</a></small></div></footer>
+<script>
+const ua=navigator.userAgent,isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAnd=/Android/.test(ua);
+const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+if(standalone)document.getElementById('ok').classList.add('on');
+function show(d){document.querySelectorAll('section[data-d]').forEach(s=>s.classList.toggle('hide',s.dataset.d!==d));document.querySelectorAll('.dev button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d))}
+document.querySelectorAll('.dev button').forEach(b=>b.onclick=()=>show(b.dataset.d));
+show(isIOS?'ios':isAnd?'android':'pc');
+let dp=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;document.getElementById('inst').classList.add('on')});
+document.getElementById('instbtn').onclick=async()=>{if(!dp)return;dp.prompt();const r=await dp.userChoice;dp=null;document.getElementById('inst').classList.remove('on');if(r.outcome==='accepted')document.getElementById('ok').classList.add('on')};
+window.addEventListener('appinstalled',()=>{document.getElementById('inst').classList.remove('on');document.getElementById('ok').classList.add('on')});
+</script>
+<script src="../nav.js"></script>
+</body>
+</html>
